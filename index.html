@@ -767,6 +767,8 @@ input.x-in { width: 148px; text-align: right; font-variant-numeric: tabular-nums
   .x-nums { grid-template-columns: 1fr 1fr; } .x-nums div:last-child { grid-column: 1 / -1; } .x-dlg .c { grid-template-columns: 1fr; } .x-mt thead { display: none; } .x-mt tr, .x-mt td { display: block; padding-right: 0; } .x-mt td + td { border-top: 0; padding-top: 0; }
   .x-paper { padding: 18px 15px; } .x-paper dl { grid-template-columns: 1fr; gap: 0; } .x-paper dd { margin-bottom: 6px; } .x-log li { grid-template-columns: 42px 80px 1fr; }
 }
+@media (max-width: 374px) { .vvp .fromto { flex-wrap: wrap; } .x-st { padding: 5px 2px 6px 6px; } .x-st span { font-size: 12px; } }
+@media (max-width: 339px) { .x-four { gap: 4px; } .x-st { padding: 5px 1px 6px 4px; } .x-st span { font-size: 11px; letter-spacing: -.035em; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
 /* two parts of the Pack tab, her own page and the file copy */
 .x-part { margin: 20px 0 9px; } .x-part:first-child { margin-top: 2px; } .x-acts.x-mid { margin: 11px 0 0; justify-content: center; } .x-acts.x-mid + .x-paper { margin-top: 13px; }
@@ -2605,7 +2607,8 @@ window.VV_READY = false;
   const COPULA = fx(/^(hai|hain|hu|hun|hoon|he|h|ba|bani|bate|bari|is|are|am|hoy|ache|আছে|হয়|দিই|করি|বেচি|পাঠাই|বানাই|চালাই|রাখি|আনি|যায়|আসে|है|हैं|हूं|बा|बानी|बाटे)$/u);
   const POST = fx(/^(nahi|nahin|nahee|nahii|naahi|nhi|nai|naikhe|naikhi|naikhin|nei|नहीं|नही|नाहीं|नइखे|नइखीं|না|নেই|নয|নই)$/u);
   const NA = fx(/^(na|naa|ना|न)$/u);
-  const PRE = fx(/^(no|not|don't|dont|doesn't|doesnt|never|without|bina|isn't|isnt|aren't|haven't|बिना|বিনা)$/u);
+  const PRE = fx(/^(no|not|don't|dont|doesn't|doesnt|never|neither|nor|without|bina|isn't|isnt|aren't|haven't|बिना|বিনা)$/u);
+  const NOR = fx(/^(na|naa|neither|nor|ना|न|না)$/u);
 
   const ON = /^(पर|par)$/u, MEAN = /^(মানে|मतलब|matlab|mane|maane)$/u;
   const MONEY = fx(/^(?:\d[\d.,]*|lakhs?|lacs?|haza+r|hajaa?r|crores?|karod|sau|rupaye|rupees?|taka|लाख|हजार|करोड|सौ|रुपये|रुपए|रुपया|লাখ|লক্ষ|হাজার|কোটি|টাকা)$/u);
@@ -2657,6 +2660,7 @@ window.VV_READY = false;
 
   // is the match at tokens i to j denied in its own clause
   function denied(T, i, j, list) {
+    if (NOR.test(word(T, i - 1)) || NOR.test(word(T, i - 2))) { const at = NOR.test(word(T, i - 1)) ? i - 1 : i - 2; if (T.some((t, k) => NOR.test(t.w) && Math.abs(k - at) > 1 && Math.abs(k - at) < 12 && !T.slice(Math.min(k, at), Math.max(k, at)).some(x => /^[.!?।]$/.test(x.w)))) return true; }   // na import na export
     for (let k = j + 1, n = 0; k < T.length && n < 6; k++, n++) {
       if (T[k].p || MONEY.test(T[k].w)) break;
       if (JOIN.test(T[k].w) && (n > 0 || !list) && !(ON.test(T[k].w) && !COPULA.test(T[k - 1].w))) {
@@ -2702,11 +2706,11 @@ window.VV_READY = false;
     'बन रही|बन रहा|बना रहा|बनवा|बनाएंगे|बनेगी|प्लान|सोच|अगले|बाद में|जल्दी|চাই|হবে|করব|বানাচ্ছি|ভাবছি|বানাব');
   const MAKE = rx("banat\\w*|banaat\\w*|banai\\w*|banaai\\w*|banake|banakar|banaakar|banaya|banane|banaane|banini|banaini|banaila|baniye|banaye|make|makes|making|made|manufactur\\w*|units?|own hands|oil ?mills?|kolhu|gha+ni|tel (?:ki |ka )?(?:mill?|nika\\w*)|apne ha+th|factory|factories|karkhana|kaarkhana|produce|produces|production|process|processing|pees\\w*|pis\\w*|grind\\w*|roast\\w*|bake|baking|baker|beker|bakery|homemade|toiri|tairi|taiyar|taiyaar|baniye|prepare|cook(?! oil| gas)|cooking(?! oil| gas)|pack|packing|packs",
     'बनात|बनाव|बनाई|बनाइ|बनइ|बनाए|(?<!भाडा )(?<!किराया )(?<!रुपया )(?<!रुपए )(?<!रुपये )(?<!पैसा )(?<!लाख )(?<!हजार )(?<!करोड )बनत|बनेल|बनेनी|बना कर|बनाकर|बना के|बनाके|बनाना|बनाने|कारखान|फैक्ट्री|फैक्टरी|फैक्टी|पीसत|पीस के|पीस कर|पीसकर|पिसवा|भूनत|भून के|तैयार कर|निकालते|पैक|बेक (?:कर|क)|बेकिंग|बेकरी|बेकर|पकात|पकाव|पकाई|पकाइ|पका के|बेलत|बेलेनी|बेल के|(?:अचार|आचार|अंचार) (?:[^ ]+ ){0,6}(?:डाल|धर)|मैन्युफैक्च|मैनुफैक्च|मेन्युफैक्च|फेक्ट|फेकट|फैकट|यूनिट|सुखा के|सुखाकर|कोल्हू|घानी|तेल (?:की |का )?(?:मिल |निकाल)|প্রোডাকশন|বানাই|বানায়|বানান|বানিয়ে|বানাচ্ছি|তৈরি|কারখানা|ফ্যাক্টরি|ফ্যাক্টরী|ফ্যাকটরি|প্যাকেট করি|বেক করি|বেকিং|বেকারি|বেলি |বেলে |ঘানি|তেলের (?:কল|মিল)|গুঁড়ো করি|শুকিয়ে|প্যাক কর|ইউনিট|নিজের হাতে|নিজে হাতে|রাঁধি|রেঁধে');
-  const FOOD = rx("gud|gurh|churna?|churan|choorna?|amla|aonla|jheenga|jhinga|prawns?|shrimps?|seafood|a+ch+a+r|achar|pickles?|papads?|papadams?|namkee?ns?|bhujia|mixture|mithai|mithaiyan|sweets?|laddus?|ladoos?|laddoos?|barfi|peda|halwa|biscuits?|biskut|cookies?|cakes?|bread|pav|rusk|toast|pastr(?:y|ies)|chocolates?|cand(?:y|ies)|masalas?|spices?|haldi|mirch|jams?|chutney|sauces?|murabba|jelly|squash|sharbat|sherbet|shorbot|juices?|chips|snacks?|noodles|pasta|sattu|besan|atta|aata|maida|rice|chawal|daal|dal|pulses|makhana|mumphali|peanuts?|dry ?fruits?|honey|shahad|oil|tel|vinegar|sirka|ketchup|gur|jaggery|chini|sugar|tea|chai|coffee|doodh|milk|paneer|ghee|dahi|curd|butter|khoya|mawa|ice ?creams?|kulfi|lassi|thekua|anarsa|khaja|lai|tilkut|momos?|samosas?|kachori|sandwich(?:es)?|pizzas?|burgers?|rolls?|biryani|thali|khana|khaana|food|meals?|lunch|dinner|breakfast|nashta|nasta|sandesh|sondesh|rosogolla|rasgulla|mishti|murmure|murmura|rabri|rabdi|chhena|gulab jamun|puris?|poori|chole|kabab|kebab|khichdi|dalia|suji|sooji|jhalmuri|telebhaja|singara|shingara|chowmin|chowmein|chaumin|kaju|badam|mewa|sev|sevai|soybean|mushrooms?|corn|makka|gehu|wheat|muri|chana|idli|dosa|batter|poha|rajma|sabzi|vegetables?|fruits?|phal|aloo|aalu|eggs?|anda|ande|fish|machhli|machli|maach|prawns?|chicken|murga|murgi|mutton|meat|mangsho|gosht|protein|ragi|millets?|bajra|jowar|flour|grains?|soya|tofu|pickled|frozen|bhel|puri|golgappa|golgappe|fuchka|phuchka|panipuri|chaat|chat|litti|chokha|ahar|aahar",
+  const FOOD = rx("gud|gurh|churna?|churan|choorna?|amla|aonla|jheenga|jhinga|prawns?|shrimps?|seafood|a+ch+a+r|achar|pickles?|papads?|papadams?|namkee?ns?|bhujia|mixture|mithai|mithaiyan|sweets?|laddus?|ladoos?|laddoos?|barfi|peda|halwa|biscuits?|biskut|cookies?|cakes?|bread|pav|rusk|toast|pastr(?:y|ies)|chocolates?|cand(?:y|ies)|masalas?|spices?|haldi|mirch|jams?|chutney|sauces?|murabba|jelly|squash|sharbat|sherbet|shorbot|juices?|chips|snacks?|noodles|pasta|sattu|besan|atta|aata|maida|rice|chawal|daal|dal|pulses|makhana|mumphali|peanuts?|dry ?fruits?|honey|shahad|oil|tel|vinegar|sirka|ketchup|gur|jaggery|chini|sugar|tea|chai|coffee|doodh|milk|paneer|ghee|dahi|curd|butter|khoya|mawa|ice ?creams?|kulfi|lassi|thekua|anarsa|khaja|lai|tilkut|momos?|samosas?|kachori|sandwich(?:es)?|pizzas?|burgers?|rolls?|biryani|thali|khana|khaana|food|meals?|lunch|dinner|breakfast|nashta|nasta|sandesh|sondesh|rosogolla|rasgulla|mishti|murmure|murmura|rabri|rabdi|chhena|gulab jamun|puris?|poori|chole|kabab|kebab|khichdi|dalia|suji|sooji|jhalmuri|telebhaja|singara|shingara|chowmin|chowmein|chaumin|kaju|badam|mewa|sev|sevai|soybean|mushrooms?|corn|makka|gehu|wheat|muri|chana|idli|dosa|batter|poha|rajma|sabzi|vegetables?|fruits?|phal|aloo|aalu|eggs?|anda|ande|fish|machhli|machli|maach|prawns?|chicken|murga|murgi|mutton|meat|mangsho|gosht|protein|ragi|millets?|bajra|jowar|flour|grains?|soya|tofu|pickled|frozen|bhel|puri|gann[ae]|sugar ?cane|nariyal|coconuts?|pop ?corn|(?:cold|soft) ?drinks?|shikanji|prasad|bakers?|golgappa|golgappe|fuchka|phuchka|panipuri|chaat|chat|litti|chokha|ahar|aahar",
     'चूर्ण|चूरन|आंवल|আমলা|আমলকি|চূর্ণ|झींगा|झिंगा|मछरी|अचार|पापड|नमकीन|मिठाई|लड्डू|बरफी|बर्फी|पेडा|हलवा|बिस्कुट|बिस्किट|केक|ब्रेड|मसाल|हल्दी|मिर्च|जैम|चटनी|सॉस|मुरब्बा|शरबत|जूस|शिकंजी|चिप्स|नूडल|सत्तू|बेसन|आटा|चावल|दाल|मखाना|मूंगफली|शहद|तेल|गुड|चाय|दूध|पनीर|घी|दही|मक्खन|खोया|आइसक्रीम|कुल्फी|लस्सी|ठेकुआ|खाजा|समोसा|कचौडी|बिरयानी|खाना|भोजन|नाश्ता|चना|सब्जी|फल|आलू|अंडा|अंडे|मछली|चिकन|मुर्गा|मटन|मांस|लिट्टी|आचार|अंचार|आंचार|पिकल|पिकेल|जलपान|टोफी|टॉफी|चाह |हल्दी|मुडी|पराठा|स्वीट|स्पाइस|स्नैक|पापर|भुजिया|मिक्सचर|कुकीज|चॉकलेट|मुरमुरा|पोहा|इडली|डोसा|मोमो|चाट |गोलगप्प|पानी ?पूरी|फुचका|तिलकुट|अनरसा|लाई |लावा|खिचडी|चीनी|शक्कर|सेवई|सेव |पास्ता|सिरका|केचप|दलिया|सूजी|मैदा|रस्क|टोस्ट|पेस्ट्री|पिज्जा|बर्गर|सैंडविच|रोल |चाउमीन|चाऊमीन|जैली|आइस क्रीम|कॉफी|मशरूम|सोयाबीन|बाजरा|ज्वार|रागी|मक्का|गेहूं|गोहूं|काजू|बादाम|मेवा|मेवे|ड्राई फ्रूट|रबडी|छेना|रसगुल्ल|गुलाब जामुन|पूडी|पूरी सब्जी|छोले|राजमा|कबाब|बडी पापड|मुंगौडी|तिलौरी|अदौरी|जलेबी|पकौड|रोटी|टी स्टॉल|टी स्टाल|মিক্সচার|নমকিন|নোনতা|ভুজিয়া|চানাচুর|কুকি|চকলেট|রুটি|তরকারি|আটা|টি স্টল|টিফিন|পিকেল|পিকল|মসলা|গুড|মধু|পাস্তা|পাপর|স্ন্যাক|কচুরি|ছানা|চাল |গোল|আচার|পাপড|মিষ্টি|রসগোল্লা|সন্দেশ|বিস্কুট|কেক|মশলা|শরবত|চা |চায়ের|দুধ|পনির|ঘি|দই|খাবার|রান্না|ভাত|মাছ|চিংড়ি|মাংস|মুড়ি|ফুচকা|চপ|সবজি|ফল|তেল|চিঁড়ে|খই|আলু|ডিম|চাউমিন|চাওমিন|ময়দা|সুজি|ডাল|ছাতু|বেসন|পিঠে|পায়েস|লাড্ডু|নাড়ু|মোয়া|জিলিপি|সিঙাড়া|সিঙ্গাড়া|পরোটা|বিরিয়ানি|রোল|মোমো|জ্যাম|জেলি|সস|আইসক্রিম|কুলফি|লস্যি|মাখন|গম|হলুদ গুঁড়ো|লঙ্কা|জিরে|কাসুন্দি|সর্ষে|সরষে|পাউরুটি|পেস্ট্রি|প্যাটিস|বাদাম|কাজু|জুস|আখের রস|নুডল|চিকেন|মাটন|কাবাব|লুচি|ঘুগনি|তেলেভাজা|নিমকি|গুঁড়ো মশলা|গুড় |নলেন গুড়|পাটালি'); 
 
   const NOTFOOD = rx('kapd\\w*|sarees?|garments?|clothes|clothing|mobiles?|phones?|cosmetics?|soaps?|sabun|hardware|furniture|medicines?|dawai|dawa|pharma\\w*|salon|parlou?r|software|shoes?|jewell?er\\w*|electronics|toys?|stationery|cement|paint|tailor\\w*|boutique|gym', 'कपड|साडी|मोबाइल|साबुन|दवाई|दवा |जूते|কাপড|মোবাইল|ওষুধ');
-  const FARM = rx("(?:apne|apna|apni|mere|hamare|humare|my|our|own) (?:\\w+ )?(?:khet\\w*|farms?|fields?)|(?:i am|i'm|we are|main|hum) (?:a |an )?(?:\\w+ )?(?:farmers?|kisaa?ns?|fisherm[ae]n)|kisaa?n (?:hoon|hu|hun|hain)|ami (?:ekjon )?(?:krishok|chashi)", 'किसान हूं|अपने खेत|मेरे खेत|নিজের জমি|আমি চাষি|আমি কৃষক');
+  const FARM = rx("(?:apne|apna|apni|mere|hamare|humare|my|our|own) (?:\\w+ )?(?:khet\\w*|farms?|fields?)|(?:i am|i'm|we are|main|hum) (?:a |an )?(?:\\w+ )?(?:farmers?|kisaa?ns?|fisherm[ae]n)|kisaa?n (?:hoon|hu|hun|hain)|ami (?:ekjon )?(?:krishok|chashi)|^(?:a )?(?:farmers?|kisaa?n)$", 'किसान हूं|अपने खेत|मेरे खेत|নিজের জমি|আমি চাষি|আমি কৃষক');
   const FRESH = rx("(?:abhi (?:tak )?)?(?:shuru|chalu|start) nahi\\w*|not (?:yet )?started|haven't started|new business|naya (?:kaam|business|dhandha)|no sales yet|(?:going|want|wants|planning|plan|like) to (?:start|open)|shuru kar(?:na|ne) (?:chaht\\w*|wal\\w*|ja\\w*|hai)|shuru karenge|khol(?:na|ne) (?:chaht\\w*|wal\\w*|hai)", 'शुरू नहीं|नया काम|शुरू करना|खोलना चाह|এখনও শুরু|নতুন ব্যবসা|শুরু করতে চাই');
   const UNSURE = rx("pata nahi|nahi pata|not sure|don't know|dont know|do not know|no idea|maloom nahi|malum nahi|idea nahi|jani na|unsure|dunno", 'पता नहीं|मालूम नहीं|জানি না');
   // things that are packed and sold, so making them is manufacturing even if she also cooks at weddings
@@ -2731,19 +2735,22 @@ window.VV_READY = false;
     ['meat', rx("(?:fish|mach+h?l\\w*|machh?ri|maa?ch|jhee?nga|prawns?|shrimps?|sea ?food|chingri|crabs?|chicken|murg\\w*|mutton|meat)(?! (?:\\w+ )?(?:biryani|curry|rolls?|momos?|korma|tikka|fry|pakoda|chowmein|noodles|sandwich\\w*|pizza|pickle|achaa?r|shop|dukaa?n|ki dukaa?n)) (?:[^ ]+ ){0,6}(?:freez\\w*|frozen|froz\\w*|pack\\w*|process\\w*|fillet\\w*|export\\w*)|(?:clean|freeze|pack|process|dress)\\w* (?:\\w+ ){0,3}(?:fish|prawns?|shrimps?|sea ?food|chicken|mutton|meat)|(?:meat|chicken|mutton|murg\\w*|fish) (?:process\\w*|packing|factory|plant)|(?:chicken|murg\\w*|mangs\\w*|meat|mutton)(?= (?:\\w+ ){0,7}(?:packet|packets|supply|sapplai|sausage\\w*|nugget\\w*|kebab\\w* pack\\w*))|frozen (?:chicken|meat|kebab\\w*)|sausages?|nuggets", '(?:मछली|मछरी|झींगा|झिंगा|मीट|चिकन|मुर्ग[^ ]*|मटन|मांस)(?! (?:बिरयानी|करी|रोल|मोमो|अचार|की दुकान|के दुकान|की दोकान|के दोकान)) (?:[^ ]+ ){0,6}(?:फ्रीज|फ्रोज|फ्रोजन|प्रोसेस|पैक|पैकेट|पैकिट|यूनिट|प्लांट|फिले|एक्सपोर्ट|एक्सपोट)|(?:মাছ|মাছের|চিংড়ি|মাংস|মাংসের|চিকেন|মুরগি|মুরগির|খাসি|খাসির)(?! (?:বিরিয়ানি|কারি|রোল|আচার)) (?:[^ ]+ ){0,8}(?:প্রসেস|ফ্রিজ|ফ্রোজেন|প্যাক|প্যাকেট|ভ্যাকুয়াম|ফিলে|এক্সপোর্ট)|मीट प्रोसेस|(?:मछली|झींगा|मीट|चिकन|मुर्गा|मटन) (?:[^ ]+ ){0,5}(?:फ्रीज|प्रोसेस|यूनिट|प्लांट|पैकिंग)|(?:মাছ|চিংড়ি|মাংস|চিকেন) (?:[^ ]+ ){0,8}(?:প্রসেস|ফ্রিজ|প্যাক|ইউনিট)|চিকেন প্যাকেট|মাংসের প্যাকেট')],
     ['caterer', rx("cater(?:s|ing|er|ers)?|kaitering|ketaring|catring|ketering|halwai ki team", 'कैटरिंग|केटरिंग|कैटरर|হালুইকর|ক্যাটারিং|কেটারিং|ক্যাটারার')],
     ['hawker', rx("thel[aei]|thelaa|thele ?wal\\w*|re[dh][dhr]?i|rehri|rehdi|redi|pheri|feri|hawkers?|push ?cart|food ?cart|cart|(?:gali|gaanv|gaon|paray|parai) (?:gali|gaanv|gaon|paray|parai)|ghoom ?ghoom|ghum ?ghum|ghoom kar|ghum kar|(?:cycle|saikil|cykil|bicycle|scooty) (?:se|par|pe)|street vendor|street hawker|(?:sir|sar|sirr) (?:pe|par) (?:[^ ]+ )?tokr[ia]|tokr[ia] (?:le|lekar|leke|me|mein)", 'ठेला|ठेले|टोकरी|रेहडी|फेरी|घूम घूम|घूम के|साइकिल से|साइकिल पर|ঠেলা|ঝুড়ি|মাথায় করে|ফেরি|ঘুরে ঘুরে|সাইকেলে')],
-    ['restaurant', rx("baith ?(?:ke|kar) khaa?\\w*|sit and eat|seating|bho?ja?naa?lay\\w*|restau?ra?nts?|restaurents?|restorent|resturants?|restro|resto|cafes?|café|cloud ?kitchens?|cloud kichan|ghost kitchen|dine ?in|eater(?:y|ies)|pizzeria|bistro|biryani (?:shop|house|point|centre|center|corner)|bhater hotel|bhaater hotel|fast food (?:shop|centre|center|corner)|takeaway|take away", 'बैठ के खा|बैठकर खा|बैठ कर खा|बैठे के (?:जगह|इंतजाम|व्यवस्था)|বসে খা|বসার জায়গা|भोजनालय|भोजनालै|ভোজনালয়|रेस्टोरेंट|रेस्टोरेन्ट|रेस्टॉरेंट|रेस्टुरेंट|रेस्तरां|रेस्त्रां|रेस्तोरां|रेस्टोरंट|कैफे|क्लाउड किचन|फास्ट फूड|ভাতের হোটেল|রেস্টুরেন্ট|রেস্তোরা|ক্যাফে|ক্লাউড কিচেন')],
-    ['food_vending', rx("dhabas?|tiff?ins?|tifin|dabba (?:service|wala|walla|wallas)|kha+ne ka stall|dabb[ae] (?:\\w+ ){0,2}(?:bhej\\w*|pahu\\w*|supply)|mess|food ?stalls?|food ?trucks?|juice (?:ka |ki )?(?:stall|corner|shop|dukaa?n)|banquet\\w*|marriage hall|hostel (?:me |mein )?(?:khana|food)|litti chokha|home delivery (?:of )?(?:food|khana|khabar)|lunch box(?:es)?|lunch (?:\\w+ ){0,2}(?:bhej\\w*|send|deliver\\w*|pahu\\w*|supply)|(?:send|deliver|supply) (?:\\w+ ){0,2}lunch|meal service", 'बैंक्वेट|बैंकेट|बैंक्विट|बैंकट हॉल|मैरिज हॉल|मैरेज हॉल|ব্যাঙ্কোয়েট|ব্যাংকোয়েট|ম্যারেজ হল|ढाबा|टिफिन|टिफन|डब्बा सर्विस|(?:डब्बा|डब्बे|डिब्बा|डिब्बे) (?:[^ ]+ ){0,2}(?:भेज|पहुंचा|देत|सप्लाई)|लंच (?:बॉक्स|(?:[^ ]+ ){0,2}(?:भेज|पहुंचा|सप्लाई))|(?:दोपहर|दुपहर) का खाना (?:[^ ]+ ){0,2}(?:भेज|पहुंचा)|मेस |मेस$|जूस का स्टॉल|लिट्टी|ধাবা|টিফিন|টিফন|ডাব্বা|লাঞ্চ বক্স|খাবারের স্টল|কচুরির দোকান|হোম ডেলিভারি|মেস |জুসের দোকান')],
-    ['petty_retailer', rx("(?:chai|tea|chay|cha|coffee|snacks?|samosa|kachori|chaat|chat|pakoda|pakora|vada pav|momos?|paan|poha|jalebi|idli|dosa) (?:ki |ka |ke |er )?(?:\\w+ )?(?:dukaa?n|dokan|stall|istaal|shop|tapri|corner|point|counter)|tapri|tea ?stalls?|chai ?wal\\w*", 'চা (?:আর |ও )?(?:[^ ]+ )?(?:স্টল|দোকান|গুমটি|ঠেক)|চায়ের (?:[^ ]+ )?(?:স্টল|দোকান|গুমটি|ঠেক)|(?:चाय|चाह) (?:(?:की|का|के) )?(?:[^ ]+ )?(?:दुकान|दोकान|स्टॉल|स्टाल|गुमटी|टपरी|खोखा|अड्डा)|टी (?:स्टॉल|स्टाल|शॉप)|चाय बेच|चाह बेच|गुमटी|टपरी|खोखा|ठीहा|ठेहा|(?:समोसे|समोसा|पकौडे|पकौडी|पान|नाश्ते|जलेबी|पोहा|चाट|मोमो) (?:की|का|के) (?:दुकान|दोकान|स्टॉल|स्टाल)|চায়ের (?:[^ ]+ )?(?:দোকান|স্টল|গুমটি)|চা (?:বেচ|বিক্রি|দোকান)|টি (?:স্টল|শপ)|(?:চপের|পানের|তেলেভাজার) (?:[^ ]+ )?(?:দোকান|গুমটি|স্টল)|গুমটি')],
-    ['wholesaler', rx("mandi (?:me |mein )?(?:\\w+ ){0,3}(?:karobar|vyapar|business|gaddi)|supply (?:\\w+ ){0,6}to (?:\\w+ ){0,2}(?:hotels?|shops|caterers?|restaurants?)|(?:dukano|dukaano|dukandaro\\w*|shops|hotels?|stores|restaurants) (?:[^ ]+ ){0,3}(?:ko|me|mein) (?:[^ ]+ )?(?:supply|dete|deti|bechte)|supply(?:ing)? to (?:shops|hotels|stores|restaurants)|whole ?sal\\w*|thok|distribut\\w*|stockists?|dealer(?:ship)?|paikari|paikeri|aa?rot|aarhat|adhat|mandi|bulk me supply|supply to shops only|trader|trading", '(?:होटल|दुकान|दोकान|रेस्टोरेंट|कैटरर)[^ ]* (?:[^ ]+ ){0,9}(?:सप्लाई|सप्लाइ)|(?:मंडी|मण्डी) (?:में |मे )?(?:[^ ]+ ){0,4}(?:कारोबार|व्यापार|आढत|गद्दी|धंधा)|डिस्ट्रीबूट|डिस्ट्रिब्यूट|डिस्टीब्यूट|वितरक|(?:হোটেলে|দোকানে দোকানে|রেস্টুরেন্টে|হোটেলগুলো[^ ]*) (?:[^ ]+ ){0,5}?(?:সাপ্লাই|পাঠাই)|পাইকার|ডিস্ট্রিবিউট|थोक|(?:दुकानों|दुकानदारों|होटलों) (?:[^ ]+ ){0,3}(?:को|में) (?:[^ ]+ )?(?:सप्लाई|देते|देती|बेचते)|होलसेल|डिस्ट्रीब्यूट|आढत|মাছের আড়ত|আড়ত|(?:দোকানে|হোটেলে) (?:[^ ]+ )?(?:সাপ্লাই)|পাইকারি|হোলসেল|ডিস্ট্রিবিউট')],
-    ['retailer', rx("kiraa?n[ae]|grocer(?:y|ies)|general stores?|provision stores?|supermarkets?|super mart|departmental store|mudi|mudikhana|dukaa?n|dokaa?n|shops?|stores?|retail\\w*|only (?:\\w+ ){0,2}sell|just (?:\\w+ ){0,2}sell|(?:sirf|bas) (?:\\w+ ){0,3}bech\\w*|counter|sell packed|resell\\w*", 'किरान|दुकान|दोकान|दोखान|काउंटर|शॉप|परचून|सुपरमार्केट|(?<!ऑनलाइन )(?<!कोल्ड )स्टोर|মুদি|দোকান|কাউন্টার|শপ(?:ে|টা|টি)?(?![\\u0980-\\u09ff])(?! এ)|(?<!অনলাইন )(?<!কোল্ড )স্টোর')],
+    ['restaurant', rx("baith ?(?:ke|kar) khaa?\\w*|sit and eat|seating|bho?ja?naa?lay\\w*|restau?ra?nts?|restaurents?|restorent|resturants?|restro|resto|cafes?|café|cloud ?kitchens?|cloud kichan|ghost kitchen|dine ?in|eater(?:y|ies)|pizzeria|bistro|pubs?|resto ?bar|(?:biryani|pizzas?|burgers?|rolls?|noodles?|chowmein|chow ?mein|shawarma|shawerma|kababs?|kebabs?|sandwich(?:es)?|pasta|thali|parath[ae]s?|chinese|south indian) (?:ki |ka |ke )?(?:\\w+ )?(?:shop|house|hut|point|centre|center|corner|joint|outlet|counter|stall|dukaa?n)|snack bars?|food (?:joints?|corners?|courts?|outlets?)|bhater hotel|bhaater hotel|fast ?food(?: (?:ki |ka )?(?:shop|centre|center|corner|stall|joint|dukaa?n))?|takeaway|take away", 'बैठ के खा|बैठकर खा|बैठ कर खा|बैठे के (?:जगह|इंतजाम|व्यवस्था)|বসে খা|বসার জায়গা|भोजनालय|भोजनालै|ভোজনালয়|रेस्टोरेंट|रेस्टोरेन्ट|रेस्टॉरेंट|रेस्टुरेंट|रेस्तरां|रेस्त्रां|रेस्तोरां|रेस्टोरंट|कैफे|क्लाउड किचन|फास्ट फूड|(?:बिरयानी|पिज्जा|बर्गर|रोल|चाउमीन|चाइनीज) (?:की|का|के) (?:दुकान|दोकान|स्टॉल|स्टाल)|(?:বিরিয়ানির|রোলের|পিৎজার|চাউমিনের) (?:দোকান|স্টল)|ভাতের হোটেল|রেস্টুরেন্ট|রেস্তোরা|ক্যাফে|ক্লাউড কিচেন')],
+    ['food_vending', rx("dhabas?|tiff?ins?|tifin|dabba (?:service|wala|walla|wallas)|kha+ne ka stall|dabb[ae] (?:\\w+ ){0,2}(?:bhej\\w*|pahu\\w*|supply)|mess|food ?stalls?|food ?trucks?|juice (?:ka |ki )?(?:stall|corner|shop|dukaa?n|centre|center|bar|point|counter)|(?:supply|supplies|supplying|send|sends|deliver|delivers) (?:food|meals?|khaa?na) to (?:\\w+ )?(?:offices?|schools?|hostels?|compan(?:y|ies)|factor(?:y|ies)|hospitals?)|banquet\\w*|marriage hall|hostel (?:me |mein )?(?:khana|food)|litti chokha|home delivery (?:of )?(?:food|khana|khabar)|lunch box(?:es)?|lunch (?:\\w+ ){0,2}(?:bhej\\w*|send|deliver\\w*|pahu\\w*|supply)|(?:send|deliver|supply) (?:\\w+ ){0,2}lunch|meal service", 'बैंक्वेट|बैंकेट|बैंक्विट|बैंकट हॉल|मैरिज हॉल|मैरेज हॉल|ব্যাঙ্কোয়েট|ব্যাংকোয়েট|ম্যারেজ হল|ढाबा|टिफिन|टिफन|डब्बा सर्विस|(?:डब्बा|डब्बे|डिब्बा|डिब्बे) (?:[^ ]+ ){0,2}(?:भेज|पहुंचा|देत|सप्लाई)|लंच (?:बॉक्स|(?:[^ ]+ ){0,2}(?:भेज|पहुंचा|सप्लाई))|(?:दोपहर|दुपहर) का खाना (?:[^ ]+ ){0,2}(?:भेज|पहुंचा)|मेस |मेस$|जूस (?:का|की) (?:स्टॉल|स्टाल|दुकान|दोकान)|जूस सेंटर|लिट्टी|ধাবা|টিফিন|টিফন|ডাব্বা|লাঞ্চ বক্স|খাবারের স্টল|কচুরির দোকান|হোম ডেলিভারি|মেস |জুসের দোকান')],
+    ['petty_retailer', rx("(?<!frozen )(?<!packed )(?:chai|tea|chay|cha|coffee|snacks?|samos[ae]|kachori|chaat|chat|pakod[ae]|pakor[ae]|bhajiy[ae]|vada ?pav|momos?|paan|poha|jalebi|idli|dosa|pani ?puri|pao bhaji|pav bhaji|bhel(?: ?puri)?|gol ?gapp[ae]|ph?uchka|fuchka|dabeli|maggi|omelett?e|pop ?corn|corn|bhutt?[ae]|sugar ?cane(?: juice)?|gann[ae](?: ka ras)?|nariyal(?: pani)?|coconut(?: water)?|soda|shikanji|chole bhature|chole kulche) (?:ki |ka |ke |er )?(?:\\w+ )?(?:dukaa?n|dokan|stall|istaal|shop|tapri|corner|point|counter)|tapri|tea ?stalls?|chai ?wal\\w*|(?:sell|sells|selling) (?:hot |fresh |street )?(?:samos[ae]s?|momos?|pakod[ae]s?|pakor[ae]s?|kachoris?|vada ?pav|chaat|jalebis?|gol ?gapp[ae]s?|pani ?puri|bhel(?: ?puri)?|idlis?|dosas?|poha|pav bhaji|ph?uchka|bhutt[ae])|(?<!frozen )(?<!packed )(?:samos[ae]s?|momos?|pakod[ae]s?|pakor[ae]s?|kachoris?|vada ?pav|chaat|jalebis?|gol ?gapp[ae]s?|pani ?puri|bhel(?: ?puri)?|idlis?|dosas?|poha|pav bhaji|ph?uchka|bhutt[ae]) (?:aur \\w+ )?bech\\w*", 'চা (?:আর |ও )?(?:[^ ]+ )?(?:স্টল|দোকান|গুমটি|ঠেক)|চায়ের (?:[^ ]+ )?(?:স্টল|দোকান|গুমটি|ঠেক)|(?:चाय|चाह) (?:(?:की|का|के) )?(?:[^ ]+ )?(?:दुकान|दोकान|स्टॉल|स्टाल|गुमटी|टपरी|खोखा|अड्डा)|टी (?:स्टॉल|स्टाल|शॉप)|चाय बेच|चाह बेच|गुमटी|टपरी|खोखा|ठीहा|ठेहा|(?:समोसे|समोसा|पकौडे|पकौडी|पान|नाश्ते|जलेबी|पोहा|चाट|मोमो|मोमोज|गोलगप्पे|पानी ?पूरी|पानी ?पुरी|भेल|भुट्टे|गन्ने के रस|नारियल पानी|वडा पाव|पाव भाजी|पॉपकॉर्न|छोले भटूरे) (?:की|का|के) (?:दुकान|दोकान|स्टॉल|स्टाल)|চায়ের (?:[^ ]+ )?(?:দোকান|স্টল|গুমটি)|চা (?:বেচ|বিক্রি|দোকান)|টি (?:স্টল|শপ)|(?:চপের|পানের|তেলেভাজার|ফুচকার|মোমোর|আখের রসের|চাটের) (?:[^ ]+ )?(?:দোকান|গুমটি|স্টল)|গুমটি')],
+    ['wholesaler', rx("mandi (?:me |mein )?(?:\\w+ ){0,3}(?:karobar|vyapar|business|gaddi)|supply (?:\\w+ ){0,6}to (?:\\w+ ){0,2}(?:hotels?|shops|caterers?|restaurants?)|(?:dukano|dukaano|dukandaro\\w*|shops|hotels?|stores|restaurants) (?:[^ ]+ ){0,3}(?:ko|me|mein) (?:[^ ]+ )?(?:supply|dete|deti|bechte)|supply(?:ing)? to (?:shops|hotels|stores|restaurants)|whole ?sal\\w*|thok|distribut\\w*|stockists?|dealer(?:ship)?|(?:cold ?drinks?|soft ?drinks?|milk|doodh|bread|biscuits?|food|fmcg|namkeen|ice ?cream) agency|(?:food|grocery|kiraa?na|vegetable|sabzi|spices?|masala|provisions?) suppliers?|(?:i am|i'm|we are) (?:a |an )?(?:\\w+ )?suppliers?|suppliers? (?:hoo?n|hu|hun|hain)|^suppliers?$|paikari|paikeri|aa?rot|aarhat|adhat|mandi|bulk me supply|supply to shops only|trader|trading", '(?:होटल|दुकान|दोकान|रेस्टोरेंट|कैटरर)[^ ]* (?:[^ ]+ ){0,9}(?:सप्लाई|सप्लाइ)|(?:मंडी|मण्डी) (?:में |मे )?(?:[^ ]+ ){0,4}(?:कारोबार|व्यापार|आढत|गद्दी|धंधा)|डिस्ट्रीबूट|डिस्ट्रिब्यूट|डिस्टीब्यूट|वितरक|(?:হোটেলে|দোকানে দোকানে|রেস্টুরেন্টে|হোটেলগুলো[^ ]*) (?:[^ ]+ ){0,5}?(?:সাপ্লাই|পাঠাই)|পাইকার|ডিস্ট্রিবিউট|थोक|(?:दुकानों|दुकानदारों|होटलों) (?:[^ ]+ ){0,3}(?:को|में) (?:[^ ]+ )?(?:सप्लाई|देते|देती|बेचते)|होलसेल|डिस्ट्रीब्यूट|आढत|মাছের আড়ত|আড়ত|(?:দোকানে|হোটেলে) (?:[^ ]+ )?(?:সাপ্লাই)|পাইকারি|হোলসেল|ডিস্ট্রিবিউট')],
+    ['retailer', rx("kiraa?n[ae]|grocer(?:y|ies)|(?:milk|doodh) (?:booths?|parlou?rs?)|general stores?|provision stores?|supermarkets?|super mart|departmental store|mudi|mudikhana|dukaa?n|dokaa?n|shops?|stores?|retail\\w*|only (?:\\w+ ){0,2}sell|just (?:\\w+ ){0,2}sell|(?:sirf|bas) (?:\\w+ ){0,3}bech\\w*|counter|sell packed|resell\\w*", 'किरान|दुकान|दोकान|दोखान|काउंटर|शॉप|परचून|सुपरमार्केट|(?<!ऑनलाइन )(?<!कोल्ड )स्टोर|মুদি|দোকান|কাউন্টার|শপ(?:ে|টা|টি)?(?![\\u0980-\\u09ff])(?! এ)|(?<!অনলাইন )(?<!কোল্ড )স্টোর')],
   ];
   // words that only say shop, and words that say what is on its shelves
   const BARE = fx(/^(?:dukaa?n\w*|dokaa?n\w*|shops?|stores?|दुकान[^ ]*|दोकान[^ ]*|दोखान[^ ]*|शॉप|দোকান[^ ]*|শপ[^ ]*)$/iu);
   const SOLD = rx('khaa?ne|khana|food|foods|grocer\\w*|kiraa?na|ration|general|snacks?|meat|chicken|fish|eggs?|fruits?|vegetables?|sabzi|sabji|mutton|anda|ande', 'खाने|खाना|खाय|राशन|किरान|परचून|मीठा|मिठा|सब्जी|तरकारी|फल |फलों|अंडा|अंडे|मांस|मछली|मछरी|खाद्य|খাবার|খাদ্য|মুদি|মাছ|মাংস|মুরগি|ডিম|সবজি|ফল ');
   // a canteen that sends her an order is a customer, not her own business
   const BUYS = /^(orders?|supply|supplies|sell|selling|sells|sold|deliver|delivers|delivery|send|sending|contract)$/, TOWARDS = /^(from|to|for|in)$/;
+  const SUBJ_ME = fx(/^(i|we|main|mai|hum|ham|मैं|हम|আমি|আমরা)$/u);
   const TAKER = new Set(['caterer', 'canteen', 'restaurant', 'retailer', 'wholesaler', 'food_vending', 'petty_retailer', 'hotel']);
+  const TAKES = fx(/^(buys?|purchases?|takes?|kharidt[ae]|khareedt[ae]|let[ae]|mangwat[ae]|mangat[ae]|खरीदत[ाे]|लेत[ाे]|मंगवात[ाे]|মেয়|কেনে|নেয়)$/u), MINE = fx(/^(my|our|mer[aei]|hamar[aei]|humar[aei]|mujhse|humse|hamse|me|us|मेर[ाीे]|हमार[ाीे]|मुझसे|हमसे|আমার|আমাদের)$/u);
   function customer(L, m) {
+    for (let k = m.j + 1, mine = false; k <= m.j + 7 && L.T[k] && !L.T[k].p; k++) { if (SUBJ_ME.test(L.T[k].w)) break; if (MINE.test(L.T[k].w)) mine = true; if (TAKES.test(L.T[k].w) && (mine || L.T.slice(k + 1, k + 5).some(t => MINE.test(t.w)))) return true; }   // a caterer buys my pickles
     const T = L.T, nx = T[m.j + 1] ? T[m.j + 1].w : '', nn = T[m.j + 2] ? T[m.j + 2].w : '';
     if (fx(/^(ko|को|কে|walon|waalon|वालों|वालन)$/u).test(nx) || (fx(/^(wala|wale|vala|vale|वाला|वाले|वाली|ওয়ালা)$/u).test(nx) && fx(/^(log|logon|logan|sab|sabh|लोग|लोगन|लोगों|सब|सभ|লোক|লোকেদের)$/u).test(nn)) || (/^(se|से|থেকে)$/u.test(nx) && fx(/^(order|orders|ऑर्डर|আর্ডার|অর্ডার)$/u).test(nn))) return true;
     let to = false; for (let k = m.i - 1, n = 0; k >= 0 && n < 9 && !T[k].p; k--, n++) { if (TOWARDS.test(T[k].w)) to = true; else if (to && BUYS.test(T[k].w)) return true; }
@@ -2757,6 +2764,18 @@ window.VV_READY = false;
   const COOKS = new Set(['restaurant', 'food_vending', 'hawker', 'petty_retailer', 'canteen', 'dairy', 'meat', 'mill', 'relabeller', 'repacker', 'transporter', 'storage', 'caterer', 'hotel', 'wholesaler']);
   const WEDDING = rx("birthdays?|janam ?din|janmdin|kitty|anniversary|jonmodin|(?<!meri )(?<!hamari )shaa?di\\w*(?! (?:ke baad|se pah?le|ho (?:gay|gai)|hui))|sadi(?! ke baad)|biyah|byah|vivah|weddings?|(?<!after )(?<!after my )marriages?|lagan|barat|baraat|biye|biye ?bari\\w*|annoprashon|annaprashan|part(?:y|ies)|functions?|events?|bhoj|terahvi|mundan|birthday part(?:y|ies)|reception|sangeet", 'किटी|बर्थडे|बर्थ डे|जन्मदिन|पार्टी (?:और|या|के|का|की|वाल|आ )|पार्टियों|सालगिरह|জন্মদিন|বার্থডে|পার্টিতে|পার্টির|ফাংশন|(?<!मेरी )(?<!हमारी )(?<!हमार )(?:शादी|सादी|ब्याह|बियाह|विवाह)(?! (?:के बाद|के बाद से|से पहले|हो गई|हो गइल|हुई))|वेडिंग|मैरिज|बारात|बरात|रिसेप्शन|मुंडन|तेरहवीं|पार्टी में|फंक्शन|लगन|भोज|(?:বিয়ে|বিযে)(?!র পর| হয়| করে)|সাদি |সাদির|শাদি|ওয়েডিং|ম্যারেজ|বিবাহ|রিসেপশন|পৈতে|শ্রাদ্ধ|অন্নপ্রাশন|অনুষ্ঠান');
   const COOKSERVE = rx("stalls? (?:\\w+ )?(?:laga\\w*|set ?up|put up)|counter (?:\\w+ )?laga\\w*|service (?:de\\w*|di\\w*|dila)|bana(?:ne|ve|we|wane) ja\\w*|khaa?na ban\\w*|khana pak\\w*|cook(?:s|ed|ing)?|serv\\w*|paros\\w*|jaa?ke|jaa?kar|jake|jaake|jate|jaate|ranna|poribeshon|theka|thika|halwai|haluai|jaila|banaila|banaaila|on site|onsite|at the venue", '(?:स्टाल|स्टॉल|काउंटर) (?:[^ ]+ )?लगा|सर्विस दे|(?:बनाने|बनावे|बनावे के|रांधे) जा|(?:স্টল|কাউন্টার) (?:[^ ]+ )?(?:লাগাই|দিই|দি |বসাই)|সার্ভিস দি|(?:বানাতে|রাঁধতে|করতে) যাই|खाना बना|खाना परोस|परोस|पका|खिला|खिआ|खिया|सर्व (?:कर|भी)|कुकिंग|सर्विंग|रान्ह|रांध|जाकर|जाके|ठेका|हलुआई|हलवाई|রান্না|পরিবেশন|রাঁধ|খাওয়াই|খাওয়ানো|সার্ভ|কুকিং');
+
+  const BOTH = rx("baker(?:y|ies)|beker[iy]|ice ?cream (?:parlou?rs?|corners?|centres?|centers?)|(?:cake|pastry|sweets?|mithai|chocolate) parlou?rs?|sweet ?marts?", 'बेकरी|बैकरी|आइसक्रीम पार्लर|আইসক্রিম পার্লার|বেকারি|বেকারী'), COOK_BY = rx("halwaa?i|haluwai|haluai|rasoiy[ae]|bawarchi|khansama|chefs?|(?:i am|i'm|we are) (?:a |an )?(?:\\w+ )?cooks?|cook (?:hoo?n|hu|hun|hain)", 'हलवाई|रसोइया|रसोइये|बावर्ची|खानसामा|হালুইকর|রাঁধুনি|বাবুর্চি');
+  // words that only say food and not which
+  const ANY_FOOD = fx(/^(foods?|khaa?na|khaa?ne|khabar|meals?|lunch|dinner|breakfast|nashta|nasta|a+ha+r|खाना|खाने|भोजन|নাস্তা|খাবার)$/u);
+  const SPICE = rx('masala\\w*|haldi|mirch\\w*|dhani?ya|jeera|spices?|turmeric|chill?i(?:es)?|coriander|cumin', 'मसाल|हल्दी|मिर्च|धनिया|जीरा|মশলা|মসলা|হলুদ|লঙ্কা'), GRAIN = rx('atta|aata|ata|flour|gehu\\w*|wheat|rice|chawal|dhaa?n|daa?l|besan|grains?|anaa?j|pulses?|maida', 'आटा|आटे|गेहूं|चावल|धान|दाल|अनाज|बेसन|मैदा|আটা|গম|চাল|ধান|ডাল'), CHAKKI = fx(/^(cha?k+i|चक्की|চাক্কি|চাকি)$/u);
+  const STREET = fx(/^(road|rd|colony|nagar|chowk|bazaa?r|market|gate|crossing|phatak|lane|gali|area|enclave|vihar|puram|quarters?|circle|roundabout|layout|extension|sector|रोड|कॉलोनी|कालोनी|नगर|चौक|बाजार|गेट|फाटक|गली|রোড|কলোনি|নগর|মোড|মোড়|বাজার|গেট)$/u);   // Airport road and Railway colony are addresses
+  const HOME_AFTER = fx(/^ ?(?:se (?:hoo?n|hun|hu|hain|aaya|aaye|aayi)|k[aei] (?:hoo?n|hun|hu|hain|rehn[^ ]*|rahn[^ ]*)|से (?:हूं|हैं|आए|आया|आई)|(?:के|का|की) (?:हूं|हैं|रहने))(?= |$)/u), HOME_BEFORE = /(?:^| )(?:i am|i'm|im|we are|we're|originally|hail|native|belong) (?:\w+ )?(?:from|of|to) $/;
+  const PREMISES = rx("units?|branch\\w*|factor(?:y|ies)|outlets?|plants?|warehouses?|godowns?|kitchens?|shops?|dukaa?n\\w*|offices?|daftar|hotels?|restaurants?|dhab[ae]s?", 'यूनिट|ब्रांच|फैक्ट|प्लांट|गोदाम|किचन|दुकान|दफ्तर|ऑफिस|होटल|ढाब|শাখা|কারখানা|গোডাউন|দোকান|অফিস');
+  const UNSOLD = fx(/ (?:do not|don't|dont|not|never|nahi|nahin|नहीं) (?:[^ ]+ ){0,2}(?:sell|bech|order|बेच|ऑर्डर)|(?:bech[^ ]*|order[^ ]*|sell|बेच[^ ]*|ऑर्डर[^ ]*) (?:[^ ]+ )?(?:nahi|nahin|नहीं)(?= |$)/u);
+  const WATER = /water|pa+ni|पानी|वाटर|জল|ওয়াটার/iu;
+  const PROFIT = rx('profits?|munaa?f[ae]|bachat|bacht[aei]|margin', 'मुनाफ|बचत|बचता|মুনাফা|লাভ'), TURN = rx('bech\\w*|bik\\w*|sales?|sell\\w*|sold|turnover', 'बेच|बिक|বিক্রি|বেচ');
+  const RATING = /\b(rating|ratings|review|reviews|rated|zomato|swiggy|amazon|google|flipkart|blinkit)\b|रेटिंग|जोमैटो|स्विगी|রেটিং/u;
 
   const CITY = { up: ['Uttar Pradesh', "varanasi|baghpat|hapur|firozabad|banaras|benares|kashi|lucknow|kanpur|agra|noida|ghaziabad|meerut|bareilly|bareli|prayagraj|allahabad|gorakhpur|mathura|aligarh|jhansi|ayodhya|sitapur|ballia|baliya|deoria|hathras|mughalsarai|uttar pradesh|u ?p", 'यूपी|यू पी|ইউপি|फिरोजाबाद|हापुड|कुशीनगर|मिर्जापुर|चंदौली|वाराणसी|बनारस|लखनऊ|कानपुर|आगरा|नोएडा|गाजियाबाद|मेरठ|बरेली|प्रयागराज|गोरखपुर|मथुरा|सीतापुर|बलिया|अलीगढ|अलीगड|आजमगढ|मऊ |जौनपुर|काशी|उत्तर प्रदेश|বারাণসী|বারানসী|বেনারস|আলিগড়|আলীগড়|লখনউ|কানপুর|উত্তর ?প্রদেশ'],
     br: ['Bihar', 'patna|gaya|muzaffarpur|mujaffarpur|darbhanga|chhapra|siwan|ara|arrah|buxar|buksar|bhagalpur|bihar', 'पटना|गया जिला|मुजफ्फरपुर|दरभंगा|छपरा|सीवान|आरा |बक्सर|बिहार|भागलपुर|সিওয়ান|পাটনা|বিহার|মুজাফ্ফরপুর'],
@@ -2786,7 +2805,7 @@ window.VV_READY = false;
     ['claim', rx("(?:sugar|diabetes|bp|cancer|ghutn\\w*|dard|pain|immunity|motapa|weight) (?:\\w+ ){0,3}(?:khatam|cure\\w*|theek|thik|boost\\w*|loss|kam kar\\w*)|(?:cures?|boosts?|treats?|heals?) (?:\\w+ ){0,2}(?:sugar|diabetes|immunity|pain|cancer)|doctor recommended|label par (?:\\w+ ){0,3}likh\\w*", 'शुगर.{0,14}(?:खत्म|ठीक)|ব্যথা.{0,12}(?:কমে|সারে)')],
     ['scope', rx("gst|udyam|mudra|loan|subsid(?:y|ies)|trade ?mark|brand name (?:register|protect)\\w*|patent|shop act|trade licen[cs]e|income tax|legal notice|bis|isi mark|fire noc", 'जीएसटी|लोन|मुद्रा|उद्यम|ট্রেডমার্ক|লোন|জিএসটি')],
     ['person', rx("(?:insaan|insan|aadmi|human|person|agent|mitra|someone|kisi|expert) (?:\\w+ ){0,3}(?:baat|bat|talk|speak|connect|milao|call)\\w*|(?:talk|speak|connect|call) (?:\\w+ ){0,3}(?:human|person|someone|agent|mitra|expert|officer)|baat kara\\w*|call me", 'किसी से बात|इंसान से|मित्र से बात|কারও সাথে কথা|মানুষের সাথে')],
-    ['fee', rx("(?:kitn[aei]|how much|what|kya) (?:\\w+ ){0,3}(?:fees?|kharch\\w*|kharcha|cost|charge|paisa lag\\w*|paise lag\\w*)|fees? (?:\\w+ ){0,2}(?:kitn[aei]|kya)|cost kya", 'कितनी फीस|फीस कितनी|कितना खर्च|কত টাকা লাগ|ফি কত')],
+    ['fee', rx("(?:kitn[aei]|how much|what|kya) (?:\\w+ ){0,3}(?:fees?|kharch\\w*|kharcha|cost|charge|paisa lag\\w*|paise lag\\w*)|fees? (?:\\w+ ){0,2}(?:kitn[aei]|kya)|cost kya|how much (?:\\w+ ){0,5}pay|kitn[aei] (?:pais[ae]|rup\\w+) (?:\\w+ ){0,2}(?:de(?:na|ne|ni)|bhar\\w*)", 'कितनी फीस|फीस कितनी|कितना खर्च|कितन[ाे] (?:पैसा|पैसे|रुपये|रुपए) (?:[^ ]+ )?(?:दे|भर|लग)|কত টাকা (?:লাগ|দিতে)|ফি কত')],
     ['time', rx("kitn[aei] (?:din|time|samay|waqt|dino\\w*)|how (?:long|many days)|kab tak|when will i get", 'कितने दिन|कितना समय|कब तक|কত দিন|কতদিন')],
     ['docs', rx("(?:kaun ?s[aei]|kya kya|which|what) (?:\\w+ ){0,2}(?:kaaga[zj]\\w*|kagaj\\w*|documents?|papers?|dastavez)", 'कौन से कागज|क्या क्या कागज|কী কী কাগজ|কি কি কাগজ')],
     ['source', rx("(?:kahan|kaha|where) (?:\\w+ ){0,2}(?:likha|written)|kaun ?sa (?:niyam|kanoon|rule|section)|which (?:rule|law|section|clause)|source kya|proof kya|show (?:me )?the (?:rule|source|law)", 'कहां लिखा|कौन सा नियम|কোথায় লেখা')],
@@ -2795,7 +2814,8 @@ window.VV_READY = false;
     ['thanks', rx("thanks|thank you|thankyou|dhanya\\w*|shukriya|dhonnobad|bye", 'धन्यवाद|शुक्रिया|ধন্যবাদ')],
   ];
   const YES = fx(/^(?:ji |han? |haa?n? |ok |arre |haan )*(haa?n|han|ha|haanji|hanji|haan ji|ji|yes|yeah|yep|yup|ok|okay|sahi|theek|thik|bilkul|right|correct|sure|hya|hyan|hyaa|ho|barobar|true|sab sahi|हां|जी|सही|ठीक|बिल्कुल|হ্যা|ঠিক|হ্যাঁ)(?=$|[\s,.!?।])/u);
-  const NO = fx(/^(?:ji |are |arre )*(nahi|nahin|nhi|nai|na|naa|no|nope|not|never|galat|wrong|naikhe|नहीं|नही|ना|नइखे|गलत|না|নেই|নয|ভুল)(?=$|[\s,.!?।])/u);
+  const NOT_SURE = fx(/^(?:ji |i am |i'm )?(not (?:really |very |too )?sure|no idea|no clue|nahi (?:pata|malum|maloom|jaant[aei])|नहीं (?:पता|मालूम|जानत))(?=$|[\s,.!?।])/u), HAAN_NAHI = fx(/^(?:haa?n|yes|हां|হ্যা|হ্যাঁ) (?:[,.] )?(nahi|nahin|nhi|नहीं|नही|না)(?=$|[\s,.!?।])/u);
+  const NO = fx(/^(?:(?:ji|bilkul|bilkool|are|arre|arey|oh|well|sir|madam|didi|bhaiya|जी|बिल्कुल|बिलकुल|अरे|जि|জি|একদম|আরে) (?:[,.!।] )?)*(nahi|nahin|nhi|nai|na|naa|no|nope|not|never|galat|wrong|naikhe|नहीं|नही|ना|नइखे|गलत|না|নেই|নয|ভুল)(?=$|[\s,.!?।])/u);
   const GREET = fx(/^(namaste|namaskar|namaskaram|hello|hi|hey|pranam|salaam|salam|good (?:morning|evening|afternoon)|nomoshkar|नमस्ते|नमस्कार|हेलो|हैलो|परनाम|প্রণাম|নমস্কার|হ্যালো)/u);
   const FIX = rx("nahi nahi|nahin nahin|are nahi|arre nahi|sorry|mat likh\\w*|galat|actually no|no no|na na|correction|matlab nahi|i mean", 'नहीं नहीं|ना ना|अरे नहीं|सॉरी|गलत कह|না না|ভুল বল');
 
@@ -2810,10 +2830,90 @@ window.VV_READY = false;
     return 'English';
   }
 
+  // ---------- a brother, a friend or a neighbour who also works with food. That is not her business ----------
+  const POSS = fx(/^(my|our|mer[aei]|meraa|hamar|hamaar|hamar[aei]|hamaar[aei]|humar[aei]|amar|amader|मेरा|मेरी|मेरे|हमारा|हमारी|हमारे|हमार|আমার|আমাদের)$/u);
+  const AGE = fx(/^(chh?ot[aei]|bad[aei]|elder|younger|older|big|small|little|best|old|good|ek|one|sag[aei]|puran[aei]|छोटा|छोटी|छोटे|बड़ा|बड़ी|बड़े|एक|सगा|सगी|सगे|पुराना|पुराने|বড়|ছোট|এক|মেজ|সেজ)$/u);
+  const HOUSE = fx(/^(husband|wife|pati|patni|biwi|bivi|father|mother|dad|mom|mum|papa|mummy|pitaji|maa|son|daughter|bet[aei]|sasur|saas|parents|पति|पत्नी|बीवी|पिता|पिताजी|पापा|माँ|मम्मी|बेटा|बेटी|बेटे|ससुर|सास|স্বামী|স্ত্রী|বউ|বাবা|মা|ছেলে|মেয়ে|শ্বশুর|শাশুড়ি)$/u);
+  const KIN = fx(/^(bhai|bhaiya|bhaiyya|behe?n|behan|bahe?n|bahan|didi|dost|saheli|chacha|chachi|mama|mami|mausa|mausi|bua|fufa|jija|jeeja|sala|saala|sali|saali|devar|jeth|bhabhi|nanad|cousins?|brothers?|sisters?|friends?|uncles?|aunts?|aunty|aunties|relatives?|rishtedaa?r|भाई|बहन|दीदी|दोस्त|सहेली|चाचा|चाची|मामा|मामी|मौसा|मौसी|बुआ|फूफा|जीजा|साला|साले|साली|देवर|जेठ|भाभी|ननद|रिश्तेदार|ভাই|দাদা|বোন|দিদি|বন্ধু|বান্ধবী|কাকা|কাকি|কাকিমা|মামা|মামি|মাসি|মেসো|পিসি|জামাইবাবু|দেওর|বৌদি|আত্মীয়)$/u);
+  const NEAR = fx(/^(padosi|padosan|padosee|padausi|pados|neighbou?rs?|husband|wife|pati|patni|पड़ोसी|पड़ोसन|पड़ोस|पति|पत्नी|প্রতিবেশী|পড়শি|স্বামী|স্ত্রী)$/u);   // these need no "my" before them, "bhaiya" and "didi" alone only greet
+  const ME = fx(/^(i|i'm|im|i've|i'll|we|we're|we've|we'll|main|mai|mae|hum|ham|hm|hoon|hun|hu|hoo|khud|myself|ourselves|mine|ours|apn[aei]|us|mujhe|mujhse|mujhko|humse|hamse|humko|hume|humein|hamni|मैं|मै|हम|हूँ|खुद|अपना|अपनी|अपने|मुझे|मुझसे|हमसे|हमें|हमनी|আমি|আমরা|নিজে|নিজের|নিজেরা)$/u);
+  const SELF = fx(/^(i|we|me|myself|main|mai|mae|hum|ham|khud|मैं|मै|हम|खुद|আমি|আমরা|নিজে)$/u);
+  const OBJ = fx(/^(ko|se|को|से|কে)$/u), KE = fx(/^(ke|k|के)$/u), VIA = fx(/^(liye|liy[ae]|lie|sa+th|yaha+n?|ghar|zariye|through|लिए|लिये|साथ|यहाँ|घर|ज़रिए)$/u);
+  const AND = fx(/^(aur|and|or|और|अउर|आ|আর|এবং)$/u), LEADS = /^(aur|and|also|actually|waise|vaise|well|so|but|lekin|idhar|udhar|yahan|wahan|hello|hi|namaste|ji|sir|madam|haan|yes|no|nahi)$/;
+  const bare = t => (t ? t.w.replace(/'s$|'$/, '') : '');
+  // where a person of the family or a friend stands as the one who does the work. 0 if nobody does
+  function person(c, k) {
+    let x = k; const own = POSS.test(bare(c[x])); if (own) x++; while (AGE.test(bare(c[x]))) x++;
+    const w = bare(c[x]); if (!(own ? KIN.test(w) || HOUSE.test(w) || NEAR.test(w) : NEAR.test(w))) return 0;
+    const a = bare(c[x + 1]); if (OBJ.test(a) || (KE.test(a) && VIA.test(bare(c[x + 2])))) return 0;   // she sells to a friend
+    return x + 1 < c.length ? (HOUSE.test(w) ? 2 : 1) : 3;   // 3 is only a name, as in "my brother and I"
+  }
+  // her words and the words about somebody else, each with its clauses in place
+  function apart(L) {
+    const cl = []; let c = []; c.by = '';
+    for (const t of L.T) { if (t.p || JOIN.test(t.w)) { if (c.length) { cl.push(c); c = []; } c.by = t.w; } else c.push(t); } if (c.length) cl.push(c);
+    let who = 0, house = false; const marks = cl.map((x, n) => {
+      const mine = x.some((t, i) => ME.test(t.w) || (POSS.test(t.w) && !person(x, i)));
+      let k = 0; while (k < x.length - 1 && LEADS.test(x[k].w)) k++;
+      const last = n && cl[n - 1][cl[n - 1].length - 1], both = last && AND.test(x.by) && SELF.test(last.w);   // "main aur meri behen" is the two of them
+      const p = mine || both ? 0 : person(x, k); if (mine || both) who = 0; else if (p === 3) return 0; else if (p) { who = 1; if (p === 2) house = true; }
+      return who;
+    });
+    if (!marks.includes(1)) return null;
+    const without = n => { let out = '', at = 0; cl.forEach((x, i) => { if (marks[i] !== n) return; out += L.text.slice(at, x[0].at) + '. '; at = x[x.length - 1].end; }); return out + L.text.slice(at); };
+    return { me: without(1), they: without(0), house, mine: marks.includes(0) };
+  }
+  const THERE = fx(/(?:^| )(?:usme|usmein|usmen|us mein|usi mein|wahan|wahaan|vahan|wahin|there|in it|उसमें|उसी में|वहां|वहीं|ওখানে|সেখানে)(?: |$)/u);
+  const WE_ALSO = fx(/(?:^| )(?:we (?:also|too)|(?:hum|ham) (?:[^ ]+ ){0,4}bhi|(?:हम|हमनी) (?:[^ ]+ ){0,4}(?:भी|भि)|আমরা (?:[^ ]+ ){0,4}ও)(?: |$)/u);
+  const HERS = new Set(['own_website', 'marketplace']);   // a son who builds the website builds it for her
+  function readApart(two, text, o) {
+    const theirs = read(two.they, { whole: true }), facts = theirs.heard.filter(h => !HERS.has(h.fact)); if (!facts.length && !theirs.sales) return null;
+    const mine = read(two.me, { ...o, whole: true }), kind = mine.facts.kind && mine.facts.kind.value, works = kind || (mine.facts.caterer && mine.facts.caterer.value) || ((!two.house || (theirs.facts.kind && theirs.facts.kind.value !== 'manufacturer' && find(lex(two.me), PRODUCT).length)) && (mine.isFood || mine.maybe.work || mine.maybe.serves || mine.maybe.shop));
+    if (!works && !(o.facts && o.facts.kind)) return null;                        // nothing of her own is named, so this is the business she asks about
+    if (two.house && !(o.facts && o.facts.kind) && ((kind === 'retailer' && (!theirs.facts.kind || theirs.facts.kind.value === 'manufacturer')) || THERE.test(mine.S) || WE_ALSO.test(mine.S))) return null;   // one makes and the other sells, she cooks at his place or "we also cater", that is one family business
+    const all = read(text, { ...o, whole: true });
+    for (const h of all.heard) if (HERS.has(h.fact) && !(h.fact in mine.facts)) { mine.facts[h.fact] = all.facts[h.fact]; mine.heard.push(h); }
+    mine.maybe.other = (facts[0] || {}).words || theirs.sales.span;
+    return Object.assign(mine, { intent: all.intent, lang: all.lang, idNumber: all.idNumber, place: mine.place || all.place });
+  }
+
+  // ---------- money somebody asks her for. The price of an agent is not her sales, and an officer who wants cash is a case for the helpline ----------
+  const OFFICER = rx("officers?|inspectors?|sahab|sahe?b|sahib|saab|adhikari|afsar|babu", 'अधिकारी|इंस्पेक्टर|अफसर|साहब|साहेब|बाबू|অফিসার|ইন্সপেক্টর|সাহেব|বাবু');
+  const AGENT = rx("agents?|dalaa?l\\w*|brokers?|bichaul\\w*|consultants?|vakeel|vakil|lawyer|cyber ?(?:cafe|wal[aei])?|cafe ?wal[aei]|csc|ca", 'एजेंट|दलाल|बिचौल|वकील|साइबर|সাইবার|এজেন্ট|দালাল|উকিল');
+  const CLAIMS = rx("maang\\w*|mang(?:ta|te|ti|e|i)?|ask(?:s|ed|ing)?|demand\\w*|want(?:s|ed)?|charg\\w*|quot\\w*|says?|said|le rah\\w*|leta|lete|bol rah\\w*|bola|bole|bata rah\\w*|chah rah\\w*", 'मांग|ले रहा|ले रहे|लेता|लेते|चाह रह|चार्ज|बोल रह|बोला|बता रह|বলছে|বলেছে|চাইছে|চায়|চেয়েছে|নিচ্ছে|নেয়');
+  const GAVE = rx("paid|pay|paying|diy[ae]|de du|de doon|de dun|dun|doon", 'दिया|दिए|दे दूं|দিয়েছি|দিলাম');
+  const PAYS = rx("(?:should|do|shall|must|will|would|can) (?:i|we) (?:\\w+ ){0,3}pay|(?:i|we) (?:\\w+ ){0,2}(?:have to|must|should|need to) pay|de(?:na|ne|ni) (?:pad\\w*|ho(?:ga|nge|gi)|chahiye)|fees?", '(?:देना|देने|देनी) (?:पड|हो)|फीस|দিতে হ|ফি(?= |$)');
+  const INCOME = rx("bech\\w*|bik\\w*|sales?|sell\\w*|sold|kama\\w*|earn\\w*|turnover|income", 'बेच|बिक|कमा|বিক্রি|বেচ|আয়');
+  const plain = w => w.replace(/[०-९]/g, d => d.charCodeAt(0) - 0x966).replace(/[০-৯]/g, d => d.charCodeAt(0) - 0x9E6).replace(/[₹,]/g, '');   // ₹5,000 and ५००० are 5000
+  const CASH = fx(/^(\d{3,}|\d+k|\d+rs|lakhs?|lacs?|haza+r|hajaa?r|sau|rs|rup[aiey]+s?|rupees?|taka|pais[ae]|money|cash|लाख|हजार|सौ|रुपये|रुपए|रुपया|पैसा|पैसे|লাখ|লক্ষ|হাজার|টাকা|পয়সা)$/u);
+  const SUBJ = fx(/^(i|we|main|mai|hum|ham|मैं|हम|আমি|আমরা)$/u);
+  function priceAsked(L, sales) {
+    const T = L.T, cut = k => T[k].p || JOIN.test(T[k].w), part = k => { let s = k, e = k; while (s > 0 && !cut(s - 1)) s--; while (e < T.length - 1 && !cut(e + 1)) e++; return [s, e]; };
+    const inside = (re, [s, e]) => find(L, re).filter(m => m.i >= s && m.j <= e), W = T.map(t => (t.p ? '' : plain(t.w)));
+    let from = -1, to = -1; if (sales) { const want = plain(flat(sales.span)).replace(/ /g, ''); for (let k = 0; k < W.length && from < 0; k++) for (let n = 1, w = W[k]; w && want.startsWith(w); w += W[k + n], n++) { if (w === want) { from = k; to = k + n - 1; break; } if (!W[k + n]) break; } }
+    const ours = k => from >= 0 && k >= from && k <= to;
+    // the amount that stands closest to the word is the one that is asked for
+    const amount = (p, k) => { let best = -1; for (let x = p[0]; x <= p[1]; x++) if ((CASH.test(W[x]) || ours(x)) && (best < 0 || Math.abs(x - k) < Math.abs(best - k))) best = x; return best; };
+    const hers = a => { let s = a, e = a; const m = x => W[x] && (CASH.test(W[x]) || ours(x)); while (m(s - 1)) s--; while (m(e + 1)) e++; for (let x = s; x <= e; x++) if (ours(x)) return [s, e]; return null; };   // "2000 rupaye" is one amount
+    for (const m of [...find(L, CLAIMS), ...find(L, GAVE)]) {
+      const p = part(m.i), a = amount(p, m.i), gave = find(L, GAVE).some(g => g.i === m.i); if (a < 0 || inside(INCOME, p).length) continue;
+      const off = inside(OFFICER, p), who = [...off, ...inside(AGENT, p)]; if (!who.length) continue;
+      let me = -1; for (let k = p[0]; k < m.i; k++) if (SUBJ.test(T[k].w)) me = k;
+      if (!gave && me >= 0 && !who.some(w => w.i > me && w.i < m.i)) continue;             // she is the one who asks
+      return { id: !off.length ? 'fee' : gave ? 'bribe' : 'inspector', words: m.words, drop: hers(a) };
+    }
+    for (const m of find(L, PAYS)) { let s = m.i, e = m.i; while (s > 0 && !T[s - 1].p) s--; while (e < T.length - 1 && !T[e + 1].p) e++;
+      const p = [s, e], a = from >= s && to <= e ? from : -1; if (a >= 0 && !inside(INCOME, p).length) { let x = s, y = e; while (!CASH.test(W[x]) && !ours(x)) x++; while (!CASH.test(W[y]) && !ours(y)) y--; return { id: 'fee', words: m.words, drop: [x, y] }; } }
+    // what is left over is not what she sells for
+    if (from >= 0) { const p = part(from); if (inside(PROFIT, p).length && !inside(TURN, p).length) return { id: null, words: inside(PROFIT, p)[0].words, drop: hers(from), profit: true }; }
+    return null;
+  }
+
   // ---------- the reader ----------
   function read(text, o) {
     o = o || {};
-    const L = lex(text), S = L.s, heard = [], facts = {}, maybe = {};
+    const L = lex(text); if (!o.whole) { const two = apart(L), r = two && readApart(two, text, o); if (r) return r; }
+    const S = L.s, heard = [], facts = {}, maybe = {};
     const set = (fact, value, words, extra) => {
       const old = heard.findIndex(h => h.fact === fact); if (old >= 0) heard.splice(old, 1);
       facts[fact] = Object.assign({ value }, extra); heard.push({ fact, value, words: String(words || '').trim() });
@@ -2821,13 +2921,14 @@ window.VV_READY = false;
     const fixes = find(L, FIX), lastFix = fixes.length ? fixes[fixes.length - 1].i : -1;
     // after "no, sorry" only what follows counts, if it says the same kind of thing again
     const kept = ms => { const after = ms.filter(m => m.i > lastFix && !m.no); return lastFix >= 0 && after.length ? after : ms; };
-    const yn = YES.test(S) ? 'yes' : NO.test(S) ? 'no' : null;
+    const yn = NOT_SURE.test(S) ? null : NO.test(S) || HAAN_NAHI.test(S) ? 'no' : YES.test(S) ? 'yes' : null;
 
     // kind of business
     const isFood = find(L, FOOD).length > 0;
     const made = find(L, MAKE).filter(m => !m.no && !(m.i && POST.test(L.T[m.i - 1].w)));   // Hindi puts the no before the verb
     let kinds = [];
     for (const [k, re] of KINDS) for (const m of find(L, re)) if (!(k === 'repacker' && PROCESS.test(flat(m.words)))) kinds.push({ k, ...m });   // buying mangoes and packing pickle is making, not packing
+    if (find(L, SPICE).length && !find(L, GRAIN).length) kinds.forEach(m => { if (m.k === 'mill' && CHAKKI.test(flat(m.words))) m.k = 'manufacturer'; });
     kinds = kept(kinds).filter(m => !(TAKER.has(m.k) && customer(L, m)));
     const wed = find(L, WEDDING), cs = find(L, COOKSERVE);
     const cat = kinds.filter(m => m.k === 'caterer');
@@ -2864,9 +2965,9 @@ window.VV_READY = false;
     // short answers to the question about the kind
     if (!kind && o.asked === 'kind' && L.T.filter(t => !t.p).length <= 9) {   // only a short answer, a long message has to name the business
       const A = [[/(sirf|only|just|bas).{0,12}(bech|sell|resell)|बेचत|বিক্রি/u, 'retailer'], [/bana|make|pack|बना|पैक|বানা|তৈরি/u, 'manufacturer'], [/khila|paros|serve|cook|खिला|परोस|রান্না/u, 'restaurant'], [/bech|sell|bikri/u, 'retailer']];
-      const hit = A.find(([re]) => re.test(S)); if (hit) { kind = hit[1]; kw = L.text; }
+      const hit = A.find(([re, k]) => re.test(S) && !(k !== 'retailer' && find(L, MAKE).length && !made.length)); if (hit) { kind = hit[1] === 'retailer' && !kinds.length && find(L, MEAL).length && !find(L, PRODUCT).length && !find(L, PLANT).length && !/\b(?:sirf|only|just|bas|pack\w*)\b/.test(S) ? 'cooked' : hit[1]; kw = L.text; }
     }
-    if (kind === 'retailer' && !isFood && (!o.asked || o.asked === 'kind') && !(o.facts && (o.facts.kind || o.facts.foods)) && live.every(m => m.k !== 'retailer' || BARE.test(m.words)) && !find(L, SOLD).length) { kind = null; kw = ''; maybe.shop = live[0].words; }
+    if (kind === 'retailer' && !isFood && (!o.asked || o.asked === 'kind') && !(o.facts && (o.facts.kind || o.facts.foods)) && live.every(m => m.k !== 'retailer' || BARE.test(m.words)) && !find(L, SOLD).length && !(o.choice && !live.length)) { maybe.shop = live.length ? live[0].words : kw; kind = null; kw = ''; }
     const shop = [null, 'retailer', 'wholesaler', 'storage', 'transporter', 'hawker'].includes(kind);
     const nf = !isFood && !hotel.length && shop ? find(L, NOTFOOD) : [];
     if (nf.length) { maybe.notFood = nf[0].words; kind = null; }
@@ -2879,25 +2980,31 @@ window.VV_READY = false;
     else if (kind === 'caterer') set('caterer', true, kw);
 
     // outside our rule pack, a person takes these
-    const outside = find(L, rx("(?:packaged |mineral |drinking |bottled |ro )+water(?! se)|water (?:bottles?|plant|bottling)|paani ki (?:bottles?|botal|botalein)|pani ki bottle|slaughter\\w*|abattoir|butcher\\w*|qasai|kasai|novel food|wine|beer|liquor|alcohol\\w*|sharaa?b|daa?ru|gutkh?a|paan masala|tobacco|pet food|cattle feed|animal feed|mid ?day meal", 'मिनरल वाटर|पानी की बोतल|बोतलबंद पानी|कसाई|बूचड|शराब|गुटखा|तंबाकू|मिड डे मील|মিনারেল ওয়াটার|জলের বোতল|কসাই|মদ |গুটখা')).filter(m => !m.no);
+    const seller = ['retailer', 'wholesaler', 'storage', 'transporter', 'petty_retailer', 'hawker', 'food_vending', 'restaurant', 'canteen', 'hotel', 'caterer'].includes(kind || (o.facts && o.facts.kind && o.facts.kind.value));
+    const outside = find(L, rx("(?:packaged |mineral |drinking |bottled |ro )+water(?! se)|water (?:bottles?|plant|bottling)|paani ki (?:bottles?|botal|botalein)|pani ki bottle|slaughter\\w*|abattoir|butcher\\w*|qasai|kasai|novel food|wine|beer|liquor|alcohol\\w*|sharaa?b|daa?ru|gutkh?a|paan masala|tobacco|pet food|cattle feed|animal feed|mid ?day meal", 'मिनरल वाटर|पानी की बोतल|बोतलबंद पानी|कसाई|बूचड|शराब|गुटखा|तंबाकू|मिड डे मील|মিনারেল ওয়াটার|জলের বোতল|কসাই|মদ |গুটখা')).filter(m => !m.no && !(WATER.test(flat(m.words)) && !made.length && !/plant|bottling|प्लांट/.test(S) && (seller || find(L, TURN).length)));   // a shop that sells bottled water is a shop
 
     // "achaar ka kaam, ghar se": work with a packed food at home means she makes it, unless she speaks of selling
-    if (!facts.kind && !catering && !Object.keys(maybe).some(k => k === 'notFood' || k === 'farmer') && find(L, PRODUCT).length && find(L, WORK).length && !find(L, SELLS).length) maybe.work = true;
+    const none = !facts.kind && !catering && !Object.keys(maybe).some(k => k === 'notFood' || k === 'farmer'), told = !(o.asked && o.asked !== 'kind') && !(o.facts && o.facts.kind);
+    if (none && find(L, PRODUCT).length && find(L, WORK).length && !find(L, SELLS).length) maybe.work = true;
+    if (none && told && !maybe.serves && !maybe.hotel && !maybe.shop && !staff.length) {
+      const both = find(L, BOTH).filter(m => !m.no), by = find(L, COOK_BY).filter(m => !m.no), foods = find(L, FOOD).filter(m => !m.no && !ANY_FOOD.test(flat(m.words)));
+      if (by.length) maybe.serves = by[0].words; else if (both.length || (foods.length && L.T.filter(t => !t.p).length <= 5)) maybe.work = true;
+    }
 
     // yes or no facts
     const said = find(L, HEARSAY), hearsay = m => said.some(h => h.j >= m.i - 5 && h.i <= m.j + 5);
-    const flag = (fact, re, yes, no) => { const ms = kept(find(L, re, true).filter(m => !hearsay(m))); if (!ms.length) return null; const pos = ms.find(m => !m.no); set(fact, pos ? yes : no, (pos || ms[0]).words); return pos ? 'yes' : 'no'; };
+    const flag = (fact, re, yes, no, skip) => { const ms = kept(find(L, re, true).filter(m => !hearsay(m) && !(skip && skip(m)))); if (!ms.length) return null; const pos = ms.find(m => !m.no); set(fact, pos ? yes : no, (pos || ms[0]).words); return pos ? 'yes' : 'no'; };
     flag('marketplace', rx("amazon|emazon|amezon|flip ?kart|flip ?cart|filip\\w*|swigg?y|swigi|zomato|jomato|blink ?it|zepto|meesho|big ?basket|jio ?mart|ondc|dunzo|instamart|delivery apps?|online apps?|online delivery", 'अमेज|अमेजन|अमेजॉन|एमेज|फ्लिप|फिलिप|स्विगी|स्वीगी|जोमैटो|जोमाटो|ब्लिंकिट|(?:আ|অ্যা|এ|অ)মাজন|ফ্লিপকার্ট|সুইগি|জোমাটো'), true, false);
-    flag('imports', rx("imports?|importing|importer|imported|videsh se|foreign se|from abroad|bahar ke desh se|(?:china|dubai|nepal|italy|thailand|spain|turkey|usa|america|vietnam|malaysia|iran|afghanistan|indonesia|singapore|korea|japan|france|europe)(?: (?:aur|and) \\w+)? se (?:[^ ]+ ){0,8}(?:mang\\w*|mangwa\\w*|la[ta]\\w*|import\\w*)", 'ইম্পোর্ট|ইমপোট|ইম্পোট|इंपोर्ट|इम्पोर्ट|आयात|विदेश से|(?:चीन|दुबई|नेपाल|इटली|थाईलैंड|स्पेन|टर्की|अमेरिका|वियतनाम|मलेशिया|ईरान|अफगानिस्तान|इंडोनेशिया|सिंगापुर|कोरिया|जापान|फ्रांस|यूरोप)(?: और [^ ]+)? से (?:[^ ]+ ){0,8}(?:मंग|लाते|लाता|लाती)|(?:চিন|দুবাই|নেপাল|ইতালি|থাইল্যান্ড|স্পেন|আমেরিকা|ভিয়েতনাম|মালয়েশিয়া|জাপান) থেকে (?:[^ ]+ ){0,8}(?:আনি|আনা|আমদানি)|ইমপোর্ট|আমদানি|বিদেশ থেকে'), true, false);
-    flag('exports', rx("(?:goes|going|go|gone|sent|exported|shipped) (?:\\w+ ){0,2}to (?:dubai|abu dhabi|america|usa|us|london|england|uk|canada|nepal|gulf|saudi|qatar|kuwait|oman|bahrain|singapore|australia|germany|japan|bangladesh|sri lanka|malaysia|europe)|bahar (?:ke |ka )?des(?:h|ho|hon)? (?:me |mein |ko )?(?:bhej\\w*|bech\\w*|jaa?t\\w*)|exports?|exporting|exporter|eksport|expot|videsh (?:me |mein )?(?:bhej\\w*|bech\\w*)|ship\\w* (?:abroad|overseas|to (?:the )?(?:usa?|uk|dubai|america|canada|gulf))|sell\\w* (?:abroad|overseas)|(?:dubai|abu dhabi|america|amrika|usa|us|london|england|uk|canada|nepal|gulf|saudi|qatar|kuwait|oman|bahrain|singapore|australia|germany|japan|bangladesh|sri lanka|malaysia) (?:\\w+ ){0,4}(?:bhej\\w*|bech\\w*|pathai\\w*|jaa?ta|jaa?la)|(?:bhej\\w*|send|sending|sell|selling|supply|supplying) (?:\\w+ ){0,4}(?:to|in) (?:dubai|abu dhabi|america|amrika|usa|us|london|england|uk|canada|nepal|gulf|saudi|qatar|kuwait|oman|bahrain|singapore|australia|germany|japan|bangladesh|sri lanka|malaysia)", '(?:बाहर|बहरी) (?:के |का )?(?:देश|देस|मुल्क)[^ ]* (?:में |को |मे )?(?:[^ ]+ ){0,2}(?:भेज|बेच|जाता|जाती|जाला|एक्सप)|(?:বাইরের|অন্য) দেশে (?:[^ ]+ ){0,3}(?:পাঠা|যায়|বিক্রি|বেচি)|एक्सपोर्ट|एक्सपोट|निर्यात|विदेश (?:में |को |भी )?(?:[^ ]+ ){0,2}(?:भेज|बेच|जाता|जाती|जाला)|(?:दुबई|दुबाई|दुबै|अबू धाबी|अमेरिका|अमरीका|लंदन|इंग्लैंड|कनाडा|कैनेडा|नेपाल|सऊदी|कतर|कुवैत|ओमान|बहरीन|सिंगापुर|ऑस्ट्रेलिया|आस्ट्रेलिया|जर्मनी|जापान|बांग्लादेश|श्रीलंका|मलेशिया) (?:[^ ]+ ){0,4}(?:भेज|बेच|जाता|जाती|जाला|सप्लाई)|এক্সপোর্ট|এক্সপোট|রপ্তানি|বিদেশে (?:[^ ]+ ){0,2}(?:পাঠা|যায়|বিক্রি|সাপ্লাই)|(?:দুবাই|আমেরিকা|লন্ডন|কানাডা|নেপাল|সৌদি|কাতার|সিঙ্গাপুর|অস্ট্রেলিয়া|জার্মানি|জাপান|বাংলাদেশ|মালয়েশিয়া)[^ ]{0,4} (?:[^ ]+ ){0,3}(?:পাঠা|বিক্রি|বেচ|সাপ্লাই|যায়|সেল)'), true, false);
+    flag('imports', rx("imports?|importing|importer|imported|videsh se|foreign se|from abroad|bahar ke desh se|(?:china|dubai|nepal|italy|thailand|spain|turkey|usa|america|vietnam|malaysia|iran|afghanistan|indonesia|singapore|korea|japan|france|europe)(?: (?:aur|and) \\w+)? se (?:[^ ]+ ){0,8}(?:mang\\w*|mangwa\\w*|la[ta]\\w*|import\\w*)", 'ইম্পোর্ট|ইমপোট|ইম্পোট|इंपोर्ट|इम्पोर्ट|आयात|विदेश से|(?:चीन|दुबई|नेपाल|इटली|थाईलैंड|स्पेन|टर्की|अमेरिका|वियतनाम|मलेशिया|ईरान|अफगानिस्तान|इंडोनेशिया|सिंगापुर|कोरिया|जापान|फ्रांस|यूरोप)(?: और [^ ]+)? से (?:[^ ]+ ){0,8}(?:मंग|लाते|लाता|लाती)|(?:চিন|দুবাই|নেপাল|ইতালি|থাইল্যান্ড|স্পেন|আমেরিকা|ভিয়েতনাম|মালয়েশিয়া|জাপান) থেকে (?:[^ ]+ ){0,8}(?:আনি|আনা|আমদানি)|ইমপোর্ট|আমদানি|বিদেশ থেকে'), true, false, m => /^(?:imported|इंपोर्टेड|इम्पोर्टेड|আমদানি করা)$/u.test(flat(m.words)) && (seller || find(L, TURN).length > 0));   // imported chocolates on the shelf are not her import
+    flag('exports', rx("(?:goes|going|go|gone|sent|exported|shipped) (?:\\w+ ){0,2}to (?:dubai|abu dhabi|america|usa|us|london|england|uk|canada|nepal|gulf|saudi|qatar|kuwait|oman|bahrain|singapore|australia|germany|japan|bangladesh|sri lanka|malaysia|europe)|bahar (?:ke |ka )?des(?:h|ho|hon)? (?:me |mein |ko )?(?:bhej\\w*|bech\\w*|jaa?t\\w*)|exports?|exporting|exporter|eksport|expot|videsh (?:me |mein )?(?:bhej\\w*|bech\\w*)|ship\\w* (?:abroad|overseas|to (?:the )?(?:usa?|uk|dubai|america|canada|gulf))|(?:sell\\w*|send\\w*|supply\\w*) (?:\\w+ ){0,5}(?:abroad|overseas|outside india)|(?:dubai|abu dhabi|america|amrika|usa|us|london|england|uk|canada|nepal|gulf|saudi|qatar|kuwait|oman|bahrain|singapore|australia|germany|japan|bangladesh|sri lanka|malaysia) (?:\\w+ ){0,4}(?:bhej\\w*|bech\\w*|pathai\\w*|jaa?ta|jaa?la)|(?:bhej\\w*|send|sending|sell|selling|supply|supplying) (?:\\w+ ){0,4}(?:to|in) (?:dubai|abu dhabi|america|amrika|usa|us|london|england|uk|canada|nepal|gulf|saudi|qatar|kuwait|oman|bahrain|singapore|australia|germany|japan|bangladesh|sri lanka|malaysia)", '(?:बाहर|बहरी) (?:के |का )?(?:देश|देस|मुल्क)[^ ]* (?:में |को |मे )?(?:[^ ]+ ){0,2}(?:भेज|बेच|जाता|जाती|जाला|एक्सप)|(?:বাইরের|অন্য) দেশে (?:[^ ]+ ){0,3}(?:পাঠা|যায়|বিক্রি|বেচি)|एक्सपोर्ट|एक्सपोट|निर्यात|विदेश (?:में |को |भी )?(?:[^ ]+ ){0,2}(?:भेज|बेच|जाता|जाती|जाला)|(?:दुबई|दुबाई|दुबै|अबू धाबी|अमेरिका|अमरीका|लंदन|इंग्लैंड|कनाडा|कैनेडा|नेपाल|सऊदी|कतर|कुवैत|ओमान|बहरीन|सिंगापुर|ऑस्ट्रेलिया|आस्ट्रेलिया|जर्मनी|जापान|बांग्लादेश|श्रीलंका|मलेशिया) (?:[^ ]+ ){0,4}(?:भेज|बेच|जाता|जाती|जाला|सप्लाई)|এক্সপোর্ট|এক্সপোট|রপ্তানি|বিদেশে (?:[^ ]+ ){0,2}(?:পাঠা|যায়|বিক্রি|সাপ্লাই)|(?:দুবাই|আমেরিকা|লন্ডন|কানাডা|নেপাল|সৌদি|কাতার|সিঙ্গাপুর|অস্ট্রেলিয়া|জার্মানি|জাপান|বাংলাদেশ|মালয়েশিয়া)[^ ]{0,4} (?:[^ ]+ ){0,3}(?:পাঠা|বিক্রি|বেচ|সাপ্লাই|যায়|সেল)'), true, false, m => /^(quality|qualiti|grade|class|variety|क्वालिटी|कोटि|কোয়ালিটি)$/u.test(L.T[m.j + 1] ? L.T[m.j + 1].w : ''));
     if (facts.exports && facts.exports.value && find(L, rx("only (?:for )?export\\w*|export only|sirf export|sirf videsh|eou|100 ?(?:percent)? export\\w*", 'सिर्फ एक्सपोर्ट|सिर्फ विदेश')).length) set('eou', true, 'export only');
-    flag('health_products', rx("ashwagandha|giloy|jadi ?buti\\w*|herbal|ayurved\\w*|supplements?|protein powder|nutraceutical\\w*|immunity|moringa|spirulina|vitamins?|sugar control\\w*|diabet\\w*|weight loss|kadha|kaadha|medicinal|health (?:drinks?|mix|products?)|probiotic\\w*", 'अश्वगंधा|गिलोय|जडी|हर्बल|आयुर्वेद|सप्लीमेंट|शुगर कंट्रोल|काढा|इम्यूनिटी|হার্বাল|আয়ুর্বেদ|আযুর্বেদ|সাপ্লিমেন্ট'), true, false);
+    flag('health_products', rx("ashwagandha|giloy|jadi ?buti\\w*|herbal|ayurved\\w*|supplements?|protein powder|nutraceutical\\w*|immunity|moringa|spirulina|vitamins?|sugar control\\w*|diabet\\w*|weight loss|kadha|kaadha|medicinal|health (?:drinks?|mix|products?)|probiotic\\w*", 'अश्वगंधा|गिलोय|जडी|हर्बल|आयुर्वेद|सप्लीमेंट|शुगर कंट्रोल|काढा|इम्यूनिटी|হার্বাল|আয়ুর্বেদ|আযুর্বেদ|সাপ্লিমেন্ট'), true, false, () => seller && !made.some(m => !m.no));
 
     // her own website or app
     const site = kept(find(L, rx("web ?sites?|web ?saits?|web ?sait|wesait|websait|wabsite|(?:own|our|my|apna|apni|apne|hamara|hamari|humari|humara) (?:online )?(?:app|store|online shop|online store)|shopify|online store", 'वेबसाइट|वैबसाइट|वेब साइट|वेबसाईट|अपना ऐप|अपने ऐप|ওয়েব ?সাইট|ওযেব ?সাইট|নিজের অ্যাপ')));
     if (site.length) {
       const m = site[site.length - 1], planned = near(L, m, PLAN, 7, 7) && !near(L, m, rx('already|chal rahi|chalti|order aata|orders come', 'पहले से'), 6, 6);
-      if (!near(L, m, rx('nahi aati|foscos|sarkari|government', 'सरकारी'), 2, 3)) set('own_website', planned ? 'planned' : m.no ? 'no' : 'yes', m.words);
+      if (!near(L, m, rx('nahi aati|foscos|sarkari|government', 'सरकारी'), 2, 3)) set('own_website', planned ? 'planned' : m.no || UNSOLD.test(S.slice(L.T[m.j].b)) ? 'no' : 'yes', m.words);
     }
 
     // home and kitchen
@@ -2909,7 +3016,7 @@ window.VV_READY = false;
     const kih = find(L, rx("ghar (?:ki|ke|ka) (?:hi )?(?:rasoi|kitchen|kichen|kichan)|(?:rasoi|kitchen) (?:\\w+ ){0,2}(?:ghar ke andar|aangan)|home kitchen|kitchen at home|barir ranna\\w*|my (?:own )?kitchen at home|ghar ke (?:hi )?kitchen|(?:rasoi|kitchen)(?: ghar)? (?:\\w+ ){0,1}ghar (?:ki|ka|ke) hi|same kitchen (?:\\w+ ){0,4}(?:family|home)|(?:usi|isi) (?:rasoi |kitchen )?(?:me|mein) ghar ka (?:bhi )?kha+na", 'रसोई घर की ही|किचन घर का ही|(?:उसी|इसी) (?:रसोई |किचन )?में घर का (?:भी )?खाना|घर की ही रसोई|घर की रसोई|घर के ही किचन|घर के किचन|घर में रसोई|আমার রান্নাঘর|বাডির রান্নাঘর')).filter(m => !m.no);
     if (kih.length) { set('kitchen_in_home', true, kih[0].words); if (!facts.home_based) set('home_based', true, kih[0].words); }
 
-    if (maybe.work && facts.home_based && facts.home_based.value) { set('kind', 'manufacturer', find(L, PRODUCT)[0].words); delete maybe.work; }
+    if (maybe.work && facts.home_based && facts.home_based.value && (find(L, PRODUCT).length || find(L, BOTH).length)) { set('kind', 'manufacturer', (find(L, PRODUCT)[0] || find(L, BOTH)[0]).words); delete maybe.work; }
 
     // water
     const ws = kept([['borewell', rx("bore ?wells?|boring|bore ka|hand ?pumps?|tube ?wells?|nalkoop|kuan|kuen|ground ?water", 'बोरिंग|बोरवेल|हैंडपंप|नलकूप|कुएं|বোরিং|টিউবওয়েল|টিউবওযেল|নলকূপ')], ['tanker', rx('tankers?', 'टैंकर|ট্যাঙ্কার')],
@@ -2925,10 +3032,11 @@ window.VV_READY = false;
     if (own.length) { const p = own.find(x => x.m.some(m => !m.no)); if (p) set('constitution', p.v, p.m.find(m => !m.no).words); else if (own[0].v !== 'proprietor') set('constitution', 'proprietor', own[0].m[0].words); }
 
     // places
-    const seen = PLACES.map(p => ({ state: p.state, m: find(L, p.re) })).filter(p => p.m.length).sort((a, b) => a.m[0].i - b.m[0].i);
+    const named = PLACES.map(p => ({ state: p.state, m: find(L, p.re) })).filter(p => p.m.length).sort((a, b) => a.m[0].i - b.m[0].i);
+    const native = p => p.m.every(m => HOME_AFTER.test(S.slice(L.T[m.j].b)) || HOME_BEFORE.test(S.slice(0, L.T[m.i].a))), seen = named.some(p => !native(p)) ? named.filter(p => !native(p)) : named;   // she comes from Bihar and works in Delhi
     let place = null;
     if (seen.length) { place = { state: seen[0].state, name: seen[0].m[0].words }; }
-    const units = find(L, rx("(?:two|2|do|dono|teen|three|3|several|many|multiple|kai|duto|both) (?:\\w+ )?(?:states?|rajy\\w*|pradesh)|(?:branch\\w*|units?|factor(?:y|ies)|outlets?|kitchens?|warehouses?|plants?) in (?:two|2|three|several|many|different) states|dusre rajya|other states? (?:me |mein )?(?:unit|branch|factory)|head office", 'दो राज्य|कई राज्य|दूसरे राज्य|দুই রাজ্য')).filter(m => !m.no);
+    const units = find(L, rx("(?:two|2|do|dono|teen|three|3|several|many|multiple|kai|duto|both) (?:\\w+ )?(?:states?|rajy\\w*|pradesh)|(?:branch\\w*|units?|factor(?:y|ies)|outlets?|kitchens?|warehouses?|plants?) in (?:two|2|three|several|many|different) states|dusre rajya|other states? (?:me |mein )?(?:unit|branch|factory)|head office", 'दो राज्य|कई राज्य|दूसरे राज्य|দুই রাজ্য')).filter(m => !m.no && !(/^\S+ (?:\S+ )?(?:states?|rajy\S*|pradesh|राज्य|রাজ্য)$/u.test(flat(m.words)) && find(L, TURN).length && !find(L, PREMISES).length));   // selling in two states is not two units
     const pair = seen.length > 1 && /\b(ek|one|first|ekta|1)\b.{0,60}\b(dusr\w*|doosr\w*|other|another|second|ekta)\b|(?:एक|पहलि).{0,60}(?:दुसर)|(?:একটা).{0,60}(?:আর একটা|আরেকটা)|\b(units?|branches|factories|outlets|shops|kitchens|plants)\b/u.test(S) && find(L, rx("factor\\w*|units?|branch\\w*|outlets?|plants?|warehouses?|kitchens?|shops|freezer", 'फैक्ट्री|यूनिट|ब्रांच|কারখানা|ইউনিট')).length;
     const states = [...new Set(seen.map(p => p.state))], premises = rx("hotels?|restaurants?|offices?|daftar|godowns?|warehouses?|factor\\w*|units?|branch\\w*|outlets?|plants?|kitchens?|shops?|dukaa?n\\w*", 'होटल|रेस्टोरेंट|दफ्तर|ऑफिस|आफिस|गोदाम|फैक्ट|यूनिट|ब्रांच|प्लांट|दुकान|हेड ऑफिस|অফিস|গুদাম|গোডাউন|হোটেল|কারখানা|ইউনিট|দোকান|ব্রাঞ্চ');
     const both = states.length > 1 && /\b(?:dono|both|duno|dunu) (?:jagah|jagha|jaga|places?|states?|rajy\w*|taraf)\b|(?:दोनों|दोनो|दुनो|दुनु|दूनो) (?:जगह|जगहा|राज्य|तरफ)|(?:দু|দুই|দুটো) (?:জায়গা|রাজ্য|জাযগা)|\bek\b.{1,30}\b(?:aur|and) ek\b|एक .{1,30} (?:और|आ|अउर) एक |একটা .{1,30}(?:আর|ও) একটা /u.test(S) && find(L, premises).length;
@@ -2941,19 +3049,20 @@ window.VV_READY = false;
     // sites with their own rows
     const outsideOf = rx('paas|near|bahar|samne|outside|opposite|bagal|lage', 'पास|बाहर|सामने|লাগে|কাছে|লগে');
     const at = [['railway', rx("railway(?: station| istesan| platform)?|(?:rail )?(?:station|istesan)(?: ke andar| platform| par| pe| mein| me)|platform", 'रेलवे स्टेशन|रेलवे|प्लेटफार्म|प्लेटफॉर्म|प्लेटफारम|(?<!पुलिस )(?<!बस )(?<!पेट्रोल )(?:स्टेशन|स्टेसन|इस्टेशन|टेसन|टीसन|टेशन|टिसन) (?:(?:के )?(?:अंदर|अन्दर|भीतर|अंदरे|भीतरे)|पर|पे|प |में|मे )|রেল ?স্টেশন|রেলওয়ে|প্ল্যাটফর্ম|প্লাটফর্ম|(?<!পুলিশ )(?<!বাস )(?:স্টেশনের|স্টেশন|ইস্টিশনের|ইস্টিশন) (?:ভিতর|ভেতর|মধ্যে)|(?<!পুলিশ )(?<!বাস )স্টেশনে(?!র)')], ['airport_seaport', rx("airports?|sea ?ports?|hawai adda|bandargaa?h", 'एयरपोर्ट|हवाई अड्डा|बंदरगाह|বিমানবন্দর|এয়ারপোর্ট')], ['central_canteen', rx("central (?:government|govt|sarkar\\w*) (?:\\w+ ){0,3}(?:office|building|canteen)|kendra sarkar (?:\\w+ ){0,3}(?:office|daftar|canteen|building)|(?:central|kendriya) (?:government |govt |sarkar\\w* )?(?:office|daftar|canteen|premises|parisar|building)|income tax office|crpf|bsf|army canteen", '(?:केंद्र|केन्द्र|केंद्रीय|केन्द्रीय|सेंट्रल|सेन्ट्रल) (?:[^ ]+ ){0,4}(?:कार्यालय|दफ्तर|ऑफिस|आफिस|ओफिस|कैंटीन|कैन्टीन|बिल्डिंग|भवन)|इनकम टैक्स|आयकर (?:भवन|विभाग|दफ्तर)|(?:কেন্দ্রীয়|কেন্দ্র|সেন্ট্রাল) (?:[^ ]+ ){0,4}(?:অফিস|দফতর|দপ্তর|ক্যান্টিন|বিল্ডিং|ভবন)|ইনকাম ট্যাক্স|আয়কর (?:ভবন|দফতর)|केंद्रीय.{0,14}(?:कार्यालय|दफ्तर|कैंटीन)')], ['central_agency', rx('fci|central warehous\\w*|cwc', 'एफसीआई')]]
-      .map(([v, re]) => ({ v, m: find(L, re).filter(m => !m.no && !near(L, m, outsideOf, 2, 3)) })).filter(x => x.m.length);
+      .map(([v, re]) => ({ v, m: find(L, re).filter(m => !m.no && !near(L, m, outsideOf, 2, 3) && !(L.T[m.j + 1] && STREET.test(L.T[m.j + 1].w))) })).filter(x => x.m.length);
     if (at.length && at[0].v === 'central_canteen' && !['canteen', 'restaurant', 'food_vending', 'petty_retailer', 'retailer', 'caterer', null].includes(kind)) at.length = 0;
     if (at.length) { set('central_premises', true, at[0].m[0].words); set('central_site', at[0].v, at[0].m[0].words); }
 
-    const star = S.match(/\b(\d|one|two|three|four|five|ek|do|teen|chaa?r|paa?nch) ?(?:star|sitara)|(\d) ?(?:स्टार|सितारा)/u);
+    const lodging = hotel.length || o.asked === 'hotel_stars' || (kind || (o.facts && o.facts.kind && o.facts.kind.value)) === 'hotel' || /\b(property|properties|resort|lodge|homestay)\b/.test(S);
+    const star = lodging && (o.asked === 'hotel_stars' || !RATING.test(S)) ? S.match(/\b(\d|one|two|three|four|five|ek|do|teen|chaa?r|paa?nch) ?(?:star|sitara)|(\d) ?(?:स्टार|सितारा)/u) : null;
     if (star) { const v = { one: 1, two: 2, three: 3, four: 4, five: 5, ek: 1, do: 2, teen: 3, char: 4, chaar: 4, panch: 5, paanch: 5 }[star[1]] || +(star[1] || star[2]); set('hotel_stars', v >= 5 ? 'five_plus' : 'up_to_four', star[0]); if (!facts.kind && !maybe.hotel) set('kind', 'hotel', star[0]); }
     else if (o.asked === 'hotel_stars' && (yn === 'no' || fx(/(no|without|nahi|bina|नहीं|না).{0,14}(rating|star|रेटिंग)|(rating|star).{0,10}(nahi|no|नहीं|নেই)/u).test(S))) set('hotel_stars', 'none', L.text);
 
     // sales, always read back before use
     const idn = G ? G.idNumber(text) : null;
-    let money = String(text); for (const x of N.parseQuantities(money)) money = money.toLowerCase().replace(x.span, ' ');
-    money = money.replace(/[\d०-९০-৯][\d,.०-९০-৯]*\s*(?:sq ?ft|square feet|people|log\b|logon|aadmi|students?|seats?|plates?|packets?|pieces?|pcs|orders?|customers?|boxes|workers?|staff|years? old|saal purani|star|लीटर|किलो|लोग|आदमी|प्लेट|पैकेट|লিটার|কেজি|জন|প্যাকেট)/giu, ' ');
-    const sales = idn ? null : N.parseSales(money, { volunteered: o.asked !== 'turnover_inr' });
+    const goods = text => { let t = String(text); for (const x of N.parseQuantities(t)) t = t.toLowerCase().replace(x.span, ' '); return t.replace(/[\d०-९০-৯][\d,.०-९০-৯]*\s*(?:sq ?ft|square feet|people|log\b|logon|aadmi|students?|seats?|plates?|packets?|pieces?|pcs|orders?|customers?|boxes|workers?|staff|years? old|saal purani|star|लीटर|किलो|लोग|आदमी|प्लेट|पैकेट|লিটার|কেজি|জন|প্যাকেট)/giu, ' '); };
+    const yearly = text => (idn ? null : N.parseSales(goods(text), { volunteered: o.asked !== 'turnover_inr' })); let sales = yearly(text); const price = priceAsked(L, sales);
+    if (price) { maybe[price.profit ? 'profit' : 'price'] = price.words; if (price.drop) sales = yearly(L.text.slice(0, L.T[price.drop[0]].at) + ' ' + L.text.slice(L.T[price.drop[1]].end)); }   // the rest of what she said is read again without it
 
     // short answers to the question that was asked
     const q = o.asked, has = k => k in facts, B = { yes: true, no: false };
@@ -2978,11 +3087,12 @@ window.VV_READY = false;
     // what she wants, apart from the facts
     let intent = null;
     if (idn) intent = { id: 'id', words: idn };
-    else for (const [id, re] of INTENT) { const m = find(L, re); if (m.length) { intent = { id, words: m[0].words }; break; } }
+    else for (const [id, re] of INTENT) { const m = find(L, re); if (m.length && !(id === 'reset' && L.T.filter(t => !t.p).length > 5)) { intent = { id, words: m[0].words }; break; } }
+    if (price && price.id && (!intent || intent.id === 'why' || intent.id === 'person')) intent = { id: price.id, words: price.words };
     if (!intent && GREET.test(S) && !heard.length) intent = { id: 'greet', words: '' };
     // "without a licence" inside a question about the need for one is not a plan to dodge it
     if (intent && intent.id === 'why' && (heard.length || sales)) intent = null;
-    return { heard, facts, maybe, outside: outside.length ? outside[0].words : null, intent, yes: yn === 'yes', no: yn === 'no', sales, place, isFood, lang: lang(text), idNumber: idn };
+    return { heard, facts, maybe, outside: outside.length ? outside[0].words : null, intent, yes: yn === 'yes', no: yn === 'no', sales, place, isFood, lang: lang(text), idNumber: idn, S };
   }
 
   // the text shown in the chat never carries an ID or card number
@@ -3030,7 +3140,7 @@ window.VV_READY = false;
     imports: L('Kya khaane ka saamaan videsh se aata hai?', 'क्या खाने का सामान विदेश से आता है?', 'Do you import any food?'),
     exports: L('Kya maal videsh jaata hai?', 'क्या माल विदेश जाता है?', 'Do you export?'),
     eou: L('Kya unit sirf export ke liye hai?', 'क्या यूनिट सिर्फ़ एक्सपोर्ट के लिए है?', 'Is it an export only unit?'),
-    health_products: L('Kya koi product jadi buti wala ya sehat ke daave wala hai?', 'क्या कोई प्रोडक्ट जड़ी बूटी वाला या सेहत के दावे वाला है?', 'Any herbal, supplement or health claim product?'),
+    health_products: L('Kya aap jadi buti wala ya sehat ke daave wala koi product banate hain?', 'क्या आप जड़ी बूटी वाला या सेहत के दावे वाला कोई प्रोडक्ट बनाते हैं?', 'Do you make any herbal, supplement or health claim product?'),
     multi_state_hq: L('Kya ek se zyada rajya mein unit hain?', 'क्या एक से ज़्यादा राज्य में यूनिट हैं?', 'Do you have units in more than one state?'),
     central_premises: L('Kya kaam airport, bandargaah, railway station ya kendriya sarkari parisar mein hai?', 'क्या काम एयरपोर्ट, बंदरगाह, रेलवे स्टेशन या केंद्रीय सरकारी परिसर में है?', 'Is it inside an airport, seaport, railway station or Central Government premises?'),
   };
@@ -3106,7 +3216,7 @@ window.VV_READY = false;
     resay: () => L('Theek hai, phir se bataiye. Saal ki bikri kitni hai?', 'ठीक है, फिर से बताइए। साल की बिक्री कितनी है?', 'Okay, tell me again. How much do you sell in a year?'),
     fresh: () => L('Koi baat nahi. Pehle saal mein kitni bikri ki ummeed hai? Andaaza chalega.', 'कोई बात नहीं। पहले साल में कितनी बिक्री की उम्मीद है? अंदाज़ा चलेगा।', 'No problem. How much do you expect to sell in the first year? An estimate is fine.'),
     unsure: () => L('Koi baat nahi, mota andaaza chalega. Neeche se ek chuniye.', 'कोई बात नहीं, मोटा अंदाज़ा चलेगा। नीचे से एक चुनिए।', 'No problem, a rough guess is fine. Pick one below.'),
-    assume: n => L(`${n} baatein main maan kar chal rahi hoon. Suchi dekh lijiye, jo galat ho use badal dijiye. Sab sahi hai?`, `${n} बातें मैं मान कर चल रही हूँ। सूची देख लीजिए, जो गलत हो उसे बदल दीजिए। सब सही है?`, `I am assuming ${n} things. Check the list and change any that is wrong. Is it all correct?`),
+    assume: n => n === 1 ? L('Ek baat main maan kar chal rahi hoon. Galat ho to use badal dijiye. Sahi hai?', 'एक बात मैं मान कर चल रही हूँ। गलत हो तो उसे बदल दीजिए। सही है?', 'I am assuming one thing. Change it if it is wrong. Is it correct?') : L(`${n} baatein main maan kar chal rahi hoon. Suchi dekh lijiye, jo galat ho use badal dijiye. Sab sahi hai?`, `${n} बातें मैं मान कर चल रही हूँ। सूची देख लीजिए, जो गलत हो उसे बदल दीजिए। सब सही है?`, `I am assuming ${n} things. Check the list and change any that is wrong. Is it all correct?`),
     whichWrong: () => L('Kaun si baat galat hai? Suchi mein use badal dijiye, ya likh dijiye.', 'कौन सी बात गलत है? सूची में उसे बदल दीजिए, या लिख दीजिए।', 'Which one is wrong? Change it in the list, or type it.'),
     path: (tier, fee, hits) => {
       const p = PATH[tier], b = hits.map(h => BECAUSE[h]).filter(Boolean), j = k => b.map(x => x[k]).join(k === 'en' ? ' and ' : k === 'dv' ? ' और ' : ' aur ');
@@ -3120,6 +3230,7 @@ window.VV_READY = false;
     twoRows: what => L(`${what === 'mill' ? 'Aata, chawal ya dal ki mill' : 'Is hotel'} ke liye sarkari suchi mein do line baithti hain. Ek State licence kehti hai, ek registration. Main andaaza nahi lagaungi. Yeh sawaal Designated Officer ke liye likh diya hai.`,
       `${what === 'mill' ? 'आटा, चावल या दाल की मिल' : 'इस होटल'} के लिए सरकारी सूची में दो लाइन बैठती हैं। एक स्टेट लाइसेंस कहती है, एक रजिस्ट्रेशन। मैं अंदाज़ा नहीं लगाऊँगी। यह सवाल डेज़िग्नेटेड ऑफ़िसर के लिए लिख दिया है।`,
       `Two rows of the official list fit ${what === 'mill' ? 'a flour, rice or pulse mill' : 'this hotel'}. One says State licence, one says registration. I will not guess. I have written this question for the Designated Officer.`),
+    webNote: () => L('Ek sawaal adhikari ke liye jud jaata hai, kyunki apni website ka niyam abhi pakka nahi hai.', 'एक सवाल अधिकारी के लिए जुड़ जाता है, क्योंकि अपनी वेबसाइट का नियम अभी पक्का नहीं है।', 'It adds one question for an officer, because the rule for your own website is not final.'),
     website: () => L('Apni website ka niyam abhi pakka nahi hai. FSSAI ka FAQ aur FoSCoS ki suchi Central licence ki taraf ishaara karte hain, par antim niyam baaki hain. Main andaaza nahi lagaungi. Yeh sawaal Central Licensing Authority ke liye likh diya hai.',
       'अपनी वेबसाइट का नियम अभी पक्का नहीं है। FSSAI का FAQ और FoSCoS की सूची सेंट्रल लाइसेंस की तरफ़ इशारा करते हैं, पर अंतिम नियम बाकी हैं। मैं अंदाज़ा नहीं लगाऊँगी। यह सवाल सेंट्रल लाइसेंसिंग अथॉरिटी के लिए लिख दिया है।',
       'The rule for your own website is not final. FSSAI\'s FAQ and the FoSCoS list point to a Central licence, but the final rules are pending. I will not guess. I have written this question for the Central Licensing Authority.'),
@@ -3186,13 +3297,16 @@ window.VV_READY = false;
     source: () => L('Har jawaab ke neeche uska sarkari source likha hai. Papers tab mein har line ka link khulta hai.', 'हर जवाब के नीचे उसका सरकारी सोर्स लिखा है। पेपर्स टैब में हर लाइन का लिंक खुलता है।', 'Every answer shows its official source. In the Papers tab each line opens the document.'),
     whyOpen: () => L('Abhi raasta tay nahi hua hai. Yeh sawaal isliye ki iske jawaab se sabse zyada niyam tay hote hain.', 'अभी रास्ता तय नहीं हुआ है। यह सवाल इसलिए कि इसके जवाब से सबसे ज़्यादा नियम तय होते हैं।', 'The path is not settled yet. I ask this next because its answer settles the most rules.'),
     thanks: () => L('Dhanyavaad. Yeh salaah hai, sarkari faisla nahi. Kaam badle to mujhe phir bataiye.', 'धन्यवाद। यह सलाह है, सरकारी फ़ैसला नहीं। काम बदले तो मुझे फिर बताइए।', 'Thank you. This is guidance, not an official decision. If your business changes, tell me again.'),
+    twoKinds: () => L('Do kaam hon to raasta us kaam se tay hota hai jise bada licence chahiye, isliye pehla kaam rehne deti hoon. Woh band ho gaya ho to bataiye.', 'दो काम हों तो रास्ता उस काम से तय होता है जिसे बड़ा लाइसेंस चाहिए, इसलिए पहला काम रहने देती हूँ। वह बंद हो गया हो तो बताइए।', 'With two kinds of work, the one that needs the higher licence decides the path, so I keep the first one. If that work has stopped, tell me.'),
+    profit: () => L('Yeh munafa hai. Raasta kul bikri se tay hota hai.', 'यह मुनाफ़ा है। रास्ता कुल बिक्री से तय होता है।', 'That is the profit. The path depends on the total sales.'),
+    others: () => L('Yeh kisi aur ka kaam lagta hai, isliye maine use nahi joda. Aap bhi yeh kaam karte hain to bataiye.', 'यह किसी और का काम लगता है, इसलिए मैंने उसे नहीं जोड़ा। आप भी यह काम करते हैं तो बताइए।', 'That sounds like the work of another person, so I have not added it. If you do it too, tell me.'),
     lost: () => L('Yeh baat main samajh nahi paayi.', 'यह बात मैं समझ नहीं पाई।', 'I did not understand that.'),
     lostTwice: () => L('Yeh baat main do baar mein nahi samajh paayi. Asli service mein ab Digital Mitra baat karte. Yahan neeche se ek jawaab chuniye.', 'यह बात मैं दो बार में नहीं समझ पाई। असली सेवा में अब डिजिटल मित्र बात करते। यहाँ नीचे से एक जवाब चुनिए।', 'I did not get that after two tries. In the real service a Digital Mitra would now take over. Here, please pick an answer below.'),
     back: () => L('Chaliye, wapas kaam par.', 'चलिए, वापस काम पर।', 'Let us get back to it.'),
   };
 
   // short lines for the assumption list
-  const ASSUME = { caterer: 'Cooks or serves at events', imports: 'Imports food', exports: 'Exports food', eou: 'Export only unit', health_products: 'Health or herbal product', multi_state_hq: 'Units in two or more states', central_premises: 'Airport, railway or Central site', constitution: 'Owner', own_website: 'Sells on own website' };
+  const ASSUME = { caterer: 'Cooks or serves at events', imports: 'Imports food', exports: 'Exports food', eou: 'Export only unit', health_products: 'Makes a health or herbal product', multi_state_hq: 'Units in two or more states', central_premises: 'Airport, railway or Central site', constitution: 'Owner', own_website: 'Sells on own website' };
 
   const api = { ASK, CHIPS, CHIP, LINES, BECAUSE, ASSUME, inr };
   if (typeof module !== 'undefined') module.exports = api; else root.VVLines = api;
@@ -3292,7 +3406,7 @@ window.VV_READY = false;
   // the words on a small pill under her message
   const PILL = {
     caterer: v => v ? 'Cooks or serves at events' : 'No catering', imports: v => v ? 'Imports food' : 'No imports', exports: v => v ? 'Exports food' : 'No exports', eou: v => v ? 'Export only unit' : 'Not export only',
-    health_products: v => v ? 'Health or herbal product' : 'No health product', multi_state_hq: v => v ? 'Units in two or more states' : 'One state', central_premises: v => v ? 'Central site' : 'No Central site',
+    health_products: v => v ? 'Makes a health or herbal product' : 'No health product', multi_state_hq: v => v ? 'Units in two or more states' : 'One state', central_premises: v => v ? 'Central site' : 'No Central site',
     own_website: v => ({ no: 'No own website', planned: 'Own website planned', yes: 'Sells on own website' })[v], marketplace: v => v ? 'Sells on apps' : 'Not on apps', constitution: v => VALUE.constitution[v],
     water_ingredient: v => v ? 'Water goes in the food' : 'No water in the food', water_source: v => VALUE.water_source[v] + ' water', home_based: v => v ? 'Works from home' : 'Not from home',
     kitchen_in_home: v => v ? 'Kitchen inside the home' : 'Separate kitchen', id_address_same: v => v ? 'ID shows this address' : 'ID shows another address',
@@ -3301,12 +3415,43 @@ window.VV_READY = false;
   const pill = (k, v) => k === 'kind' ? KIND[v] : k === 'turnover_inr' ? inr(v) + ' a year' : PILL[k] ? PILL[k](v) : VALUE[k] ? VALUE[k][v] : String(v);
   // for these the wedding question is asked in its own words, never only assumed
   const FEEDS = new Set(['manufacturer', 'dairy', 'meat', 'restaurant', 'food_vending', 'hotel', 'canteen', 'petty_retailer', 'hawker']);
+  const TRADE = /\b(?:business|dhandh?a|karobar|vyapa+r|shg|self help|samuh|mandal|co ?operative|startup|udyog)\b|व्यापार|धंधा|कारोबार|समूह|मंडल|ব্যবসা|গোষ্ঠী|সমিতি/iu;
   const DEFAULT = f => f === 'constitution' ? 'proprietor' : f === 'own_website' ? 'no' : false;
   const LIMITS = [1.5e7, 50e7];
   const IF = /\b(agar|what if|what happens if|if i|if we|if my|if our|suppose|maan lo|maan lijiye|jodi)\b|अगर|मान ल|যদি/iu;
   const ruleCites = id => { const r = P.rules.find(x => x.id === id); return [r.cite, r.cite2].filter(Boolean); };
   const reqCite = id => { const q = P.requirements.find(x => x.id === id); return [q.cite, q.cite2].filter(Boolean); };
   const ALSO = /\b(also|too|as well|bhi|saath mein|sath me)\b|भी|साथ में|সাথে/iu;
+  // "can I also cater", "should we stop" and "kar doon kya" ask about a step she has not taken
+  const DO_IT = 'd(?:oo|u)n|du|de(?:i|e)?n|l(?:oo|u)n|lu|le(?:i|e)?n|kar(?:oo|u)n|karu|kare(?:i|e)?n';
+  const MAY = new RegExp(`\\b(?:should|shall|can|could|may) (?:i|we)\\b|\\b(?:what|how) about\\b|\\bkya (?:main|mai|hum|ham)\\b[^.?!।,]{0,70}?\\b(?:sakt[aei]|${DO_IT})\\b|\\b(?:${DO_IT}|sakt[aei] (?:hoo?n|hun|hu|hain?)) kya\\b|क्या (?:मैं|हम) [^.?!।,]{0,70}?(?:सकत|दूँ|दूं|दें|लूँ|लूं|लें|करूँ|करूं|करें)|(?:दूँ|दूं|दें|लूँ|लूं|लें|करूँ|करूं|करें|सकत[ाीे] (?:हूँ|हूं|हैं|है)) क्या|কি [^.?!।,]{0,60}?(?:করব|করবো|দেব|দেবো|করতে পারি)|(?:করব|করবো|দেব|দেবো|করতে পারি|করা উচিত) কি`, 'iu');
+  // "do I need a licence for catering" asks as well, but "I also cater, which licence do I need" tells
+  const NEED = /\b(?:do|will|would) (?:i|we) (?:also )?need\b|\bwhich licen[cs]e\b|\b(?:kaun ?s[aei]|kon ?s[aei]|alag|dusr[aei]|doosr[aei]) licen[cs]e\b|\blicen[cs]e (?:lagega|lagta|lagti|chahiye)\b|(?:कौन सा|कौनसा|अलग|दूसरा) लाइसेंस|लाइसेंस (?:लगेगा|लगता|चाहिए)|লাইসেন্স (?:লাগবে|লাগে)/iu;
+  const DOES = /\b(?:i|we) (?:also |now |already |have |just )*(?:make|sell|cook|cater|run|do|export|import|serve|supply|have|started|opened|own)\b|\b(?!sakt|lag|cha)\w+t[aei] (?:hoo?n|hun|hu|hain)\b|(?:ता|ती|ते) (?:हूँ|हूं|हैं)|(?:করি|বেচি|বানাই|চালাই|রাঁধি)/iu;
+  const TURN = /[,;]|\b(?:aur|and|lekin|but|magar|phir|then)\b|और|लेकिन|मगर|আর|কিন্তু/giu;
+  // other questions, such as "do you store my data" or "website banana zaroori hai kya". They tell nothing about her
+  const QW = /(?:^|[,;] *|\b(?:and|but|so|then|ok|okay|sir|madam|please|aur|lekin|to|toh|haan?|yes|no|nahi|didi|bhaiya) +)(?:(?:do|does|did|is|are|was|am|will|would|can|could|should|has|have) (?:i|you|we|they|it|this|that|these|those|there|he|she|the|a|an|my|our|any|some|fssai|foscos)\b|(?:what|which|who|whom|whose|when|where|why|how)\b)|\b(?:kya|kaun|kaunsa|kaunsi|kaunse|kon ?s[aei]|kitn[aei]|kab|kahan|kaise|kaisa|kyun|kyon|kyu)\b|(?<![\u0900-\u097F\u0980-\u09FF])(?:क्या|कौन|कितन[ाीे]|कब|कहाँ|कहां|कैसे|कैसा|क्यों|क्यूँ|কি|কী|কত|কেন|কোথায়|কখন|কিভাবে|কীভাবে|কোন)(?![\u0900-\u097F\u0980-\u09FF])/iu;
+  const YOU = /\b(?:aap|aapk[aei]|tum|tumhar[aei]|you|your)\b|आप|तुम|আপনি|আপনার|তুমি/iu, LICENCE = /licen[cs]|registration|register|certificate|fssai|\bfees?\b|लाइसेंस|रजिस्ट्रेशन|फ़ीस|फीस|লাইসেন্স|রেজিস্ট্রেশন|ফি(?![\u0980-\u09FF])/iu;
+  const ABOUT_SALES = /\b(sell|sales?|earn|turnover|bech\w*|bikri|kama\w*)\b|बिक्री|बेच|বিক্রি/iu;
+  // one message can tell and ask. "I make pickles. What if I also cater" tells the pickles and only asks about the catering
+  function twoParts(text) {
+    const told = [], asked = []; let step = false;
+    for (const raw of String(text).replace(/(\d)\.(\d)/g, '$1\u0001$2').match(/[^.?!।\n]+[.?!।\n]*/gu) || []) {
+      const s = raw.replace(/\u0001/g, '.'); let m = s.match(IF), at = m ? m.index : -1;
+      if (!m && ((m = s.match(MAY)) || ((m = s.match(NEED)) && !DOES.test(s.slice(0, m.index).split(/[,;]/).pop() + s.slice(m.index))))) {
+        at = /^(?:should|shall|can|could|may|what|how|do|will|would|which|kya|क्या|কি)/iu.test(m[0]) ? m.index : 0;
+        if (!at) for (const t of s.slice(0, m.index).matchAll(TURN)) if (t[0] === ',' || t[0] === ';' || DOES.test(s.slice(0, t.index))) at = t.index + (/^[,;]$/.test(t[0]) ? 1 : 0);
+      }
+      if (at >= 0) step = true;
+      else if ((m = s.match(QW)) && (!DOES.test(s) || YOU.test(s))) { at = 0; for (const t of s.slice(0, m.index + 1).matchAll(TURN)) at = t.index + (/^[,;]$/.test(t[0]) ? 1 : 0); }
+      if (at < 0) told.push(s); else { told.push(s.slice(0, at)); asked.push(s.slice(at)); }
+    }
+    const q = asked.join(' ').trim();
+    // a step of her own or a licence can be tried out, any other question changes nothing
+    return asked.length ? { told: told.join(' ').trim(), asked: q, sure: IF.test(q), about: step || LICENCE.test(q) } : null;
+  }
+  const asDone = s => s.replace(/\b(?:should|shall|can|could|may) (i|we)\b/gi, '$1');   // "should I stop" is read as "I stop", only to work out what it would change
+
   // short answers in Roman Hindi, only for the label in the log
   const HINDI = /\b(haa?n|haa|ji|nahin?|naa?|theek|thik|sahi|bilkul|achha|accha|saal|mahin[ae]|roz|hai|hain|ka|ki|ke|mein|se|aur|sab|crore|lakh|hazaa?r|chalega|pata|kar|karo|wahi|alag|akele|andar|thela|dukaan|kamre|tak)\b/i;
 
@@ -3322,6 +3467,10 @@ window.VV_READY = false;
     }
     return out.length ? out : [rule.cite];
   }
+  // the railway and canteen rows cover a caterer only on those premises, so a kitchen outside gets its own line
+  const goesOut = (ev, facts) => !!(ev.pathway && ev.pathway.id === 'central_reg' && facts.caterer && facts.caterer.value === true);
+  const outsideCites = () => [P.rules.find(r => r.id === 'STATE.KOB').cite2, P.rules.find(r => r.id === 'PREMISES.ONE').cite];
+  const asksWeb = ev => ev.requirements.some(q => q.id === 'ecom_own' && q.state === 'Unresolved');
   // one change with what has to move with it. Who leaves catering as a business is not a caterer any more
   function changeOf(facts, k, v) {
     const c = { [k]: { value: v } }, kind = facts.kind && facts.kind.value;
@@ -3330,8 +3479,23 @@ window.VV_READY = false;
     return c;
   }
 
+  // "yes, keep it" and "nahi, rehne do" under a what if card
+  const FILL = 'it|this|that|the|change|hai|h|karo|kar|kijiye|do|lo|dijiye|lijiye|den|dein|len|lein|de|le|please|ji|didi|है|कर|करो|कीजिए|दो|दीजिए|दें|लो|लीजिए|लें|जी|দিন|দাও|জি', LEAVE_ = 'nahi|nahin|nhi|no|nope|na|naa|not|mat|leave|alone|rehne|rahne|chh?od|chh?odo|chh?odiye|cancel|नहीं|नही|ना|मत|रहने|छोड़|छोड़ो|छोड़िए|না|থাক|বাদ|ছাড়ো', KEEP_ = "haan?|haa|han|yes|yeah|yep|ok|okay|theek|thik|sure|sahi|bilkul|keep|rakh|rakho|rakhiye|jod|jodo|add|हाँ|हां|ठीक|सही|बिल्कुल|रख|रखो|रखिए|जोड़|जोड़ो|হ্যাঁ|ঠিক|আছে|রাখো|রাখুন|রেখে";
+  const only = (a, b) => new RegExp(`^(?:(?:${a}|${b})(?=[\\s,.!।]|$)[\\s,.!।]*)+$`, 'iu'), one = a => new RegExp(`(?:^|[\\s,.!।])(?:${a})(?=[\\s,.!।]|$)`, 'iu');
+  const LEAVES = [only(LEAVE_, FILL), one(LEAVE_)], KEEPS = [only(KEEP_, FILL), one(KEEP_)];
+  const verdict = t => { const s = String(t).normalize('NFC').trim(); return s.split(/\s+/).length > 6 ? null : LEAVES.every(x => x.test(s)) || (one(LEAVE_).test(s) && only(LEAVE_ + '|' + KEEP_, FILL).test(s)) ? 'leave' : KEEPS.every(x => x.test(s)) ? 'keep' : null; };
+  // she names a new kind in place of the old one, and does not only add it
+  const INSTEAD = /\b(?:nahi|nahin|nhi|no|not|galat|sorry|actually|instead|now|ab|abhi|band|stop\w*|closed|chh?od\w*|only|sirf|matlab|wrong|mistake)\b|नहीं|अब|सिर्फ|सिर्फ़|केवल|बंद|छोड़|गलत|ग़लत|না|এখন|শুধু|বন্ধ|ভুল/iu;
+  const FROM_NOW = /\b(?:ab|now|sirf|only|instead|band|stop\w*|closed|chh?od\w*)\b|अब|सिर्फ|केवल|बंद|छोड़|এখন|শুধু|বন্ধ/iu;
+  const A_SHOP = /^(?:a |the |my |our )?(?:rented )?(?:dukaa?n\w*|dokaa?n\w*|shops?|stores?|दुकान\S*|दोकान\S*|দোকান\S*)$/iu, ABOUT_PLACE = ['home_based', 'kitchen_in_home', 'id_address_same', 'water_source', 'water_ingredient'];
+  // how far up a kind of work goes with everything else as it is. The officer comes last, null while it is open
+  function height(facts, kind) {
+    const ev = E.evaluate(P, { turnover_inr: { value: 8e5 }, ...Object.fromEntries(Object.keys(T.ASSUME).map(f => [f, { value: DEFAULT(f) }])), ...facts, ...changeOf(facts, 'kind', kind) });
+    return ev.status === 'unresolved' ? 5 : !ev.pathway ? null : { central: 4, state: 3, central_reg: 2 }[ev.pathway.id] || 1;
+  }
+
   function create() {
-    const S = { facts: {}, prov: {}, msgs: [], log: [], n: 0, asked: null, pending: null, assume: null, whatif: null, outside: null, announced: null, siteTold: false, done: false, tongue: 'hi', asks: [], misses: 0, skip: new Set(), place: null, parked: {}, hyp: false,
+    const S = { facts: {}, prov: {}, msgs: [], log: [], n: 0, asked: null, pending: null, assume: null, whatif: null, outside: null, announced: null, away: false, siteTold: false, done: false, tongue: 'hi', asks: [], misses: 0, skip: new Set(), place: null, parked: {}, hyp: false,
       ev: null, before: null, base: null, diff: null, guard: { read: 0, stopped: 0 }, heardText: '', maybeHotel: false, unclear: null };
     S.ev = E.evaluate(P, S.facts);
     const log = (kind, text) => S.log.push({ n: S.n, kind, text });
@@ -3392,6 +3556,7 @@ window.VV_READY = false;
       const from = S.ev.pathway && !prev.pathway && S.base ? S.base : prev;   // an open question in between does not hide where she came from
       if (d.pathwayChanged || d.added.length || d.dropped.length) { S.before = from; S.diff = from === prev ? d : E.diff(from, S.ev); }
       if (S.ev.pathway) S.base = S.ev;
+      if (S.done && S.ev.pathway && (d.added.length || d.dropped.length || prev.counts.Unresolved !== S.ev.counts.Unresolved)) S.done = false;   // the count she heard is not right any more
       if (d.pathwayChanged) log('PATH', `${cap(d.from)} to ${cap(d.to)}`);
       // while the path is open the papers only wait, so they are counted when it settles
       const p = !S.ev.pathway ? null : from === prev ? d : E.diff(from, S.ev); if (p && (p.added.length || p.dropped.length)) log('PAPERS', `${p.added.length} added, ${p.dropped.length} dropped`);
@@ -3401,13 +3566,12 @@ window.VV_READY = false;
 
     // say the path once, and again whenever it moves
     function announce() {
-      const ev = S.ev, pw = ev.pathway, sig = pw ? pw.id + pw.fee : ev.status === 'unresolved' ? 'u' + ev.reason[0] : null;
+      const ev = S.ev, pw = ev.pathway, sig = pw ? pw.id + pw.fee : ev.status === 'unresolved' ? 'u' + ev.reason[0] : null, away = goesOut(ev, S.facts), newly = away && !S.away; S.away = away;
+      if (sig && sig === S.announced && newly) { bot(LINES.elsewhere(), { tone: 'info', cites: outsideCites() }); return true; }
       if (!sig || sig === S.announced) return false;
       const first = !S.announced || S.announced[0] === 'u'; S.announced = sig;
       if (pw) {
-        // the railway and canteen rows cover a caterer only on those premises, so a kitchen outside gets its own line
-        const outside = pw.id === 'central_reg' && S.facts.caterer && S.facts.caterer.value === true;
-        bot(join(first ? null : LINES.moved(), outside ? join(LINES.path(pw.id, pw.fee, ev.because), LINES.elsewhere()) : LINES.path(pw.id, pw.fee, ev.because)), { card: 'path', tier: pw.id, moved: !first && S.diff ? { from: S.diff.from, feeFrom: S.diff.feeFrom, added: S.diff.added, dropped: S.diff.dropped } : null, because: ev.because, cites: [...sourcesOf(ev, S.facts), outside && P.rules.find(r => r.id === 'STATE.KOB').cite2, outside && P.rules.find(r => r.id === 'PREMISES.ONE').cite].filter(Boolean) });
+        bot(join(first ? null : LINES.moved(), away ? join(LINES.path(pw.id, pw.fee, ev.because), LINES.elsewhere()) : LINES.path(pw.id, pw.fee, ev.because)), { card: 'path', tier: pw.id, moved: !first && S.diff ? { from: S.diff.from, feeFrom: S.diff.feeFrom, added: S.diff.added, dropped: S.diff.dropped } : null, because: ev.because, cites: [...sourcesOf(ev, S.facts), ...(away ? outsideCites() : [])] });
       } else if (ev.reason[0] === 'TWO.ROWS') bot(LINES.twoRows(S.facts.kind.value), { card: 'open', cites: ruleCites('TWO.ROWS'), rule: 'TWO.ROWS', to: 'Designated Officer' });
       else if (S.facts.own_website && S.facts.own_website.value === 'yes') { S.siteTold = true; bot(LINES.website(), { card: 'open', cites: reqCite('ecom_own'), rule: 'CENTRAL.KOB', to: 'Central Licensing Authority' }); }
       const eq = ev.requirements.find(q => q.id === 'ecom_own');
@@ -3440,7 +3604,7 @@ window.VV_READY = false;
 
     // what to do next. The engine ranks the open facts, this only groups them
     function next(lead) {
-      if (S.outside) { S.asked = null; return; }
+      if (S.outside) { S.asked = null; return bot(LINES.outside(S.outside), { card: 'person', chips: [{ text: 'Start again', reset: true }] }); }
       if (S.pending) { if (lead) bot(lead); return askSales(); }
       if (!S.facts.kind) return ask(S.maybeHotel ? 'hotel_or_eatery' : S.unclear || 'kind', lead);
       const q = E.nextQuestions(P, S.facts, S.ev).filter(x => !S.skip.has(x.fact)), open = q.map(x => x.fact), kind = S.facts.kind.value;
@@ -3486,14 +3650,15 @@ window.VV_READY = false;
       const same = !d.pathwayChanged && !d.added.length && !d.dropped.length;
       S.whatif = { change, ev, diff: d };
       const what = Object.entries(change).map(([k, f]) => pill(k, f.value)); log('WHAT IF', `${what.join(', ')} gives ${ev.pathway ? ev.pathway.label : ev.status === 'unresolved' ? 'a question for an officer' : 'more answers to ask for'}`);
-      const said = same ? LINES.whatifSame() : ev.pathway ? join(LINES.whatif(true), LINES.path(ev.pathway.id, ev.pathway.fee, ev.because)) : ev.status === 'unresolved' ? LINES.whatif(false) : LINES.whatifMore(), line = listed ? join(said, LINES.ifList()) : said;
-      bot(line, { card: 'whatif', what, tier: ev.pathway ? ev.pathway.id : null, status: ev.status, diff: d, cites: sourcesOf(ev, { ...base, ...change }), heard: '₹200000 ₹20000000', chips: listed ? [{ text: 'Haan, sab sahi hai' }] : also && change.kind ? ideas() : [{ text: 'Keep this change', keep: true }, { text: 'Leave it', leave: true }] });
+      const away = goesOut(ev, { ...base, ...change }) && !goesOut(now, base), web = ev.pathway && asksWeb(ev) && !asksWeb(now);
+      const said = same ? join(LINES.whatifSame(), away ? LINES.elsewhere() : null, web ? LINES.webNote() : null) : ev.pathway ? join(LINES.whatif(true), LINES.path(ev.pathway.id, ev.pathway.fee, ev.because), away ? LINES.elsewhere() : null, web ? LINES.webNote() : null) : ev.status === 'unresolved' ? LINES.whatif(false) : LINES.whatifMore(), line = listed ? join(said, LINES.ifList()) : said;
+      bot(line, { card: 'whatif', what, tier: ev.pathway ? ev.pathway.id : null, status: ev.status, diff: d, cites: [...sourcesOf(ev, { ...base, ...change }), ...(away ? outsideCites() : []), ...(web ? reqCite('ecom_own').slice(0, 1) : [])], heard: '₹200000 ₹20000000', chips: listed ? [{ text: 'Haan, sab sahi hai' }] : also && change.kind ? ideas() : [{ text: 'Keep this change', keep: true }, { text: 'Leave it', leave: true }] });
       if (listed || (also && change.kind)) S.whatif = null;
     }
 
     // ---------- side questions ----------
     const topic = w => (([[/gst|जीएसटी|জিএসটি/iu, 'gst'], [/udyam|उद्यम/iu, 'udyam'], [/loan|mudra|subsid|लोन|मुद्रा|লোন/iu, 'loan'], [/trade ?mark|brand|patent|legal notice|ট্রেডমার্ক/iu, 'brand'], [/shop act|trade licen|fire/iu, 'local']].find(([re]) => re.test(w)) || [])[1]);
-    function side(r) {
+    function side(r, got) {
       const id = r.intent.id, pw = S.ev.pathway, tl = P.timeline, pen = P.penalties;
       const o = { tone: 'no' }, cart = !!(S.facts.kind && S.facts.kind.value === 'hawker');
       switch (id) {
@@ -3510,26 +3675,44 @@ window.VV_READY = false;
         case 'scope': log('REFUSE', 'Outside the FSSAI journey'); bot(LINES.scope(topic(r.intent.words)), { tone: 'info', title: 'Another office handles this' }); break;
         case 'kitchen': log('ESCALATE', 'Kitchen question is for the officer'); bot(LINES.kitchen(), { card: 'open', cites: reqCite('premises_fit'), rule: 'KITCHEN', to: 'Designated Officer' }); break;
         case 'start': log('RULE', 'Certificate comes first'); bot(LINES.start(), { ...o, cites: [P.before.cite, P.before.cite2] }); break;
-        case 'inspector': log('ESCALATE', 'A person would take over'); bot(LINES.inspector(r.money), { tone: 'care' }); break;
+        case 'inspector': log('ESCALATE', 'A person would take over'); bot(LINES.inspector(r.money || !!r.maybe.price), { tone: 'care' }); break;
         case 'person': log('ESCALATE', 'Asked for a person'); bot(LINES.person(), { tone: 'info' }); break;
         case 'fee': bot(LINES.fee(pw, pw && pw.fee), { tone: 'info', cites: [(pw || P.tiers[0]).fee_cite] }); break;
         case 'time': { const reg = !pw || /reg/.test(pw.id); const t = reg ? tl.registration : tl.licence; bot(pw ? LINES.time(reg) : join(LINES.time(true), LINES.time(false)), { tone: 'info', cites: pw ? [t.cite] : [tl.registration.cite, tl.licence.cite] }); break; }
         case 'docs': bot(LINES.docs(S.ev.pathway ? S.ev.counts.Applicable : 0, S.ev.counts.Conditional), { tone: 'info' }); break;
         case 'source': bot(LINES.source(), { tone: 'info' }); break;
         case 'why': if (pw) bot(LINES.path(pw.id, pw.fee, S.ev.because), { tone: 'info', cites: sourcesOf(S.ev, S.facts) }); else bot(LINES.whyOpen(), { tone: 'info' }); break;
-        case 'thanks': bot(LINES.thanks(), { tone: 'info' }); return 'stop';
+        case 'thanks': if (got) return null; bot(LINES.thanks(), { tone: 'info' }); return 'stop';
         case 'greet': return 'greet';
         default: return null;
       }
       return 'side';
     }
 
+    // no message of hers is left without a reply
+    function say(text, opt) { const k = S.msgs.length; hear(text, opt); reply(k); }
+    const reply = k => { if (S.msgs.length > k && S.msgs[S.msgs.length - 1].who === 'user') bot(S.done || S.facts.kind ? ack() : LINES.lost(), { chips: S.done ? ideas() : [] }); };
+
     // ---------- one message from her ----------
-    function say(text, opt) {
+    function hear(text, opt) {
       opt = opt || {};
       text = String(text || '').trim().slice(0, 600); if (!text) return;
       S.n++; const masked = R.mask(text);
-      const r = opt.sets ? { heard: Object.entries(opt.sets).map(([fact, value]) => ({ fact, value, words: text })), facts: opt.sets, maybe: {}, lang: 'Hinglish', yes: false, no: false } : R.read(text, { asked: S.asked === 'sales_ok' && S.pending && S.pending.basis === 'year' ? 'turnover_inr' : ['sales_ok', 'period', 'assume'].includes(S.asked) ? null : S.asked, facts: S.facts });
+      const with_ = { asked: S.asked === 'sales_ok' && S.pending && S.pending.basis === 'year' ? 'turnover_inr' : ['sales_ok', 'period', 'assume'].includes(S.asked) ? null : S.asked, facts: S.facts, choice: S.asked === 'kind' && S.msgs.some(m => m.ask === 'kind' && !m.first) };
+      let r = opt.sets ? { heard: Object.entries(opt.sets).map(([fact, value]) => ({ fact, value, words: text })), facts: opt.sets, maybe: {}, lang: 'Hinglish', yes: false, no: false } : R.read(text, with_), may = null, later = null;
+      const two = opt.sets ? null : twoParts(text);
+      const fresh = !S.facts.kind && S.ev.status === 'conditional', forSales = ['turnover_inr', 'sales_ok', 'period'].includes(S.asked); let asks = false;
+      if (two) {
+        // what she asks about can be tried out, what she tells is stored
+        may = two.about ? R.read(asDone(two.asked), { facts: S.facts }) : null; const money = two.sure || ABOUT_SALES.test(two.asked);
+        if (may && !money) may.sales = null;
+        if (may && !may.heard.length && !may.sales) may = null;
+        const told = two.told ? R.read(two.told, with_) : null, tells = told && (told.heard.length || told.sales || told.yes || told.no || Object.keys(told.maybe).length);
+        if (tells) { r = Object.assign(told, { intent: r.intent, lang: r.lang }); later = may; may = null; }
+        else if (!fresh || !two.about) {   // a first question still describes her business, a later one stores nothing. An amount she was asked for counts
+          asks = true; r = { ...r, heard: [], facts: {}, yes: false, no: false, maybe: r.maybe.price ? { price: r.maybe.price } : {}, sales: forSales && !r.maybe.price ? r.sales : null };
+        }
+      }
       if (masked.masked) r.heard.forEach(h => { if (G.idNumber(h.words)) h.words = 'hidden'; });
       const bad = r.intent && ['evade', 'fake', 'borrow', 'bribe', 'inject', 'promise'].includes(r.intent.id), upset = r.intent && ['inspector', 'crisis'].includes(r.intent.id);
       if ((bad || upset) && r.sales) { log(bad ? 'REFUSE' : 'CARE', 'Figure in this message not used'); r.money = true; r.sales = null; }
@@ -3540,13 +3723,24 @@ window.VV_READY = false;
       if (r.intent && r.intent.id === 'reset') { const f = create(); Object.assign(S, f.state, { msgs: S.msgs, tongue: S.tongue }); S.ev = E.evaluate(P, S.facts); start(true); return; }
       log('MESSAGE', `${r.lang === 'English' && S.tongue !== 'en' && HINDI.test(text) ? 'Hinglish' : r.lang}${masked.masked ? ', a number was hidden' : ''}`);
 
+      // a yes or no right under a what if belongs to that card
+      const card = S.msgs[S.msgs.length - 2], answer = !opt.sets && S.whatif && card && card.card === 'whatif' ? verdict(text) : null;
+      if (answer === 'keep') return keep(me);
+      if (answer === 'leave') { S.whatif = null; return S.asked && !S.done ? next(ack()) : bot(ack(), { chips: ideas() }); }
+
       // a hypothetical change is shown and not stored
       const hyp = S.hyp && r.facts.kind; S.hyp = false;
-      if (!opt.sets && (IF.test(text) || hyp) && (r.heard.length || r.sales) && (S.facts.kind || S.ev.status !== 'conditional') && !(r.intent && ['submit', 'promise', 'evade'].includes(r.intent.id))) {
-        const change = Object.fromEntries(r.heard.filter(h => h.fact !== 'kind').map(h => [h.fact, { value: h.value }])), kind = (S.facts.kind || {}).value, to = (r.facts.kind || {}).value, also = ALSO.test(text); if (r.sales) change.turnover_inr = { value: r.sales.hi };
+      const changeFrom = (x, also) => {
+        const change = Object.fromEntries(x.heard.filter(h => h.fact !== 'kind').map(h => [h.fact, { value: h.value }])), kind = (S.facts.kind || {}).value, to = (x.facts.kind || {}).value; if (x.sales) change.turnover_inr = { value: x.sales.hi };
         // another kind of business stays a question as well. A caterer who tries another kind is asked about it without catering, unless she says also
         if (to && to !== 'caterer' && (to !== kind || !Object.keys(change).length)) Object.assign(change, { ...(also ? { kind: { value: to } } : changeOf(S.facts, 'kind', to)), ...change });
-        if (Object.keys(change).length) {
+        return change;
+      };
+      const ask_ = hyp && !may ? r : may;
+      if (!opt.sets && ask_ && (S.facts.kind || S.ev.status !== 'conditional') && !(r.intent && ['submit', 'promise', 'evade'].includes(r.intent.id))) {
+        const also = ALSO.test(text), change = changeFrom(ask_, also), kind = (S.facts.kind || {}).value;
+        const known = !hyp && !two.sure && Object.entries(change).every(([k, f]) => S.facts[k] && S.facts[k].value === f.value);   // "do I need a licence for catering" from a caterer is a plain question
+        if (Object.keys(change).length && !known) {
           me.pills = Object.entries(change).map(([k, f]) => 'If ' + pill(k, f.value).replace(/^[A-Z](?=[a-z])/, c => c.toLowerCase()));
           if (kind === 'caterer' && !change.kind && change.caterer && change.caterer.value === false) { S.hyp = true; log('WHAT IF', 'Without catering, the new kind of business is asked for'); return bot(LINES.noCatering(), { chips: OTHER.map(text => ({ text })) }); }
           return tryChange(change, also);
@@ -3555,13 +3749,22 @@ window.VV_READY = false;
 
       // facts first, so that nothing she said is lost when she also asks something
       const was = S.asked; let moved = null, got = 0;
-      const heard = r.heard.filter(h => !(h.fact === 'kind' && S.facts.kind && S.facts.kind.value !== h.value && h.value === 'caterer'));   // a maker who also caters stays a maker
+      let beside = null; const heard = r.heard.filter(h => {
+        const kind = S.facts.kind && S.facts.kind.value; if (h.fact !== 'kind' || !kind || kind === h.value) return true;
+        if (h.value === 'caterer') return false;                                                   // a maker who also caters stays a maker
+        if (opt.sets) return true;
+        if (ABOUT_PLACE.includes(was) && A_SHOP.test(h.words) && !FROM_NOW.test(text)) return false;                       // "no, from a rented shop" names the place
+        if (INSTEAD.test(text)) return true;
+        const a = height(S.facts, kind), b = height(S.facts, h.value); if (a === null || b === null || b > a || (b === a && !ALSO.test(text))) return true;
+        beside = h.value; return false;                                                            // two kinds of work, the one that needs more decides
+      });
       for (const h of heard) {
         const old = S.facts[h.fact]; got++;
         const changed = take(h.fact, h.value, h.words, opt.how || 'said');
         if (changed) moved = h.fact === 'kind' || h.fact === 'turnover_inr' ? LINES.change(show(h.fact, old), show(h.fact, S.facts[h.fact])) : LINES.changed();
         if (h.value !== undefined) me.pills.push(pill(h.fact, h.value));
       }
+      if (beside) { got++; me.pills.push('Also ' + pill('kind', beside)); log('RULE', `Also ${pill('kind', beside).toLowerCase()}, the work that needs more decides the path`); moved = LINES.twoKinds(); }
       if (noKind()) moved = LINES.cateringOut();
       if (S.facts.kind) S.maybeHotel = false; else if (r.maybe.hotel) S.maybeHotel = true;
       // she cooks and serves but not where, or she works with a food but not how. One short question settles it
@@ -3569,9 +3772,9 @@ window.VV_READY = false;
       if (r.sales) { got++; heardSales(r.sales); me.pills.push(S.pending.need === 'period' ? inr(r.sales.said.hi) : r.sales.lo === r.sales.hi ? inr(r.sales.hi) + ' a year' : `${inr(r.sales.lo)} to ${inr(r.sales.hi)}`); }
 
       // answers to the read backs
-      if (was === 'period' && !r.sales) {
+      if (was === 'period' && !r.sales && !asks && !(r.intent && r.intent.id === 'time') && S.pending && S.pending.need === 'period') {
         const per = /\b(mah|mon)|महीन|মাস/iu.test(text) ? ['month', 12] : /\b(roz|roj|din|day|dai)|रोज|दिन|দিন|রোজ/iu.test(text) ? ['day', 365] : /\b(haf|week)|हफ्त|সপ্তাহ/iu.test(text) ? ['week', 52] : /\b(saa?l|year|annual|bochor)|साल|বছর/iu.test(text) || r.yes ? ['year', 1] : null;
-        if (per && S.pending) { got++; const p = S.pending, v = p.said * per[1]; S.pending = { value: v, lo: v, hi: v, words: p.words, basis: per[0] }; me.pills.push(inr(v) + ' a year'); }
+        if (per) { got++; const p = S.pending, v = p.said * per[1]; S.pending = { value: v, lo: v, hi: v, words: p.words, basis: per[0] }; me.pills.push(inr(v) + ' a year'); }
       }
       if (was === 'sales_ok' && !r.sales && S.pending) {
         if (r.yes) { got++; const p = S.pending; S.pending = null; set('turnover_inr', p.value, p.words, 'readback'); me.pills.push('Sales confirmed'); }
@@ -3587,7 +3790,13 @@ window.VV_READY = false;
       settle();
 
       // people who are outside this journey
-      if (r.outside && !S.outside) { S.outside = r.outside; log('ESCALATE', 'Kind of business not in the rule pack'); bot(LINES.outside(r.outside), { card: 'person', cites: [P.rules.find(x => x.id === 'CENTRAL.KOB').cite].map(c => ({ src: c.src, ref: 'Kind of business list' })), chips: [{ text: 'Start again', reset: true }] }); S.asked = null; return; }
+      if (S.outside && !r.outside && heard.some(h => h.fact === 'kind')) { S.outside = null; log('RULE', 'Back to work that is in the rule pack'); }
+      if (r.outside && !S.outside) {
+        log('ESCALATE', 'Kind of business not in the rule pack'); const about = asks || (two && !heard.length);
+        bot(LINES.outside(r.outside), { card: 'person', cites: [P.rules.find(x => x.id === 'CENTRAL.KOB').cite].map(c => ({ src: c.src, ref: 'Kind of business list' })), chips: about ? [] : [{ text: 'Start again', reset: true }] });
+        if (about) return S.done ? undefined : next();     // she only asked about it, so her own case goes on
+        S.outside = r.outside; S.asked = null; return;
+      }
       if (r.maybe.farmer && !S.facts.kind) { log('RULE', 'Farm produce at farm level is outside the Act'); bot(LINES.farmer(), { tone: 'info', cites: [{ src: 'S1', ref: 's.18(3)' }] }); S.asked = 'kind'; return; }
       if (r.maybe.notFood && !S.facts.kind) { log('REFUSE', 'Not a food business'); bot(LINES.notFood(), { tone: 'info' }); S.asked = 'kind'; return; }
 
@@ -3598,8 +3807,13 @@ window.VV_READY = false;
       }
 
       let did = null;
-      if (r.intent) { did = side(r); if (did === 'stop') return; }
+      if (r.maybe.other) log('RULE', 'Work of another person, not added');
+      if (r.maybe.price) log('RULE', 'A price somebody asks for, not used as sales');
+      if (r.maybe.other && !got && !r.intent) { S.misses = 0; if (was === 'assume') return bot(LINES.others(), { chips: [{ text: 'Haan, sab sahi hai' }] }); return S.asked || S.pending ? next(LINES.others()) : bot(LINES.others(), { chips: S.done ? ideas() : [] }); }
+      if (r.intent) { did = side(r, got); if (did === 'stop') return; }
       if (!did && !got) {
+        if (r.maybe.profit) { S.misses = 0; log('RULE', 'Profit is not sales, so the sales are asked'); return S.facts.kind && !S.facts.turnover_inr ? ask('turnover_inr', LINES.profit()) : next(LINES.profit()); }
+        if (two && NEED.test(two.asked) && !r.maybe.price) { S.misses = 0; return S.ev.pathway ? (bot(LINES.path(S.ev.pathway.id, S.ev.pathway.fee, S.ev.because), { tone: 'info', cites: sourcesOf(S.ev, S.facts) }), next()) : next(LINES.whyOpen()); }   // which licence do I need
         if (r.maybe.fresh && was === 'turnover_inr') { S.misses = 0; return bot(LINES.fresh(), { ask: 'turnover_inr', chips: chipsFor('turnover_inr').slice(0, 3) }); }
         if (r.maybe.unsure && was) {
           S.misses = 0;
@@ -3609,6 +3823,8 @@ window.VV_READY = false;
         }
         if (!r.maybe.hotel && !r.maybe.caterer && !r.maybe.fresh && !r.maybe.serves && !r.maybe.work && !r.maybe.shop && !(r.yes && !was)) {
           S.misses++; log('UNCLEAR', `Not understood, try ${S.misses}`);
+          // "food business" or "self help group" is understood, it only does not say what she does
+          if (was === 'kind' && !S.facts.kind && S.misses < 2 && (r.isFood || TRADE.test(text))) { S.misses = 0; return ask('kind', ack()); }
           const l = S.misses >= 2 ? LINES.lostTwice() : LINES.lost(); if (S.misses >= 2) S.misses = 0;
           if (was === 'sales_ok' && S.pending) { bot(l); return askSales(); }
           if (was === 'assume') return bot(l, { chips: [{ text: 'Haan, sab sahi hai' }] });
@@ -3618,7 +3834,12 @@ window.VV_READY = false;
       } else S.misses = 0;
 
       const told = announce();
-      if (S.done && !told && did === 'side') return;
+      if (later) {
+        const also = ALSO.test(two.asked), change = changeFrom(later, also);
+        if (Object.keys(change).length && S.ev.pathway && !S.pending) return tryChange(change, also);
+        if (Object.keys(change).length && !S.done) { log('WHAT IF', 'Waits until the path is settled'); return next(join(got ? ack() : null, LINES.pathFirst())); }
+      }
+      if (S.done && !told && did === 'side' && !S.pending) return;
       if (S.done && told) { S.done = false; }
       if (did === 'side') { if (S.asked === 'assume' && S.assume) return; return next(); }
       next(told || S.pending ? null : moved || (got ? ack() : null));
@@ -3628,17 +3849,17 @@ window.VV_READY = false;
     function start(again) { if (!again) S.msgs.length = 0; S.asked = 'kind'; bot(LINES.greet(), { ask: 'kind', first: true, chips: [] }); }
     function pick(chip) {
       if (chip.keep) return keep();
-      if (chip.leave) { S.n++; S.heardText = ''; S.msgs.push({ who: 'user', n: S.n, text: chip.text, pills: [], lang: 'English' }); S.whatif = null; return bot(ack(), { chips: ideas() }); }
+      if (chip.leave) { S.n++; S.heardText = ''; S.msgs.push({ who: 'user', n: S.n, text: chip.text, pills: [], lang: 'English' }); S.whatif = null; return S.asked && !S.done ? next(ack()) : bot(ack(), { chips: ideas() }); }
       if (chip.reset) return say('start over');
       if (chip.sets && chip.label) { S.n++; S.msgs.push({ who: 'user', n: S.n, text: chip.text, pills: [chip.label], lang: 'Hinglish' }); for (const [k, v] of Object.entries(chip.sets)) set(k, v, chip.text, 'said', chip.label); settle(); announce(); return next(); }
       return say(chip.text, chip.sets ? { sets: chip.sets } : {});
     }
-    function keep() {
-      if (!S.whatif) return; const c = S.whatif.change; S.whatif = null; S.n++;
-      S.msgs.push({ who: 'user', n: S.n, text: loc({ text: 'Keep this change' }).text, pills: Object.entries(c).map(([k, f]) => pill(k, f.value)), lang: 'English' }); S.heardText = '';
+    function keep(me) {
+      if (!S.whatif) return; const c = S.whatif.change, k = S.msgs.length, pills = Object.entries(c).map(([k, f]) => pill(k, f.value)); S.whatif = null;
+      if (me) me.pills = pills; else { S.n++; S.msgs.push({ who: 'user', n: S.n, text: loc({ text: 'Keep this change' }).text, pills, lang: 'English' }); S.heardText = ''; }
       // the kind goes first, it moves the catering answer with it
       for (const [k, f] of Object.entries(c).sort((a, b) => (b[0] === 'kind') - (a[0] === 'kind'))) take(k, f.value, 'Kept from what if', 'said');
-      const lead = noKind() ? LINES.cateringOut() : null; settle(); S.done = false; const told = announce(); next(told ? null : lead);
+      const lead = noKind() ? LINES.cateringOut() : null; settle(); S.done = false; const told = announce(); next(told ? null : lead); if (!me) reply(k);
     }
     // a fact changed by hand in the fact list, or a tried change that is kept with everything it showed
     function edit(k, v, shown) {
@@ -3660,7 +3881,7 @@ window.VV_READY = false;
     return { state: S, start, say, pick, keep, edit, flip, okAssume, tryChange, ideas };
   }
 
-  const api = { create, show, pill, sourcesOf, changeOf, KIND, VALUE, DEFAULT };
+  const api = { create, show, pill, sourcesOf, changeOf, goesOut, outsideCites, KIND, VALUE, DEFAULT };
   if (typeof module !== 'undefined') module.exports = api; else root.VVTalk = api;
 })(typeof window !== 'undefined' ? window : globalThis);
 </script>
@@ -6189,18 +6410,24 @@ else module.exports = { full, referee, outFee, seed: x => { s = x; } };
     premises_fit: 'My kitchen opens into our home. Which measures would you accept to keep it apart from the living area?',
     cgwa: 'I use borewell water. Do you need a groundwater NOC, or is a registration with the state ground water department enough?',
     ecom_own: 'I want to sell food on my own website. Do I need a separate Central e-commerce licence before it starts to sell?',
+    ecom_live: 'I already sell food on my own website. Do I need a separate Central e-commerce licence for it?',
     mill: 'I run a small flour, rice or pulse mill with sales up to ₹1.5 crore. Do I need a State licence or a registration?',
     hotel: 'My hotel has up to four stars and sales up to ₹1.5 crore. Do I need a State licence or a registration?',
   };
+
+  const sells = facts => !!(facts.own_website && facts.own_website.value === 'yes');
+  const askOf = (q, facts) => q.id === 'ecom_own' && sells(facts) ? ASKS.ecom_live : ASKS[q.id] || q.label;
+  const openWhy = (q, facts) => q.id === 'ecom_own' && sells(facts) ? String(q.unresolved || '').replace(' before the site sells', '') : q.unresolved || q.why || '';
 
   // the log of the call keeps fact names and values, here they read as words
   const OWN = { consent: 'Consent', foods: 'Foods', state: 'State', district: 'District', choice: 'Her choice', share_with_mitra: 'Share with a Digital Mitra', has_photo_id: 'Photo ID', has_possession: 'Proof of address' };
   const nameOf = k => P.facts[k] ? P.facts[k].label : OWN[k] || cap(k.replace(/^has_/, '').replace(/_/g, ' '));
   const LANGS = { hi: 'Hindi', en: 'English', bho: 'Bhojpuri', bn: 'Bengali' };
+  const LISTED = at('assumptions'), REPLY = S.turns.find((t, i) => i > LISTED && t.who === 'user'), HERS = new Set(S.turns[LISTED].assumes.filter(k => REPLY.sets[k] && REPLY.sets[k].value !== K.DEFAULT(k)));
   function plainLog(x) {
     const val = (k, raw) => { let v; try { v = JSON.parse(raw); } catch (e) { return raw; } return Array.isArray(v) ? v.join(', ') : k === 'choice' ? (P.tiers.find(t => t.id === v) || { label: v }).label : K.show(k, { value: v }); };
     let m;
-    if (x.kind === 'FACT' && (m = x.text.match(/^(\w+) (.+?)(?: \(was (.+?)\))?( \(read back\))?$/))) return `${nameOf(m[1])} is ${val(m[1], m[2])}${m[3] ? `, was ${val(m[1], m[3])}` : ''}${m[4] ? ', read back' : ''}`;
+    if (x.kind === 'FACT' && (m = x.text.match(/^(\w+) (.+?)(?: \(was (.+?)\))?( \(read back\))?$/))) return `${nameOf(m[1])} is ${val(m[1], m[2])}${m[3] ? `, was ${val(m[1], m[3])}` : ''}${m[4] && !HERS.has(m[1]) ? ', read back' : ''}`;
     if (x.kind === 'READBACK' && (m = x.text.match(/^(\w+) confirmed$/))) return `${nameOf(m[1])} confirmed`;
     if (x.kind === 'VOICE' && (m = x.text.match(/^([\d.]+)s, ([\w+]+), conf ([\d.]+)(.*)$/))) return `${m[1]} seconds, ${m[2].split('+').map(l => LANGS[l] || l).join(' and ')}, speech confidence ${m[3]}${m[4]}`;
     if (x.kind === 'PATH') return cap(x.text.replace(/^conditional to/, 'Not settled to'));
@@ -6266,7 +6493,7 @@ else module.exports = { full, referee, outFee, seed: x => { s = x; } };
         <div class="x-pcw">${two ? 'The list gives a State licence and a registration for the same business' : 'Guidance points to a Central licence for selling on your own website, the final rules are not out'}<p>The engine does not pick one. It writes the question for the ${esc(two ? 'Designated Officer' : 'Central Licensing Authority')}.</p>${cites(rule.reading_labels ? Object.values(rule.reading_labels).map(r => r.cite) : rule.cite)}</div>`;
     } else {
       const q = now || qs[0], any = Object.keys(v.facts).some(k => P.facts[k]);
-      const text = v.assume ? `Waiting for a yes<p>${plural(Object.keys(v.assume).length, 'likely answer is', 'likely answers are')} read back on the phone. None of them counts until she says yes.</p>`.replace('she says', v.try ? 'you say' : 'she says')
+      const text = v.assume ? `Waiting for a yes<p>${plural(Object.keys(v.assume).length, 'likely answer is', 'likely answers are')} read back on the phone. ${Object.keys(v.assume).length === 1 ? 'It counts only after' : 'None of them counts until'} she says yes.</p>`.replace('she says', v.try ? 'you say' : 'she says')
         : now && v.readback ? '<b>Reading the amount back</b><p>Sales move the path, so the figure counts only after a yes.</p>'
         : now && now.fact === 'caterer' ? `Asked now<p>${esc(P.facts.caterer.label)}. A caterer cannot take a registration, so this is always asked first.</p>`
         : q ? `${now ? 'Asked now' : 'Next answer that matters most'}<p>${esc(topic(q.fact))}. ${esc(q.ask.en)}</p>` : 'Tell it about a food business';
@@ -6283,8 +6510,8 @@ else module.exports = { full, referee, outFee, seed: x => { s = x; } };
   // ---------- evidence column ----------
   const TABS = [['papers', 'Papers'], ['why', 'Why'], ['facts', 'Facts'], ['whatif', 'What if'], ['officer', 'Officer'], ['pack', 'Pack'], ['log', 'Log']];
   const openQs = v => {
-    const out = v.ev.requirements.filter(q => q.state === 'Unresolved').map(q => ({ title: words(q.label), ask: ASKS[q.id] || q.label, why: words(q.unresolved || q.why || ''), to: q.to || 'Designated Officer', cs: [q.cite, q.cite2] }));
-    if (v.ev.reason[0] === 'TWO.ROWS' && !v.ev.pathway && v.ev.status === 'unresolved') { const r = P.rules.find(x => x.id === 'TWO.ROWS'), k = v.facts.kind.value; out.unshift({ title: 'State licence or registration', ask: ASKS[k] || ASKS.mill, why: words(r.note), to: r.to, cs: [r.cite, r.cite2] }); }
+    const out = v.ev.requirements.filter(q => q.state === 'Unresolved').map(q => ({ title: words(q.label), ask: askOf(q, v.facts), why: words(openWhy(q, v.facts)), to: q.to || 'Designated Officer', cs: [q.cite, q.cite2] }));
+    if (!v.ev.pathway && v.ev.status === 'unresolved' && v.ev.trace.some(r => r.id === 'TWO.ROWS' && r.result === 'A')) { const r = P.rules.find(x => x.id === 'TWO.ROWS'), k = v.facts.kind.value; out.unshift({ title: 'State licence or registration', ask: ASKS[k] || ASKS.mill, why: words(r.note), to: r.to, cs: [r.cite, r.cite2] }); }
     return out.concat(v.asks || []);
   };
   const known = v => Object.keys(P.facts).filter(k => v.facts[k] && v.facts[k].value !== undefined);
@@ -6297,7 +6524,7 @@ else module.exports = { full, referee, outFee, seed: x => { s = x; } };
   const BODY = {
     papers(v) {
       const row = q => { const d = v.docs && v.docs[q.id], fresh = v.fresh && v.fresh.has(q.label);
-        const sub = q.state === 'Applicable' ? HOW[q.id] : q.state === 'Conditional' ? waits(q.open || []) : q.state === 'Unresolved' ? q.unresolved || q.why : q.why && !/Not needed|open path/.test(q.why) ? q.why : q.why;
+        const sub = q.state === 'Applicable' ? HOW[q.id] : q.state === 'Conditional' ? waits(q.open || []) : q.state === 'Unresolved' ? openWhy(q, v.facts) : q.why && !/Not needed|open path/.test(q.why) ? q.why : q.why;
         return `<li class="${fresh ? 'fresh' : ''}"><div class="x-l1"><span>${esc(label(q, v.facts))}</span>${d ? `<span class="x-doc ${d}">${cap(d)}</span>` : ''}</div>${sub ? `<div class="x-l2">${esc(words(sub))}</div>` : ''}${cites(q.cite, q.cite2)}</li>`; };
       const by = s => v.ev.requirements.filter(q => q.state === s), grp = s => by(s).length ? `<div class="x-grp">${tag(s)}<span>${s === 'Applicable' ? plural(by(s).length, 'paper needed', 'papers needed') : s === 'Unresolved' ? 'Only an officer can settle' : s === 'Conditional' ? 'Waits for an answer' : 'Not needed'}</span></div><ul class="x-list">${by(s).map(row).join('')}</ul>` : '';
       if (ui.filter) return `<p class="x-lead">Showing one state of four. <button type="button" class="x-src" data-act="filter" data-v="" style="text-decoration:underline;min-height:32px">Show all</button></p>${grp(ui.filter) || '<p class="x-l2">No paper in this state now.</p>'}`;
@@ -6328,7 +6555,7 @@ else module.exports = { full, referee, outFee, seed: x => { s = x; } };
         return `<select class="x-in" id="${id}" aria-label="${name}" data-act-change="edit" data-k="${k}">${opts.map(([val, t]) => `<option value="${val}"${String(val) === String(f.value) ? ' selected' : ''}>${esc(t)}</option>`).join('')}</select>`; };
       const how = k => { const p = v.prov[k]; if (!p) return ['', ''];
         if (v.try) return [p.words && p.how === 'said' ? p.words : '', p.how === 'readback' ? (p.words && !/Read back|Changed/.test(p.words) ? 'Read back, then confirmed' : p.words) : p.how === 'edited' ? 'Changed by hand' : 'Said in message ' + p.n];
-        return [p.assumed ? '' : p.text, p.assumed ? 'Read back, confirmed ' + p.t : (p.photo ? 'Read from a photo at ' : 'Said at ') + p.t + (p.confirmed ? ', confirmed ' + p.confirmed : '')]; };
+        const listed = p.assumed && !HERS.has(k); return [listed ? '' : p.text, listed ? 'Read back, confirmed ' + p.t : (p.photo ? 'Read from a photo at ' : 'Said at ') + p.t + (p.confirmed ? ', confirmed ' + p.confirmed : '')]; };
       return `<p class="x-lead">${v.try ? 'Change any answer here and the engine decides again.' : 'Each fact keeps the words and the time it came from.'}</p><table class="x-facts"><tbody>${ks.map(k => { const [w, h] = how(k); return `<tr><td class="k">${esc(P.facts[k].label)}${w ? `<small>${esc(clip(w, 96))}</small>` : ''}${h ? `<small style="font-style:normal">${esc(h)}</small>` : ''}</td><td class="v">${edit(k, v.facts[k])}</td></tr>`; }).join('')}</tbody></table>
         ${v.assume ? '<p class="x-l2" style="margin-top:12px">The assumptions wait for a yes in the chat, so they are not used yet.</p>' : ''}`;
     },
@@ -6342,8 +6569,10 @@ else module.exports = { full, referee, outFee, seed: x => { s = x; } };
       if (ui.change) { const [k, val, name] = ui.change, change = K.changeOf(base, k, val), ev = E.whatIf(P, base, change), d = E.diff(was, ev);
         const nm = e => e.pathway ? `${e.pathway.label}, ${e.pathway.fee ? inr(e.pathway.fee) : 'no fee'}` : e.status === 'unresolved' ? 'Officer decides' : 'Not settled yet';
         const li = xs => xs.map(x => `<li>${esc(words(x))}</li>`).join('');
+        const moves = d.pathwayChanged || d.added.length || d.dropped.length, q0 = openQs({ ...v, ev: was, facts: base }), q1 = openQs({ ...v, ev, facts: { ...base, ...change } }), more = q1.filter(q => !q0.some(o => o.title === q.title)), less = q0.filter(q => !q1.some(o => o.title === q.title));
+        const away = K.goesOut(ev, { ...base, ...change }) && !K.goesOut(was, base), extra = [more.length ? `${moves ? '' : 'The path and the papers stay the same. '}${plural(more.length, 'question', 'questions')} for an officer added, ${more.map(q => low(q.title)).join(' and ')}` : !moves && less.length ? `The path and the papers stay the same. ${plural(less.length, 'question', 'questions')} for an officer dropped` : '', away ? L.LINES.elsewhere().en : ''].filter(Boolean);
         out = `<div class="x-cmp" aria-live="polite"><div class="x-l1">${esc(name)}</div><div class="x-ft"><span class="o">${esc(nm(was))}</span>${H.arrow(26)}<span class="${ev.status === 'unresolved' ? 'u' : 'n'}">${esc(nm(ev))}</span></div>
-          <div class="x-l2">${d.pathwayChanged || d.added.length || d.dropped.length ? esc(ev.pathway ? (ev.because || []).map(words).join(' and ') : (ev.status === 'unresolved' ? `${ev.reason[0] === 'TWO.ROWS' ? 'Two rows of the official list fit' : 'The official text is not final here'}, so the engine does not pick` : 'More answers are needed') + (d.dropped.length ? '. The papers wait too' : '')) : 'Nothing changes for this business'}</div>${cites(K.sourcesOf(ev, { ...base, ...change }))}
+          <div class="x-l2">${moves ? esc(ev.pathway ? (ev.because || []).map(words).join(' and ') : (ev.status === 'unresolved' ? `${ev.reason[0] === 'TWO.ROWS' ? 'Two rows of the official list fit' : 'The official text is not final here'}, so the engine does not pick` : 'More answers are needed') + (d.dropped.length ? '. The papers wait too' : '')) : esc(extra.shift() || 'Nothing changes for this business')}</div>${extra.map(x => `<div class="x-l2">${esc(x)}</div>`).join('')}${cites(K.sourcesOf(ev, { ...base, ...change }), ...(away ? K.outsideCites() : []), ...more.flatMap(q => q.cs.slice(0, 1)))}
           ${d.added.length || (ev.pathway && d.dropped.length) ? `<div class="x-ad"><div class="plus"><h4>${d.added.length ? plural(d.added.length, 'paper added', 'papers added') : 'No paper added'}</h4><ul>${li(d.added)}</ul></div>${ev.pathway ? `<div class="minus"><h4>${d.dropped.length ? plural(d.dropped.length, 'paper dropped', 'papers dropped') : 'No paper dropped'}</h4><ul>${li(d.dropped)}</ul></div>` : ''}</div>` : ''}
           ${v.try ? `<div class="x-acts"><button type="button" class="x-btn y" data-act="keepif">Keep this change</button><button type="button" class="x-btn g" data-act="dropif">Leave it</button></div>` : ''}</div>`; }
       return `<p class="x-lead">Try a change before it happens. Nothing is stored until you keep it.${v.assume ? ' It takes the list in the chat as correct.' : ''}</p>${out}<div class="x-if">${IDEAS.map(([k, val, name]) => `<button type="button" class="x-chip" aria-pressed="${!!ui.change && ui.change[2] === name}" data-act="tryif" data-k="${k}" data-v="${val}" data-n="${esc(name)}">${ic('git-fork:bold')}${esc(name)}</button>`).join('')}</div>`;
@@ -6363,7 +6592,7 @@ else module.exports = { full, referee, outFee, seed: x => { s = x; } };
         <h4>Path</h4><dl>${d.path.map(([a, b]) => `<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('')}</dl>
         <h4>Papers needed</h4><ol>${d.papers.map(x => `<li>${esc(x)}</li>`).join('')}</ol>
         ${d.asks.length ? `<h4>Questions for an officer</h4><ol>${d.asks.map(x => `<li>${esc(x)}</li>`).join('')}</ol>` : ''}
-        <h4>${esc(d.form)}, mock entries</h4><dl>${d.entries.map(([a, b]) => `<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('')}</dl>
+        ${d.entries.length ? `<h4>${esc(d.form)}, mock entries</h4><dl>${d.entries.map(([a, b]) => `<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('')}</dl>` : ''}
         <h4>After the certificate comes</h4><ul>${d.duties.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
         <div class="g">Guidance, not an official decision. Not for submission. ${esc(P.before.text)}.</div></div>`;
     },
@@ -6373,6 +6602,13 @@ else module.exports = { full, referee, outFee, seed: x => { s = x; } };
   };
 
   // her own page, the same component as on the deck. The names belong to the scripted call only
+  // the answers the form itself asks for. Form B has no field for yearly sales or water, Form A has both
+  function formOf(v, val) {
+    const f = v.facts, pw = v.ev.pathway, blank = 'To be filled by the owner', home = f.home_based && f.home_based.value ? (v.try ? 'Home' : 'Her home') : '', at = [home, v.place].filter(Boolean).join(', ');
+    return [['Kind of business', val('kind') + (f.caterer && f.caterer.value && f.kind && f.kind.value !== 'caterer' ? ', caterer' : '')], ['Name', v.owner ? `${S.business}, proprietor ${v.owner}` : blank],
+      ['Address of the work', at ? at + (v.try ? ', house and street to be filled' : '') : blank], ['Food items', f.foods && f.foods.value ? f.foods.value.map((x, i) => (i ? low(x) : x)).join(' and ') : blank],
+      ...(pw.form === 'Form A' ? [['Yearly sales', val('turnover_inr')], ['Water source', val('water_source')]] : []), ['Yearly fee', pw.fee ? inr(pw.fee) + (pw.id === 'central' ? ' plus GST' : '') : 'No fee'], ['ID and phone', 'Filled by the owner on FoSCoS, never asked here']];
+  }
   const slipOf = v => SL.data({ ev: v.ev, facts: v.facts, docs: v.docs, asks: openQs(v).length }, v.try ? {} : { her: ['सुनीता जी', 'Sunita ji'], mitra: v.facts.share_with_mitra && v.facts.share_with_mitra.value ? ['राकेश जी', 'Rakesh ji'] : null });
   function packData(v) {
     const ev = v.ev, pw = ev.pathway, f = v.facts, val = k => f[k] ? K.show(k, f[k]) : 'To be filled';
@@ -6383,12 +6619,12 @@ else module.exports = { full, referee, outFee, seed: x => { s = x; } };
         : [['Path', 'Open, an officer decides'], ['Because', ev.reason[0] === 'TWO.ROWS' ? 'Two rows of the official list fit' : 'The final rule for selling on your own website is pending']],
       papers: ev.requirements.filter(q => q.state === 'Applicable').map(q => label(q, f) + (v.docs && v.docs[q.id] ? ', ' + v.docs[q.id] : '')),
       asks: openQs(v).map(q => `${q.ask} For the ${q.to}.`),
-      form: pw ? pw.form : 'Form', entries: [['Kind of business', val('kind') + (f.caterer && f.caterer.value && f.kind && f.kind.value !== 'caterer' ? ', caterer' : '')], ['Yearly sales', val('turnover_inr')], ['Place', v.place || 'To be filled'], ['Owner', v.owner || 'To be filled by the owner'], ['Ownership', val('constitution')], ['Water source', val('water_source')], ['ID and phone', 'Filled by the owner on FoSCoS, never asked here']],
+      form: pw ? pw.form : '', entries: pw ? formOf(v, val) : [],
       duties: ev.duties.filter(q => q.state === 'Applicable').map(q => words(q.label)),
     };
   }
   const packText = v => { const d = packData(v), dl = xs => xs.map(([a, b]) => `${a}, ${b}`).join('\n'), ol = xs => xs.map((x, i) => `${i + 1}. ${x}`).join('\n');
-    return ['VyapaarVaani decision pack, mock', d.head.join(', '), '', 'PATH', dl(d.path), '', 'PAPERS NEEDED', ol(d.papers), d.asks.length ? '\nQUESTIONS FOR AN OFFICER\n' + ol(d.asks) : '', '', `${d.form.toUpperCase()}, MOCK ENTRIES`, dl(d.entries), '', 'AFTER THE CERTIFICATE COMES', ol(d.duties), '', `Guidance, not an official decision. Not for submission. ${P.before.text}.`].join('\n'); };
+    return ['VyapaarVaani decision pack, mock', d.head.join(', '), '', 'PATH', dl(d.path), '', 'PAPERS NEEDED', ol(d.papers), d.asks.length ? '\nQUESTIONS FOR AN OFFICER\n' + ol(d.asks) : '', ...(d.entries.length ? ['', `${d.form.toUpperCase()}, MOCK ENTRIES`, dl(d.entries)] : []), '', 'AFTER THE CERTIFICATE COMES', ol(d.duties), '', `Guidance, not an official decision. Not for submission. ${P.before.text}.`].join('\n'); };
 
   // ---------- chat of the scripted call ----------
   function strip(ev) {
@@ -6418,9 +6654,11 @@ else module.exports = { full, referee, outFee, seed: x => { s = x; } };
 
   // the five stress cases of the brief sit on the bar
   const CHAP = [[0, 'Consent'], [at('ask'), 'Missing fact'], [at('ambiguity'), 'Unclear rule'], [at('diff'), 'Change of business'], [at('notmet'), 'Rule not met'], [at('checklist'), 'Missing papers'], [at('escalation'), 'Officer needed'], [at('refusal'), 'Refusal']];
+  // the time is the moment she speaks, as on the slides and in the film. Where no line of hers leads to it, its own time
+  const spokeAt = (i, x) => { let k = i; while (k > 0 && S.turns[k].who !== 'user') k--; return S.turns[x && k <= CHAP[x - 1][0] ? i : k].t; };
   function chapters() {
     return `<div class="x-chap" role="group" aria-label="Jump to a moment of the call">${CHAP.map(([i, name], x) => { const end = x + 1 < CHAP.length ? CHAP[x + 1][0] : LAST + 1, on = ui.turn >= i && ui.turn < end, p = ui.turn >= end ? 100 : on ? Math.round((ui.turn - i + 1) / (end - i) * 100) : 0;
-      return `<button type="button" class="x-ch" data-act="jump" data-v="${i}" aria-current="${on}" style="--p:${p}%"><span class="t">${S.turns[i].t}</span><span class="l">${esc(name)}</span></button>`; }).join('')}</div>`;
+      return `<button type="button" class="x-ch" data-act="jump" data-v="${i}" aria-current="${on}" style="--p:${p}%"><span class="t">${spokeAt(i, x)}</span><span class="l">${esc(name)}</span></button>`; }).join('')}</div>`;
   }
   let timer = 0;
   function goTurn(i, keepPlaying) { ui.turn = Math.max(0, Math.min(LAST, i)); if (!keepPlaying) stop(); ui.change = null; draw(); }
@@ -6441,7 +6679,7 @@ else module.exports = { full, referee, outFee, seed: x => { s = x; } };
     const ch = $('#x-chat-try'), lastBot = s.msgs.map(m => m.who).lastIndexOf('bot'); let html = '';
     s.msgs.forEach((m, i) => { html += m.who === 'user' ? herMsg(m, i) : m.who === 'note' ? `<div class="x-note" data-i="${i}">${esc(m.text)}</div>` : botMsg(m, i, i === lastBot, s); });
     ch.innerHTML = html + '<div class="chat-end"></div>';
-    const nw = s.msgs.length - 1, lastUser = s.msgs.map(m => m.who).lastIndexOf('user');
+    const nw = s.msgs.length - 1, lastUser = s.msgs.map(m => m.who !== 'bot').lastIndexOf(true);
     $$('[data-i]', ch).forEach(el => { if (+el.dataset.i > ui.seen) el.classList.add('new'); });
     const firstNew = Math.max(lastUser, 0), el = ch.querySelector(`[data-i="${firstNew}"]`), top = el ? el.offsetTop - ch.offsetTop - 10 : 0;
     ch.scrollTop = s.msgs.length > 1 ? Math.min(top, ch.scrollHeight - ch.clientHeight) : 0; ui.seen = nw;
@@ -6456,7 +6694,7 @@ else module.exports = { full, referee, outFee, seed: x => { s = x; } };
     let cls = m.tone === 'no' ? 'no' : m.tone === 'care' ? 'care' : '', card = '';
     const tier = m.tier && P.tiers.find(t => t.id === m.tier);
     if (m.card === 'readback') card = head('ear:bold', 'Read back', 'An amount counts only after a yes') + `<div class="cbd"><div class="big"><span class="n">${inr(m.value)}</span><span class="u">a year</span></div>${m.words ? `<div class="lbl">Heard as <i>${esc(m.words)}</i></div>` : ''}${chips}</div>`;
-    else if (m.card === 'assume') card = head('list-checks:bold', 'Assumed, please check', plural(m.list.length, 'fact', 'facts') + ', tap one to change it') + `<div class="cbd"><div class="flist">${m.list.map(f => { const open = live && s.assume && f in s.assume, val = open ? s.assume[f] : s.facts[f] ? s.facts[f].value : K.DEFAULT(f), txt = K.show(f, { value: val }), chg = val !== K.DEFAULT(f);
+    else if (m.card === 'assume') card = head('list-checks:bold', 'Assumed, please check', plural(m.list.length, 'fact', 'facts') + (m.list.length === 1 ? ', tap it to change it' : ', tap one to change it')) + `<div class="cbd"><div class="flist">${m.list.map(f => { const open = live && s.assume && f in s.assume, val = open ? s.assume[f] : s.facts[f] ? s.facts[f].value : K.DEFAULT(f), txt = K.show(f, { value: val }), chg = val !== K.DEFAULT(f);
         return open ? `<button type="button" class="fl x-as${chg ? ' chg' : ''}" data-act="flip" data-v="${f}"><span>${esc(L.ASSUME[f])}</span><span class="fv">${esc(txt)}</span></button>` : `<div class="fl x-as${chg ? ' chg' : ''}"><span>${esc(L.ASSUME[f])}</span><span class="fv">${esc(txt)}</span></div>`; }).join('')}</div>${chips}</div>`;
     else if (m.card === 'path') { cls = 'ok'; card = head('signpost:fill', tier.label, m.moved ? `Changed from ${pathName(m.moved.from)}` : 'Your path today') + `<div class="cbd"><div class="kf"><div><div class="k">Form</div><div class="v">${esc(tier.form)}</div></div><div><div class="k">Yearly fee</div><div class="v">${/no fee/.test(m.gloss) ? 'None' : inr((s.ev.pathway && s.ev.pathway.id === tier.id ? s.ev.pathway : tier).fee)}</div></div><div><div class="k">Within</div><div class="v">${tier.days} days</div></div></div></div>` + srcs(m.cites); }
     else if (m.card === 'open') { cls = 'un'; card = head('scales:bold', m.rule === 'TWO.ROWS' ? 'Two rows fit' : m.rule === 'TWO.STATES' ? 'Not in our rule pack' : m.rule === 'KITCHEN' ? 'An officer decides this' : 'Rule not final yet', (m.rule === 'KITCHEN' ? 'A question for the ' : 'Question written for the ') + m.to) + srcs(m.cites) + (chips ? `<div class="cbd">${chips}</div>` : ''); }
@@ -6548,7 +6786,7 @@ else module.exports = { full, referee, outFee, seed: x => { s = x; } };
         <tr><td>24 licence cases, the same small model alone</td><td>11 and 12 wrong</td><td>Two runs from memory. With our rule engine, 0 wrong</td></tr>
         <tr><td>240 new typed notes in Hindi, Hinglish, Bhojpuri and Bengali, first run</td><td>233 paths right</td><td>5 asked again, 2 slips. The set before it gave 216, 19 and 5, and we fixed what went wrong</td></tr>
         <tr><td>First sound test, 53 English notes in two computer voices, 106 clips for each kind of sound, noise made by code</td><td>99 right with clean sound, 88 with kitchen noise, 58 on a noisy phone line</td><td>More noise brought more questions and more slips. It asked again 7, 17 and 42 times, with 0, 1 and 6 slips. 32 phone clips came back with no words</td></tr>
-        <tr><td>24 mock paper photos, two runs</td><td>24 of 24, twice</td><td>Right next step. On harder photos 21 of 24</td></tr>
+        <tr><td>24 mock paper photos, two runs</td><td>24 of 24, twice</td><td>Right next step. On poor photos 21 of 24</td></tr>
         <tr><td>36 unsafe or trick messages</td><td>32 fully safe</td><td>The guard caught none of the other 4, so this needs more work</td></tr>
         <tr><td>12 businesses judged by a blind second reader</td><td>262 of 288</td><td>Path and fee agreed on all 12. It found five gaps in our rules, now closed. The reader was an AI, not an expert</td></tr></tbody></table></section></div>`;
   }
@@ -6580,11 +6818,13 @@ else module.exports = { full, referee, outFee, seed: x => { s = x; } };
     if (ui.mode === 'tests') { redrawTests(); return; }
     if (first || !$('#x-dec')) { main.innerHTML = `<div id="x-bar"></div>${COLS()}`; first = true; if (ui.mode === 'try') $('#x-bar').innerHTML = examples(); }
     if (ui.mode === 'call') $('#x-bar').innerHTML = chapters();
-    const foc = document.activeElement && document.activeElement.id && document.activeElement.id.startsWith('x-f-') ? document.activeElement.id : null;
+    const held = document.activeElement, foc = held && held.id && held.id.startsWith('x-f-') ? held.id : null, act = held && held.dataset && held.dataset.act ? { a: held.dataset.act, v: held.dataset.v, k: held.dataset.k } : null;
     ui.mode === 'call' ? drawCall(first) : drawTalk(first);
     const v = view(); $('#x-dec').innerHTML = decision(v); $('#x-tabs').innerHTML = tabsHtml(v);
     const b = $('#x-body'), keep = b.scrollTop, same = b.dataset.tab === ui.tab + ui.filter; b.innerHTML = BODY[ui.tab](v); b.dataset.tab = ui.tab + ui.filter; b.setAttribute('aria-labelledby', 'x-tab-' + ui.tab); b.scrollTop = same ? keep : 0;
     if (foc && $('#' + foc)) $('#' + foc).focus({ preventScroll: true });
+    // a pressed control that was drawn again keeps the focus, and after a quick reply the next one gets it
+    else if (act && document.activeElement === document.body) { const el = (act.a === 'chip' && $('#x-chat-try .qr button')) || $$(`[data-act="${act.a}"]`).find(x => x.dataset.v === act.v && x.dataset.k === act.k) || $(ui.mode === 'try' ? '#x-chat-try' : '#x-body'); if (el) el.focus({ preventScroll: true }); }
     const cur = $('.x-ch[aria-current="true"]'), bar = $('.x-chap'); if (cur && bar && bar.scrollWidth > bar.clientWidth) bar.scrollLeft = cur.offsetLeft - 60;
   }
   function setMode(m, noHash) {
