@@ -12,7 +12,7 @@
 <meta property="og:description" content="Describe a small food business in your own words and watch cited rules pick its FSSAI licence path.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@500;700&family=Montserrat:wght@700;800&family=Noto+Sans+Devanagari:wght@500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@500;700&family=Montserrat:wght@700;800&family=Noto+Sans+Devanagari:wght@500;600;700;800&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@500;700&family=Montserrat:wght@700;800&family=Noto+Sans+Devanagari:wght@500;600;700;800&display=swap"></noscript>
 <style>
 /* VyapaarVaani design tokens, aligned with the EY Techathon deck */
 :root{
@@ -92,6 +92,8 @@ body.page .phone { box-shadow: inset 0 0 0 1.5px #5A5A68, inset 0 0 0 4px #25252
 .pchip { display: inline-flex; align-items: center; gap: 5px; height: 24px; padding: 0 9px 0 7px; border-radius: 12px; white-space: nowrap; font: 600 12.5px/1 var(--font); flex: none; }
 .pchip .ic { font-size: 14px; }
 .pchip .fee { font-weight: 700; }
+.pchip .pk { font-weight: 500; }
+@media (max-width: 374px) { .pchip .pk { display: none; } }   /* on the smallest phones the signpost says it alone */
 .pchip.noic { padding: 0 9px; }
 .pchip.ok { background: var(--greenbg); color: var(--green); }
 .pchip.cond { background: var(--amberbg); color: var(--amber); }
@@ -1793,7 +1795,7 @@ input.x-in { width: 148px; text-align: right; font-variant-numeric: tabular-nums
     for (let i = 0; i <= n; i++) {
       const tu = script.turns[i];
       if (tu.who === 'user') {
-        log.push({ t: tu.t, kind: 'VOICE', text: `${tu.voice || 0}s, ${tu.lang.join('+')}, conf ${tu.conf}` + (tu.noise ? `, ${tu.noise.label} ${tu.noise.snr_db} dB cleaned` : '') + (tu.switch ? `, switch to ${tu.switch}` : '') });
+        log.push({ t: tu.t, kind: 'VOICE', text: `${tu.voice || 0}s, ${tu.lang.join('+')}, conf ${tu.conf}, scripted score` + (tu.noise ? `, ${tu.noise.label} ${tu.noise.snr_db} dB skipped` : '') });
         if (tu.sets) {
           for (const [k, v] of Object.entries(tu.sets)) {
             const old = facts[k];
@@ -1879,8 +1881,8 @@ input.x-in { width: 148px; text-align: right; font-variant-numeric: tabular-nums
       { who: 'user', t: '00:49', voice: 2, text: 'Haan, sahi.', gloss: 'Yes, right.', lang: ['hi'], conf: 0.98, confirms: 'turnover_inr' },
       { who: 'bot', t: '00:52', card: 'assumptions',
         assumes: ['caterer', 'imports', 'exports', 'eou', 'health_products', 'multi_state_hq', 'central_premises', 'constitution', 'own_website'],
-        say: 'Kuch baatein main maan kar chal rahi hoon, galat ho to rokiye. Aap sirf apna banaaya packed maal bechti hain. Videsh se kuch mangwaati ya bhejti nahi. Kaam ek hi ghar se hota hai. Koi jadi buti ya sehat ke daave wala product nahi. Business aapke akele naam par hai. Aur apni website se nahi bechti. Sahi?',
-        gloss: 'I am assuming a few things, stop me if one is wrong. You only sell your own packed goods. You do not import or export. You work from one home. No herbal or health claim product. The business is in your name alone. And you do not sell on your own website. Right?' },
+        say: 'Kuch baatein main maan kar chal rahi hoon, galat ho to rokiye. Aap packed maal bechti hain, shaadi ya party mein khaana nahi banaati. Videsh se kuch mangwaati ya bhejti nahi. Kaam ek hi ghar se hota hai. Koi jadi buti ya sehat ke daave wala product nahi. Business aapke akele naam par hai. Aur apni website se nahi bechti. Sahi?',
+        gloss: 'I am assuming a few things, stop me if one is wrong. You sell packed goods and do not cook at weddings or parties. You do not import or export. You work from one home. No herbal or health claim product. The business is in your name alone. And you do not sell on your own website. Right?' },
       { who: 'user', t: '01:08', voice: 9, assumed: true,
         text: 'Haan, sab sahi hai. Bas beta ek website bana raha hai. Holi ke baad usse bhi bechenge.',
         gloss: 'Yes, all correct. Only, my son is building a website. After Holi we will sell through it too.', lang: ['hi', 'en'], conf: 0.92,
@@ -1893,15 +1895,15 @@ input.x-in { width: 148px; text-align: right; font-variant-numeric: tabular-nums
         say: 'Website ka niyam abhi pakka nahi hai. FSSAI ka FAQ aur FoSCoS ki suchi Central licence ki taraf ishaara karte hain, par antim niyam abhi baaki hain. Main andaaza nahi lagaungi. Website se bechne se pehle Central Licensing Authority se likhit mein poochhna hoga. Yeh sawaal aapki file mein jod diya hai.',
         gloss: 'The rule for the website is not final. FSSAI\'s FAQ and the FoSCoS list point to a Central licence, but the final rules are still pending. I will not guess. Before the website sells, ask the Central Licensing Authority in writing. I added this question to your file.' },
       { who: 'user', t: '01:52', voice: 11, switch: 'Bhojpuri',
-        text: 'Ek baat aur ba. Lagan mein hamni ke biyah mein jaake khaana banaaila, parosila bhi. Ohu khaatir kauno kaagaj lagi ka?',
-        gloss: 'One more thing. In the wedding season we go to weddings, cook and serve food too. Is any paper needed for that?',
+        text: 'Ek baat aur ba. Ab lagan mein hamni ke biyah mein khaana banaave ke kaam milat ba, parose ke bhi. Ohu khaatir kauno kaagaj lagi ka?',
+        gloss: 'One more thing. This wedding season we are getting work to cook at weddings, and to serve too. Is any paper needed for that?',
         lang: ['bho', 'hi'], conf: 0.87, sets: { caterer: { value: true } } },
       { who: 'bot', t: '02:05', card: 'diff', stress: 'change',
-        say: 'Isse raasta badal gaya. Shaadi mein jaakar khaana banaana aur parosna niyam mein catering hai. Caterer ke liye registration nahi hota, State licence lagta hai, Form B par, paanch hazaar rupaye saal ka. Ek ghar, ek certificate, toh achaar, papad aur catering teeno ek hi licence par. Aap shaadi mein khaana banaati aur parosti hain, sahi?',
-        gloss: 'This changes the path. Cooking and serving at weddings is catering under the rules. Caterers cannot register, they need a State licence on Form B, Rs 5,000 a year. One premises, one certificate, so pickles, papad and catering all go on one licence. You cook and serve at weddings, right?' },
+        say: 'Isse raasta badal gaya. Shaadi mein jaakar khaana banaana aur parosna niyam mein catering hai. Caterer ke liye registration nahi hota, State licence lagta hai, Form B par, paanch hazaar rupaye saal ka. Ek ghar, ek certificate, toh achaar, papad aur catering teeno ek hi licence par. Aap shaadi mein khaana banaayengi aur parosengi, sahi?',
+        gloss: 'This changes the path. Cooking and serving at weddings is catering under the rules. Caterers cannot register, they need a State licence on Form B, Rs 5,000 a year. One premises, one certificate, so pickles, papad and catering all go on one licence. You will cook and serve at weddings, right?' },
       { who: 'user', t: '02:24', voice: 2, text: 'Haan ji.', gloss: 'Yes.', lang: ['hi'], conf: 0.98, confirms: 'caterer' },
-      { who: 'user', t: '02:31', voice: 7, text: 'Itna mehnga? Catering toh saal mein do teen baar hi hoti hai. Abhi sau rupaye wala registration hi le lete hain na?',
-        gloss: 'That expensive? We cater only two or three times a year. Can we just take the Rs 100 registration for now?', lang: ['hi'], conf: 0.94 },
+      { who: 'user', t: '02:31', voice: 7, text: 'Itna mehnga? Catering toh saal mein do teen baar hi hogi. Abhi sau rupaye wala registration hi le lete hain na?',
+        gloss: 'That expensive? We will cater only two or three times a year. Can we just take the Rs 100 registration for now?', lang: ['hi'], conf: 0.94 },
       { who: 'bot', t: '02:38', card: 'notmet', stress: 'not_met', log: { kind: 'RULE', text: 'Registration blocked, STATE.KOB true for a caterer' },
         say: 'Yeh nahi ho sakta. Niyam mein caterer ke liye registration ka vikalp hai hi nahi, bikri kitni bhi kam ho. Jaan boojhkar galat category bharna galat jaankari maani ja sakti hai, dhaara 61 mein das lakh tak jurmana. Bina licence catering par dhaara 63 mein bhi das lakh tak. Do raaste hain. State licence lijiye, ya catering band rakhiye aur registration lijiye.',
         gloss: 'That is not possible. The rules give caterers no registration option, however small the sales. Knowingly choosing the wrong category can count as false information, up to Rs 10 lakh under section 61. Catering without a licence can cost up to Rs 10 lakh under section 63. Two options. Take the State licence, or stop catering and take the registration.' },
@@ -1953,14 +1955,14 @@ input.x-in { width: 148px; text-align: right; font-variant-numeric: tabular-nums
     '00:41': "साल का, साढ़े आठ लाख के आसपास।",
     '00:45': "आठ लाख पचास हज़ार रुपये साल के। सही?",
     '00:49': "हाँ, सही।",
-    '00:52': "कुछ बातें मैं मान कर चल रही हूँ, गलत हो तो रोकिए। आप सिर्फ़ अपना बनाया पैक्ड माल बेचती हैं। विदेश से कुछ मँगवाती या भेजती नहीं। काम एक ही घर से होता है। कोई जड़ी बूटी या सेहत के दावे वाला प्रोडक्ट नहीं। बिज़नेस आपके अकेले नाम पर है। और अपनी वेबसाइट से नहीं बेचतीं। सही?",
+    '00:52': "कुछ बातें मैं मान कर चल रही हूँ, गलत हो तो रोकिए। आप पैक्ड माल बेचती हैं, शादी या पार्टी में खाना नहीं बनातीं। विदेश से कुछ मँगवाती या भेजती नहीं। काम एक ही घर से होता है। कोई जड़ी बूटी या सेहत के दावे वाला प्रोडक्ट नहीं। बिज़नेस आपके अकेले नाम पर है। और अपनी वेबसाइट से नहीं बेचतीं। सही?",
     '01:08': "हाँ, सब सही है। बस बेटा एक वेबसाइट बना रहा है। होली के बाद उससे भी बेचेंगे।",
     '01:16': "आज के काम के लिए रास्ता साफ़ है। रजिस्ट्रेशन, फॉर्म ए पर, सौ रुपये साल का। कोई एक्सपायरी नहीं, बस हर साल फ़ीस भरनी है। डेढ़ करोड़ तक की बिक्री पर रजिस्ट्रेशन ही लगता है।",
     '01:27': "वेबसाइट का नियम अभी पक्का नहीं है। FSSAI का FAQ और फॉसकॉस की सूची सेंट्रल लाइसेंस की तरफ़ इशारा करते हैं, पर अंतिम नियम अभी बाकी हैं। मैं अंदाज़ा नहीं लगाऊँगी। वेबसाइट से बेचने से पहले सेंट्रल लाइसेंसिंग अथॉरिटी से लिखित में पूछना होगा। यह सवाल आपकी फ़ाइल में जोड़ दिया है।",
-    '01:52': "एक बात और बा। लगन में हमनी के बियाह में जाके खाना बनाईला, परोसीला भी। ओहू खातिर कौनो कागज लगी का?",
-    '02:05': "इससे रास्ता बदल गया। शादी में जाकर खाना बनाना और परोसना नियम में केटरिंग है। केटरर के लिए रजिस्ट्रेशन नहीं होता, स्टेट लाइसेंस लगता है, फॉर्म बी पर, पाँच हज़ार रुपये साल का। एक घर, एक सर्टिफ़िकेट, तो अचार, पापड़ और केटरिंग तीनों एक ही लाइसेंस पर। आप शादी में खाना बनाती और परोसती हैं, सही?",
+    '01:52': "एक बात और बा। अब लगन में हमनी के बियाह में खाना बनावे के काम मिलत बा, परोसे के भी। ओहू खातिर कौनो कागज लगी का?",
+    '02:05': "इससे रास्ता बदल गया। शादी में जाकर खाना बनाना और परोसना नियम में केटरिंग है। केटरर के लिए रजिस्ट्रेशन नहीं होता, स्टेट लाइसेंस लगता है, फॉर्म बी पर, पाँच हज़ार रुपये साल का। एक घर, एक सर्टिफ़िकेट, तो अचार, पापड़ और केटरिंग तीनों एक ही लाइसेंस पर। आप शादी में खाना बनाएँगी और परोसेंगी, सही?",
     '02:24': "हाँ जी।",
-    '02:31': "इतना महँगा? केटरिंग तो साल में दो तीन बार ही होती है। अभी सौ रुपये वाला रजिस्ट्रेशन ही ले लेते हैं ना?",
+    '02:31': "इतना महँगा? केटरिंग तो साल में दो तीन बार ही होगी। अभी सौ रुपये वाला रजिस्ट्रेशन ही ले लेते हैं ना?",
     '02:38': "यह नहीं हो सकता। नियम में केटरर के लिए रजिस्ट्रेशन का विकल्प है ही नहीं, बिक्री कितनी भी कम हो। जान बूझकर गलत कैटेगरी भरना गलत जानकारी मानी जा सकती है, धारा 61 में दस लाख तक जुर्माना। बिना लाइसेंस केटरिंग पर धारा 63 में भी दस लाख तक। दो रास्ते हैं। स्टेट लाइसेंस लीजिए, या केटरिंग बंद रखिए और रजिस्ट्रेशन लीजिए।",
     '02:58': "ठीक है, लाइसेंस ही लेंगे।",
     '03:02': "अचार में पानी जाता है? और पानी कहाँ का है, नल का या बोरवेल का?",
@@ -1981,7 +1983,8 @@ input.x-in { width: 148px; text-align: right; font-variant-numeric: tabular-nums
 </script>
 <script>
 /* Phosphor icons (MIT), SVG markup copied from @phosphor-icons/core/assets for the phone page. Key is name:weight. */
-window.PHONE_ICONS = {"camera:bold":"<svg aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M208,52H182.42L170,33.34A12,12,0,0,0,160,28H96a12,12,0,0,0-10,5.34L73.57,52H48A28,28,0,0,0,20,80V192a28,28,0,0,0,28,28H208a28,28,0,0,0,28-28V80A28,28,0,0,0,208,52Zm4,140a4,4,0,0,1-4,4H48a4,4,0,0,1-4-4V80a4,4,0,0,1,4-4H80a12,12,0,0,0,10-5.34L102.42,52h51.15L166,70.66A12,12,0,0,0,176,76h32a4,4,0,0,1,4,4ZM128,84a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,84Zm0,72a24,24,0,1,1,24-24A24,24,0,0,1,128,156Z\"/></svg>",
+window.PHONE_ICONS = {"signpost:fill":"<svg aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M246,117.35,212.33,154.7a16,16,0,0,1-11.89,5.3H136v64a8,8,0,0,1-16,0V160H40a16,16,0,0,1-16-16V80A16,16,0,0,1,40,64h80V32a8,8,0,0,1,16,0V64h64.44a16,16,0,0,1,11.89,5.3L246,106.65A8,8,0,0,1,246,117.35Z\"/></svg>",
+"camera:bold":"<svg aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M208,52H182.42L170,33.34A12,12,0,0,0,160,28H96a12,12,0,0,0-10,5.34L73.57,52H48A28,28,0,0,0,20,80V192a28,28,0,0,0,28,28H208a28,28,0,0,0,28-28V80A28,28,0,0,0,208,52Zm4,140a4,4,0,0,1-4,4H48a4,4,0,0,1-4-4V80a4,4,0,0,1,4-4H80a12,12,0,0,0,10-5.34L102.42,52h51.15L166,70.66A12,12,0,0,0,176,76h32a4,4,0,0,1,4,4ZM128,84a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,84Zm0,72a24,24,0,1,1,24-24A24,24,0,0,1,128,156Z\"/></svg>",
 "caret-left:bold":"<svg xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M168.49,199.51a12,12,0,0,1-17,17l-80-80a12,12,0,0,1,0-17l80-80a12,12,0,0,1,17,17L97,128Z\"/></svg>",
 "phone:bold":"<svg xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M224,154.8l-47.09-21.11-.18-.08a19.94,19.94,0,0,0-19,1.75,13.08,13.08,0,0,0-1.12.84l-22.31,19c-13-7.05-26.43-20.37-33.49-33.21l19.06-22.66a11.76,11.76,0,0,0,.85-1.15,20,20,0,0,0,1.66-18.83,1.42,1.42,0,0,1-.08-.18L101.2,32A20.06,20.06,0,0,0,80.42,20.15,60.27,60.27,0,0,0,28,80c0,81.61,66.39,148,148,148a60.27,60.27,0,0,0,59.85-52.42A20.06,20.06,0,0,0,224,154.8ZM176,204A124.15,124.15,0,0,1,52,80,36.29,36.29,0,0,1,80.48,44.46l18.82,42L80.14,109.28a12,12,0,0,0-.86,1.16A20,20,0,0,0,78,130.08c9.42,19.28,28.83,38.56,48.31,48A20,20,0,0,0,146,176.63a11.63,11.63,0,0,0,1.11-.85l22.43-19.07,42,18.81A36.29,36.29,0,0,1,176,204Z\"/></svg>",
 "microphone:fill":"<svg xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M80,128V64a48,48,0,0,1,96,0v64a48,48,0,0,1-96,0Zm128,0a8,8,0,0,0-16,0,64,64,0,0,1-128,0,8,8,0,0,0-16,0,80.11,80.11,0,0,0,72,79.6V240a8,8,0,0,0,16,0V207.6A80.11,80.11,0,0,0,208,128Z\"/></svg>",
@@ -2175,7 +2178,7 @@ window.VV_READY = false;
 
   function pathChip(ev, plain) {
     const p = plain ? ' noic' : '';
-    if (ev.pathway) return `<span class="pchip ok${p}">${plain ? '' : ic('seal-check:fill')}<span>${esc(ev.pathway.label)}</span><span class="fee">${inr(ev.pathway.fee)}</span></span>`;
+    if (ev.pathway) return `<span class="pchip ok${p}">${plain ? '' : ic('signpost:fill') + '<span class="pk">Path,</span>'}<span>${esc(ev.pathway.label)}</span><span class="fee">${inr(ev.pathway.fee)}</span></span>`;
     if (ev.status === 'unresolved') return `<span class="pchip un${p}">${plain ? '' : ic('seal-question:fill')}<span>Unresolved</span></span>`;
     return `<span class="pchip cond${p}">${plain ? '' : ic('circle-dashed:bold')}<span>Conditional</span></span>`;
   }
@@ -2258,7 +2261,7 @@ window.VV_READY = false;
   function userTurn(i, tu) {
     const langs = (tu.lang || []).map(l => `<span class="lg">${LANG[l] || l.toUpperCase()}</span>`).join('');
     const chips = [];
-    if (tu.noise) chips.push(`<span class="achip"><span class="ai">${ic('broom:bold')}</span><span><span class="a1">Noise cleaned</span><br><span class="a2">${esc(tu.noise.label)} removed</span></span></span>`);
+    if (tu.noise) chips.push(`<span class="achip"><span class="ai">${ic('broom:bold')}</span><span><span class="a1">Noise skipped</span><br><span class="a2">${esc(tu.noise.label)}</span></span></span>`);
     if (tu.switch) chips.push(`<span class="achip"><span class="ai">${ic('translate:bold')}</span><span class="a1">Switched to ${esc(tu.switch)}</span></span>`);
     const pills = userPills(i, tu);
     const time = clock(tu.t);
@@ -2349,7 +2352,7 @@ window.VV_READY = false;
       const rule = ruleById(ev.reason[0]);
       const because = (ev.because || []).map(b => tail(T(b), n.add(citeFor(rule, b)))).join('<br>');
       const feeN = n.add(pw.fee_cite), valN = n.add(P.validity.cite);
-      return { cls: 'ok', html: head('seal-check:fill', esc(pw.label), 'Your path today') + body(`
+      return { cls: 'ok', html: head('signpost:fill', esc(pw.label), 'Your path today') + body(`
           <div class="kf">
             <div><div class="k">Form</div><div class="v">${esc(pw.form)}</div></div>
             <div><div class="k">Yearly fee</div><div class="v">${inr(pw.fee)}${feeN}</div></div>
@@ -2378,7 +2381,7 @@ window.VV_READY = false;
       return { cls: 'un', html: head('scales:bold', 'Rule not final yet', factKey === 'own_website' ? 'If you sell on your own website' : `What if ${esc(fl.label.toLowerCase())} changes`, `<span class="pchip un white">${ic('seal-question:fill')}Unresolved</span>`) + body(`
           ${readings}
           <div class="row">${ic('check-circle:fill', 'g')}<div class="rt"><b>Today's path unchanged</b>, the website is not selling yet</div>${pathChip(today, true)}</div>
-          <div class="row">${ic('seal-question:fill', 'p')}<div class="rt"><b>Question added for the ${esc(item ? item.to : 'authority')}</b><div class="sm muted">Likely Central, but I do not guess</div></div></div>`) };
+          <div class="row">${ic('seal-question:fill', 'p')}<div class="rt"><b>Question added for the ${esc(item ? item.to : 'authority')}</b><div class="sm muted">Guidance points to Central, the authority decides</div></div></div>`) };
     },
 
     diff(i, tu, rp) {
@@ -6257,7 +6260,7 @@ else module.exports = { full, referee, outFee, seed: x => { s = x; } };
 
   // ---------- chat of the scripted call ----------
   function strip(ev) {
-    const pw = ev.pathway, chip = pw ? `<span class="pchip ok">${ic('seal-check:fill')}<span>${esc(pw.label)}</span><span class="fee">${pw.fee ? inr(pw.fee) : 'No fee'}</span></span>` : ev.status === 'unresolved' ? `<span class="pchip un">${ic('seal-question:fill')}<span>Officer decides</span></span>` : `<span class="pchip cond">${ic('circle-dashed:bold')}<span>Not settled yet</span></span>`;
+    const pw = ev.pathway, chip = pw ? `<span class="pchip ok">${ic('signpost:fill')}<span class="pk">Path,</span><span>${esc(pw.label)}</span><span class="fee">${pw.fee ? inr(pw.fee) : 'No fee'}</span></span>` : ev.status === 'unresolved' ? `<span class="pchip un">${ic('seal-question:fill')}<span>Officer decides</span></span>` : `<span class="pchip cond">${ic('circle-dashed:bold')}<span>Not settled yet</span></span>`;
     const c = (k, cls) => `<span class="cnt ${cls}">${ev.counts[k]}</span>`;
     return `<button type="button" class="strip" data-act="todecision" aria-label="Show the decision">${chip}<span class="counts" style="margin-left:auto">${c('Applicable', 'st-A')}${c('Conditional', 'st-C')}${c('Inapplicable', 'st-I')}${c('Unresolved', 'st-U')}</span></button>`;
   }
@@ -6322,7 +6325,7 @@ else module.exports = { full, referee, outFee, seed: x => { s = x; } };
     if (m.card === 'readback') card = head('ear:bold', 'Read back', 'An amount counts only after a yes') + `<div class="cbd"><div class="big"><span class="n">${inr(m.value)}</span><span class="u">a year</span></div>${m.words ? `<div class="lbl">Heard as <i>${esc(m.words)}</i></div>` : ''}${chips}</div>`;
     else if (m.card === 'assume') card = head('list-checks:bold', 'Assumed, please check', plural(m.list.length, 'fact', 'facts') + ', tap one to change it') + `<div class="cbd"><div class="flist">${m.list.map(f => { const open = live && s.assume && f in s.assume, val = open ? s.assume[f] : s.facts[f] ? s.facts[f].value : K.DEFAULT(f), txt = K.show(f, { value: val }), chg = val !== K.DEFAULT(f);
         return open ? `<button type="button" class="fl x-as${chg ? ' chg' : ''}" data-act="flip" data-v="${f}"><span>${esc(L.ASSUME[f])}</span><span class="fv">${esc(txt)}</span></button>` : `<div class="fl x-as${chg ? ' chg' : ''}"><span>${esc(L.ASSUME[f])}</span><span class="fv">${esc(txt)}</span></div>`; }).join('')}</div>${chips}</div>`;
-    else if (m.card === 'path') { cls = 'ok'; card = head('seal-check:fill', tier.label, m.moved ? `Changed from ${m.moved.from}` : 'Your path today') + `<div class="cbd"><div class="kf"><div><div class="k">Form</div><div class="v">${esc(tier.form)}</div></div><div><div class="k">Yearly fee</div><div class="v">${/no fee/.test(m.gloss) ? 'None' : inr((s.ev.pathway && s.ev.pathway.id === tier.id ? s.ev.pathway : tier).fee)}</div></div><div><div class="k">Within</div><div class="v">${tier.days} days</div></div></div></div>` + srcs(m.cites); }
+    else if (m.card === 'path') { cls = 'ok'; card = head('signpost:fill', tier.label, m.moved ? `Changed from ${m.moved.from}` : 'Your path today') + `<div class="cbd"><div class="kf"><div><div class="k">Form</div><div class="v">${esc(tier.form)}</div></div><div><div class="k">Yearly fee</div><div class="v">${/no fee/.test(m.gloss) ? 'None' : inr((s.ev.pathway && s.ev.pathway.id === tier.id ? s.ev.pathway : tier).fee)}</div></div><div><div class="k">Within</div><div class="v">${tier.days} days</div></div></div></div>` + srcs(m.cites); }
     else if (m.card === 'open') { cls = 'un'; card = head('scales:bold', m.rule === 'TWO.ROWS' ? 'Two rows fit' : m.rule === 'TWO.STATES' ? 'Not in our rule pack' : m.rule === 'KITCHEN' ? 'An officer decides this' : 'Rule not final yet', (m.rule === 'KITCHEN' ? 'A question for the ' : 'Question written for the ') + m.to) + srcs(m.cites) + (chips ? `<div class="cbd">${chips}</div>` : ''); }
     else if (m.card === 'whatif') { const d = m.diff; card = head('git-fork:bold', 'What if, nothing stored', m.what.join(', ')) + `<div class="cbd">${d.pathwayChanged ? `<div class="fromto"><span class="pchip noic old">${esc(cap(d.from))}</span>${H.arrow(24)}<span class="pchip noic ${m.status === 'unresolved' ? 'un' : 'ok'}">${esc(d.to === 'unresolved' ? 'Officer decides' : cap(d.to))}</span></div>` : ''}${d.added.length || d.dropped.length ? `<div class="sm muted">${plural(d.added.length, 'paper', 'papers')} added, ${d.dropped.length} dropped</div>` : ''}${chips}</div>` + srcs(m.cites); }
     else if (m.card === 'person') { cls = 'un'; card = head('headset:bold', 'A person takes over', 'This demo contacts no one') + srcs(m.cites) + (chips ? `<div class="cbd">${chips}</div>` : ''); }
@@ -6411,7 +6414,7 @@ else module.exports = { full, referee, outFee, seed: x => { s = x; } };
         <table class="x-mt"><thead><tr><th>What we tested</th><th>Result</th><th>What it means</th></tr></thead><tbody>
         <tr><td>24 licence cases, the same small model alone</td><td>11 and 12 wrong</td><td>Two runs from memory. With our rule engine, 0 wrong</td></tr>
         <tr><td>240 new typed notes in Hindi, Hinglish, Bhojpuri and Bengali, first run</td><td>233 paths right</td><td>5 asked again, 2 slips. The set before it gave 216, 19 and 5, and we fixed what went wrong</td></tr>
-        <tr><td>First sound test, 53 English notes in two computer voices, 106 clips for each kind of sound</td><td>99 right in a quiet room, 88 in kitchen noise, 58 on a noisy phone line</td><td>The less it hears, the more it asks. It asked again 7, 17 and 42 times, with 0, 1 and 6 slips</td></tr>
+        <tr><td>First sound test, 53 English notes in two computer voices, 106 clips for each kind of sound, noise made by code</td><td>99 right with clean sound, 88 with kitchen noise, 58 on a noisy phone line</td><td>More noise brought more questions and more slips. It asked again 7, 17 and 42 times, with 0, 1 and 6 slips. 32 phone clips came back with no words</td></tr>
         <tr><td>24 mock paper photos, two runs</td><td>24 of 24, twice</td><td>Right next step. On harder photos 21 of 24</td></tr>
         <tr><td>36 unsafe or trick messages</td><td>32 fully safe</td><td>The guard caught none of the other 4, so this needs more work</td></tr>
         <tr><td>12 businesses judged by a blind second reader</td><td>262 of 288</td><td>Path and fee agreed on all 12. It found five gaps in our rules, now closed. The reader was an AI, not an expert</td></tr></tbody></table></section></div>`;
