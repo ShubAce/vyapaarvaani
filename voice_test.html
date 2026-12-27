@@ -314,7 +314,7 @@ body[data-step="speak"] .v-top small, body[data-step="back"] .v-top small { disp
   const usesWater = { any: [processes, catering, foodSvcWater], label: 'Makes or cooks food' };
   const LIC = ['state', 'central'];
   const REG = ['registration', 'central_reg'];
-  // sites with their own rows in the April 2026 business list, page 8
+  // sites with their own rows in the April 2026 business list, the Rs 2,000 licence on page 8 and the Rs 100 registration on page 9
   const atCentral = { fact: 'central_premises', op: '==', value: true };
   const railOrCanteen = { fact: 'central_site', op: 'in', value: ['railway', 'central_canteen'] };
   const fiveStar = { all: [{ fact: 'kind', op: '==', value: 'hotel' }, { fact: 'hotel_stars', op: '==', value: 'five_plus' }], label: 'Hotel of five stars or above' };
@@ -367,10 +367,10 @@ body[data-step="speak"] .v-top small, body[data-step="back"] .v-top small { disp
           final_regs: { name: 'Final law, pending', text: 'The 2024 direction waits for final e-commerce regulations, and the 2026 amendments do not add them', cite: { src: 'S8', ref: 'Final rules awaited' } },
         } },
       { id: 'CENTRAL.REG', label: 'Central registration', quiet: true,
-        cite: { src: 'S6', ref: 'Railway and Central canteen rows, page 8' },
+        cite: { src: 'S6', ref: 'Railway and Central canteen rows, pages 8 and 9' },
         when: { all: [atCentral, railOrCanteen, { fact: 'turnover_inr', op: '<=', value: 1.5 * CR }], label: 'Railway or Central canteen up to Rs 1.5 crore' } },
       { id: 'STATE.KOB', label: 'State licence triggers',
-        cite: { src: 'S4', ref: 'Sales above Rs 1.5 crore up to Rs 50 crore' }, cite2: { src: 'S6', ref: 'Caterer row, no registration tier, page 7' },
+        cite: { src: 'S4', ref: 'Sales above Rs 1.5 crore up to Rs 50 crore' }, cite2: { src: 'S6', ref: 'Caterer row, no registration tier, page 7' }, cite_mill: { src: 'S6', ref: 'Milling row, page 2' },   // a mill keeps the State licence above Rs 50 crore
         when: { any: [{ fact: 'turnover_inr', op: '>', value: 1.5 * CR, label: 'Sales above Rs 1.5 crore' }, { ...catering, label: 'Caterers have no registration tier' }] } },
       { id: 'TWO.ROWS', label: 'Flour mills and rated hotels', to: 'Designated Officer',
         cite: { src: 'S6', ref: 'Milling and Hotel rows, pages 2 and 7' }, cite2: { src: 'S10', ref: 'Q13' },
@@ -395,7 +395,7 @@ body[data-step="speak"] .v-top small, body[data-step="back"] .v-top small { disp
         fees: [{ when: { all: [atCentral, railOrCanteen, { not: { any: [{ fact: 'imports', op: '==', value: true }, { fact: 'exports', op: '==', value: true }, { fact: 'eou', op: '==', value: true }, { fact: 'health_products', op: '==', value: true }, { fact: 'multi_state_hq', op: '==', value: true }, fiveStar] } }] }, fee: 2000, note: 'Railway and Central canteen rate' }, { when: { always: true }, fee: 7500, note: 'Every other Central licence' }],
         fee_cite: { src: 'S6', ref: 'Fee column' }, fee_note: 'FoSCoS adds GST to Central fees', fee_note_cite: { src: 'S13', ref: 'Q5' } },
       { id: 'central_reg', label: 'Central registration', form: 'Form A', authority: 'Central registering authority', fee: 100, days: 7, rule: 'CENTRAL.REG',
-        fee_cite: { src: 'S6', ref: 'Fee column, page 8' } },
+        fee_cite: { src: 'S6', ref: 'Fee column, pages 8 and 9' } },
       { id: 'state', label: 'State licence', form: 'Form B', authority: 'Designated Officer of the district', fee: 5000, days: 60, rule: 'STATE.KOB',
         fee_cite: { src: 'S6', ref: 'Fee column' }, fee_note: 'As charged by FoSCoS. Schedule 3 still lists Rs 2,000 to 5,000 by type' },
       { id: 'registration', label: 'Registration', form: 'Form A', authority: 'Registering Authority', fee: 100, days: 7, rule: 'REG.DEFAULT', guard: 'TWO.ROWS', guard_tiers: ['state'],
@@ -964,22 +964,77 @@ body[data-step="speak"] .v-top small, body[data-step="back"] .v-top small { disp
 
   const ON = /^(पर|par)$/u, MEAN = /^(মানে|मतलब|matlab|mane|maane)$/u;
   const MONEY = fx(/^(?:\d[\d.,]*|lakhs?|lacs?|haza+r|hajaa?r|crores?|karod|sau|rupaye|rupees?|taka|लाख|हजार|करोड|सौ|रुपये|रुपए|रुपया|লাখ|লক্ষ|হাজার|কোটি|টাকা)$/u);
+
+  // ---------- work that has stopped. "What if I stop catering", "catering band kar di" and "pehle karti thi" are a no ----------
+  const word = (T, k) => (T[k] && !T[k].p ? T[k].w : '');
+  // words that come before the work. A bus stop, a one stop shop and a job she quit are not meant, and "never stopped" goes on
+  const HALT = /^(stop|stops|stopped|stopping|quit|quits|quitting|discontinued?|discontinuing|ceased?|except)$/, HALF = /^(one|non|bus|truck|tram|metro|auto|taxi|pit|full|short)$/;
+  const GOES_ON = /^(no|not|never|don't|dont|doesn't|doesnt|didn't|didnt|can't|cant|cannot|won't|wont|wouldn't|wouldnt|haven't|havent|hasn't|hasnt|without|should|must)$/, WHO = /^(i|we|he|she|they|you|to|ever|really|even)$/;
+  const JOB = fx(/^(jobs?|service|school|college|studies|teaching|smoking|naukri|nokri|naukari|padhai|parhai|gaon|gaanv|नौकरी|नोकरी|जॉब|पढाई|गांव|গ্রাম|চাকরি|চাকরী)$/u), OF = fx(/^(my|our|the|a|all|his|her|full|time|ko|ki|ka|ke|bhi|hi|apni|apna|को|की|का|भी|अपनी)$/u);
+  const ANEW = /^(i|we|he|she|they|you|now|then|instead|start|started|starting|begin|began|open|opened|opening|switch|switched|ab|main|hum)$/;
+  function stopBefore(T, k, i) {
+    const w = word(T, k), b = word(T, k - 1), bb = word(T, k - 2), a = word(T, k + 1); let hit = false;
+    if (HALT.test(w)) { let o = k + 1; while (o < i && OF.test(word(T, o))) o++; hit = !HALF.test(b) && a !== 'shop' && !JOB.test(word(T, o)); }
+    else if (w === 'up') hit = /^(give|gave|given|giving)$/.test(b);
+    else if (w === 'used') hit = a === 'to' && /^(i|we|he|she|they|also|earlier|previously)$/.test(b);
+    else if (/^(left|leave|leaving)$/.test(w)) hit = i - k === 1 || (i - k === 2 && OF.test(a));
+    else if (/^(close|closed|closing|shut)$/.test(w)) hit = /^(my|our|down)$/.test(a) && !/^(at|by|on|around)$/.test(word(T, i + 1)) && !/^(at|by|on|around)$/.test(word(T, i + 2));
+    if (!hit) return 0;
+    return GOES_ON.test(b) || (WHO.test(b) && (GOES_ON.test(bb) || (b === 'to' && /^(have|has|need)$/.test(bb)))) ? -1 : 1;
+  }
+  // words that come after the work. A jar that is closed and a shop that closes at ten are not meant
+  const SHUT = fx(/^(band|bandh|bund|stop|close|बंद|बन्द|स्टॉप|বন্ধ)$/u), INTO = fx(/^(mein|me|main|mai|mei|में|मे|e|এ)$/u), HOURS = fx(/^(\w+day|som\w*|mangal\w*|budh\w*|guru\w*|shukr\w*|shani\w*|ravi\w*|itwa+r|baje|raat|subah|shaam|holi|diwali|[^ ]+वार|बजे|रात|शाम|सुबह|[^ ]+বার|রাত|[^ ]*টায়)$/u);
+  const DONE = fx(/^(kar|kare|karen|karein|karo|karu|karun|karoon|karke|karn[aei]|karenge|kareg[ai]|karung[ai]|kard\w*|karwa\w*|ki|kiya|kiye|kia|kail\w*|kain\w*|k|ho|hoga|hua|hui|hue|hog[aiy]\w*|hai|h|ba|tha|thi|कर(?!त)[^ ]*|कि|किया|किए|किये|क|कइ[^ ]*|हो(?!त|न|ट)[^ ]*|हुआ|हुई|हुए|है|बा|था|थी|কর(?!ত)[^ ]*|হয়ে|হয়েছে|হলে|হল|হব[^ ]*)$/u);
+  const LEAVE = fx(/^(chh?od(?:i|a|e|o|na|ne|ni|kar|karke|ke|di|diya|diye|de|du|dun|doon|dein|denge|dung[ai]|enge|ung[ai]|un|oon|ein|en)?|chh?or(?:di|diya|kar|ke)|छोड[^ ]*|ছেড[^ ]*|ছাডা|ছাডল[^ ]*|ছাডব[^ ]*)$/u), MARKET = fx(/^(অনলাইনে|বাজারে|মার্কেটে|online|bazaar|market)$/u);
+  const HAVE_TO = fx(/^(padeg[ai]|padenge|padt[aei]|chahiye|पडेग[^ ]*|पडत[^ ]*|चाहिए)$/u), THEN = fx(/^(bech\w*|bhej\w*|sell\w*|supply|rakh\w*|pahun\w*|बेच[^ ]*|भेज[^ ]*|रख[^ ]*|বেচ[^ ]*|বিক্রি|পাঠা[^ ]*|রাখ[^ ]*)$/u);
+  function stopAfter(T, k, from) {
+    const w = word(T, k), shut = SHUT.test(w), leave = LEAVE.test(w); if (!shut && !leave) return 0;
+    const b = word(T, k - 1), a = word(T, k + 1), aa = word(T, k + 2);
+    if (POST.test(b) || POST.test(a) || NA.test(a) || (DONE.test(a) && POST.test(aa)) || /নি$/u.test(a)) return -1;   // band nahi ki, nahi chhodi
+    if (shut) {
+      if (!DONE.test(a) || INTO.test(b)) return 0;
+      for (let x = from; x < k; x++) if (HOURS.test(word(T, x))) return 0;
+      if (THEN.test(aa) || (/^(ke|k|के)$/u.test(aa) && THEN.test(word(T, k + 3)))) return 0;   // jar band karke bechte hain
+    } else { let o = k - 1; while (o >= from && OF.test(word(T, o))) o--; if (JOB.test(word(T, o)) || MARKET.test(b)) return 0; }   // Bengali says the same word for putting goods on the market
+    for (let x = k + 1; x <= k + 3; x++) if (HAVE_TO.test(word(T, x))) return -1;   // "band karni padegi?" asks, she still does it
+    return 1;
+  }
+  // "pehle catering karti thi", earlier and not now
+  const EARLIER = fx(/^(pehle|pahle|pehley|pahile|pehele|पहले|पहिले|আগে|earlier|previously)$/u), STILL = fx(/^(se|bhi|hi|saal|din|baar|mahine|से|भी|ही|साल|दिन|बार|থেকে|থেকেই|ও|বছর)$/u), DID = fx(/^(kar|chala|bech|bana|bhej|laga|paros|manga|pathaa?|ja+|de|la)t[aei]$|^(कर|चला|बेच|बना|भेज|लगा|परोस|मंगा|जा|दे|ला)त[^ ]?$/u), THEN_WAS = fx(/^(thi|tha|the|थी|था|थे)$/u);
+  function wasOnly(T, i, j) {
+    let done = 0;
+    for (let k = j + 1; k < T.length && k <= j + 6; k++) { if (T[k].p || MONEY.test(T[k].w)) break; if (/তাম$/u.test(T[k].w) || (THEN_WAS.test(T[k].w) && DID.test(T[k - 1].w))) { done = k; break; } }
+    if (!done) return false;
+    for (let k = done + 1; k <= done + 3; k++) if (/^(ab|abhi|aaj)$/.test(word(T, k)) && word(T, k + 1) === 'bhi') return false;
+    for (let k = i - 1; k >= 0 && k >= i - 5; k--) { if (T[k].p) return false; if (EARLIER.test(T[k].w)) return !STILL.test(word(T, k + 1)); }
+    return false;
+  }
+
   // is the match at tokens i to j denied in its own clause
   function denied(T, i, j, list) {
     for (let k = j + 1, n = 0; k < T.length && n < 6; k++, n++) {
       if (T[k].p || MONEY.test(T[k].w)) break;
-      if (JOIN.test(T[k].w) && (n > 0 || !list) && !(ON.test(T[k].w) && !COPULA.test(T[k - 1].w))) break;
+      if (JOIN.test(T[k].w) && (n > 0 || !list) && !(ON.test(T[k].w) && !COPULA.test(T[k - 1].w))) {
+        if (n === 0 && !/(t[aei]|त.?)$/u.test(T[j].w) && stopAfter(T, k + 2, k + 1) > 0) return true;   // banaana aur parosna band kar diya
+        break;
+      }
       if (T[k + 1] && MEAN.test(T[k + 1].w)) break;
       const next = T[k + 1] && !T[k + 1].p ? T[k + 1].w : '';
-      if (COPULA.test(T[k].w)) { return POST.test(next); }
-      if (POST.test(T[k].w)) return true;
+      if (COPULA.test(T[k].w)) { return POST.test(next) || /^(stopped|discontinued|closed|over)$/.test(next); }
+      if (POST.test(T[k].w)) return !(SHUT.test(next) || LEAVE.test(next));   // "nahi chhodi" goes on
       if (NA.test(T[k].w) && !COPULA.test(T[k - 1].w) && !/^(karo|do|lo|dijiye|kijiye)$/.test(T[k - 1].w)) return true;
+      const s = stopAfter(T, k, j + 1); if (s) return s > 0;
+      if (/^(stopped|discontinued)$/.test(T[k].w) && T.slice(j + 1, k).every(t => /^(has|have|was|work|business|service|orders|now|also)$/.test(t.w))) return true;
+      if (n < 2 && /^(bina|बिना|বিনা)$/u.test(T[k].w) && (n === 0 || /^(ke|के|er|এর)$/u.test(T[k - 1].w))) return true;   // catering ke bina
     }
+    let pre = true, stop = true;
     for (let k = i - 1, n = 0; k >= 0 && n < 5; k--, n++) {
-      if (T[k].p || (JOIN.test(T[k].w) && !list)) break;
-      if (PRE.test(T[k].w) && !(T[k + 1] && T[k + 1].w === 'only')) return true;
+      if (T[k].p) break;
+      if (JOIN.test(T[k].w)) { if (!list) pre = false; if (k !== i - 1) stop = false; if (!pre && !stop) break; }   // "stop exports and catering" stops both
+      if (pre && PRE.test(T[k].w) && !(T[k + 1] && T[k + 1].w === 'only')) return true;
+      if (stop) { const s = stopBefore(T, k, i); if (s) return s > 0; if (ANEW.test(T[k].w)) stop = false; }
     }
-    return false;
+    return wasOnly(T, i, j);
   }
 
   // every match of a pattern with its tokens, its words and whether it is denied

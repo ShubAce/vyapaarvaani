@@ -764,7 +764,7 @@ input.x-in { width: 148px; text-align: right; font-variant-numeric: tabular-nums
   .x-ph { grid-template-columns: repeat(3, 1fr); gap: 8px; } .x-pd { grid-template-columns: 1fr; padding: 13px; } .x-pd img { max-height: 380px; object-fit: contain; background: #2E2E38; }
   .x-tc { padding: 15px 14px 16px; } .x-tc > header { flex-wrap: wrap; } .x-tc header .x-btn { margin-left: 0; width: 100%; } .x-dots { grid-template-columns: repeat(8, minmax(0, 1fr)); } .x-dot { min-height: 0; }
   .x-here { display: none; } .x-four { gap: 6px; } .x-st { padding: 5px 4px 6px 7px; } .x-st span { letter-spacing: -.025em; }
-  .x-nums { grid-template-columns: 1fr 1fr; } .x-nums div:last-child { grid-column: 1 / -1; } .x-dlg .c { grid-template-columns: 1fr; } .x-mt th:last-child, .x-mt td:last-child { display: none; }
+  .x-nums { grid-template-columns: 1fr 1fr; } .x-nums div:last-child { grid-column: 1 / -1; } .x-dlg .c { grid-template-columns: 1fr; } .x-mt thead { display: none; } .x-mt tr, .x-mt td { display: block; padding-right: 0; } .x-mt td + td { border-top: 0; padding-top: 0; }
   .x-paper { padding: 18px 15px; } .x-paper dl { grid-template-columns: 1fr; gap: 0; } .x-paper dd { margin-bottom: 6px; } .x-log li { grid-template-columns: 42px 80px 1fr; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
@@ -1064,7 +1064,7 @@ input.x-in { width: 148px; text-align: right; font-variant-numeric: tabular-nums
   const usesWater = { any: [processes, catering, foodSvcWater], label: 'Makes or cooks food' };
   const LIC = ['state', 'central'];
   const REG = ['registration', 'central_reg'];
-  // sites with their own rows in the April 2026 business list, page 8
+  // sites with their own rows in the April 2026 business list, the Rs 2,000 licence on page 8 and the Rs 100 registration on page 9
   const atCentral = { fact: 'central_premises', op: '==', value: true };
   const railOrCanteen = { fact: 'central_site', op: 'in', value: ['railway', 'central_canteen'] };
   const fiveStar = { all: [{ fact: 'kind', op: '==', value: 'hotel' }, { fact: 'hotel_stars', op: '==', value: 'five_plus' }], label: 'Hotel of five stars or above' };
@@ -1117,10 +1117,10 @@ input.x-in { width: 148px; text-align: right; font-variant-numeric: tabular-nums
           final_regs: { name: 'Final law, pending', text: 'The 2024 direction waits for final e-commerce regulations, and the 2026 amendments do not add them', cite: { src: 'S8', ref: 'Final rules awaited' } },
         } },
       { id: 'CENTRAL.REG', label: 'Central registration', quiet: true,
-        cite: { src: 'S6', ref: 'Railway and Central canteen rows, page 8' },
+        cite: { src: 'S6', ref: 'Railway and Central canteen rows, pages 8 and 9' },
         when: { all: [atCentral, railOrCanteen, { fact: 'turnover_inr', op: '<=', value: 1.5 * CR }], label: 'Railway or Central canteen up to Rs 1.5 crore' } },
       { id: 'STATE.KOB', label: 'State licence triggers',
-        cite: { src: 'S4', ref: 'Sales above Rs 1.5 crore up to Rs 50 crore' }, cite2: { src: 'S6', ref: 'Caterer row, no registration tier, page 7' },
+        cite: { src: 'S4', ref: 'Sales above Rs 1.5 crore up to Rs 50 crore' }, cite2: { src: 'S6', ref: 'Caterer row, no registration tier, page 7' }, cite_mill: { src: 'S6', ref: 'Milling row, page 2' },   // a mill keeps the State licence above Rs 50 crore
         when: { any: [{ fact: 'turnover_inr', op: '>', value: 1.5 * CR, label: 'Sales above Rs 1.5 crore' }, { ...catering, label: 'Caterers have no registration tier' }] } },
       { id: 'TWO.ROWS', label: 'Flour mills and rated hotels', to: 'Designated Officer',
         cite: { src: 'S6', ref: 'Milling and Hotel rows, pages 2 and 7' }, cite2: { src: 'S10', ref: 'Q13' },
@@ -1145,7 +1145,7 @@ input.x-in { width: 148px; text-align: right; font-variant-numeric: tabular-nums
         fees: [{ when: { all: [atCentral, railOrCanteen, { not: { any: [{ fact: 'imports', op: '==', value: true }, { fact: 'exports', op: '==', value: true }, { fact: 'eou', op: '==', value: true }, { fact: 'health_products', op: '==', value: true }, { fact: 'multi_state_hq', op: '==', value: true }, fiveStar] } }] }, fee: 2000, note: 'Railway and Central canteen rate' }, { when: { always: true }, fee: 7500, note: 'Every other Central licence' }],
         fee_cite: { src: 'S6', ref: 'Fee column' }, fee_note: 'FoSCoS adds GST to Central fees', fee_note_cite: { src: 'S13', ref: 'Q5' } },
       { id: 'central_reg', label: 'Central registration', form: 'Form A', authority: 'Central registering authority', fee: 100, days: 7, rule: 'CENTRAL.REG',
-        fee_cite: { src: 'S6', ref: 'Fee column, page 8' } },
+        fee_cite: { src: 'S6', ref: 'Fee column, pages 8 and 9' } },
       { id: 'state', label: 'State licence', form: 'Form B', authority: 'Designated Officer of the district', fee: 5000, days: 60, rule: 'STATE.KOB',
         fee_cite: { src: 'S6', ref: 'Fee column' }, fee_note: 'As charged by FoSCoS. Schedule 3 still lists Rs 2,000 to 5,000 by type' },
       { id: 'registration', label: 'Registration', form: 'Form A', authority: 'Registering Authority', fee: 100, days: 7, rule: 'REG.DEFAULT', guard: 'TWO.ROWS', guard_tiers: ['state'],
@@ -1736,8 +1736,8 @@ input.x-in { width: 148px; text-align: right; font-variant-numeric: tabular-nums
       if (!need.has('possession')) return out('NOT_ON_LIST', null, { line: `${what}, not needed for your path` });
       if (!r.name || !r.place) return out('RETAKE', 'possession', { line: `${what}, name or address not in the photo` });
       const n = sameName(r.name, ctx.owner), p = samePlace(r.place, ctx.place);
-      if (n === 'part') return out('ASK', 'possession', { ask: 'name', line: `${what} is in the name ${r.name}. Is that also you?` });
-      if (n !== 'same') return out('ASK', 'possession', { ask: 'name', line: `${what} is in the name ${r.name}. Whose house is it?` });
+      if (n === 'part') return out('ASK', 'possession', { ask: 'name', line: `${what} is in the name of ${r.name}. Is that also you?` });
+      if (n !== 'same') return out('ASK', 'possession', { ask: 'name', line: `${what} is in the name of ${r.name}. Whose house is it?` });
       if (p !== 'same') return out('ASK', 'possession', { ask: 'place', line: `${what} is for ${r.place}. Is that your kitchen?` });
       return out('READY', 'possession', { line: `${what}, name and town match`, keep: { paper: what, name: r.name, place: r.place } });
     }
@@ -2609,22 +2609,77 @@ window.VV_READY = false;
 
   const ON = /^(पर|par)$/u, MEAN = /^(মানে|मतलब|matlab|mane|maane)$/u;
   const MONEY = fx(/^(?:\d[\d.,]*|lakhs?|lacs?|haza+r|hajaa?r|crores?|karod|sau|rupaye|rupees?|taka|लाख|हजार|करोड|सौ|रुपये|रुपए|रुपया|লাখ|লক্ষ|হাজার|কোটি|টাকা)$/u);
+
+  // ---------- work that has stopped. "What if I stop catering", "catering band kar di" and "pehle karti thi" are a no ----------
+  const word = (T, k) => (T[k] && !T[k].p ? T[k].w : '');
+  // words that come before the work. A bus stop, a one stop shop and a job she quit are not meant, and "never stopped" goes on
+  const HALT = /^(stop|stops|stopped|stopping|quit|quits|quitting|discontinued?|discontinuing|ceased?|except)$/, HALF = /^(one|non|bus|truck|tram|metro|auto|taxi|pit|full|short)$/;
+  const GOES_ON = /^(no|not|never|don't|dont|doesn't|doesnt|didn't|didnt|can't|cant|cannot|won't|wont|wouldn't|wouldnt|haven't|havent|hasn't|hasnt|without|should|must)$/, WHO = /^(i|we|he|she|they|you|to|ever|really|even)$/;
+  const JOB = fx(/^(jobs?|service|school|college|studies|teaching|smoking|naukri|nokri|naukari|padhai|parhai|gaon|gaanv|नौकरी|नोकरी|जॉब|पढाई|गांव|গ্রাম|চাকরি|চাকরী)$/u), OF = fx(/^(my|our|the|a|all|his|her|full|time|ko|ki|ka|ke|bhi|hi|apni|apna|को|की|का|भी|अपनी)$/u);
+  const ANEW = /^(i|we|he|she|they|you|now|then|instead|start|started|starting|begin|began|open|opened|opening|switch|switched|ab|main|hum)$/;
+  function stopBefore(T, k, i) {
+    const w = word(T, k), b = word(T, k - 1), bb = word(T, k - 2), a = word(T, k + 1); let hit = false;
+    if (HALT.test(w)) { let o = k + 1; while (o < i && OF.test(word(T, o))) o++; hit = !HALF.test(b) && a !== 'shop' && !JOB.test(word(T, o)); }
+    else if (w === 'up') hit = /^(give|gave|given|giving)$/.test(b);
+    else if (w === 'used') hit = a === 'to' && /^(i|we|he|she|they|also|earlier|previously)$/.test(b);
+    else if (/^(left|leave|leaving)$/.test(w)) hit = i - k === 1 || (i - k === 2 && OF.test(a));
+    else if (/^(close|closed|closing|shut)$/.test(w)) hit = /^(my|our|down)$/.test(a) && !/^(at|by|on|around)$/.test(word(T, i + 1)) && !/^(at|by|on|around)$/.test(word(T, i + 2));
+    if (!hit) return 0;
+    return GOES_ON.test(b) || (WHO.test(b) && (GOES_ON.test(bb) || (b === 'to' && /^(have|has|need)$/.test(bb)))) ? -1 : 1;
+  }
+  // words that come after the work. A jar that is closed and a shop that closes at ten are not meant
+  const SHUT = fx(/^(band|bandh|bund|stop|close|बंद|बन्द|स्टॉप|বন্ধ)$/u), INTO = fx(/^(mein|me|main|mai|mei|में|मे|e|এ)$/u), HOURS = fx(/^(\w+day|som\w*|mangal\w*|budh\w*|guru\w*|shukr\w*|shani\w*|ravi\w*|itwa+r|baje|raat|subah|shaam|holi|diwali|[^ ]+वार|बजे|रात|शाम|सुबह|[^ ]+বার|রাত|[^ ]*টায়)$/u);
+  const DONE = fx(/^(kar|kare|karen|karein|karo|karu|karun|karoon|karke|karn[aei]|karenge|kareg[ai]|karung[ai]|kard\w*|karwa\w*|ki|kiya|kiye|kia|kail\w*|kain\w*|k|ho|hoga|hua|hui|hue|hog[aiy]\w*|hai|h|ba|tha|thi|कर(?!त)[^ ]*|कि|किया|किए|किये|क|कइ[^ ]*|हो(?!त|न|ट)[^ ]*|हुआ|हुई|हुए|है|बा|था|थी|কর(?!ত)[^ ]*|হয়ে|হয়েছে|হলে|হল|হব[^ ]*)$/u);
+  const LEAVE = fx(/^(chh?od(?:i|a|e|o|na|ne|ni|kar|karke|ke|di|diya|diye|de|du|dun|doon|dein|denge|dung[ai]|enge|ung[ai]|un|oon|ein|en)?|chh?or(?:di|diya|kar|ke)|छोड[^ ]*|ছেড[^ ]*|ছাডা|ছাডল[^ ]*|ছাডব[^ ]*)$/u), MARKET = fx(/^(অনলাইনে|বাজারে|মার্কেটে|online|bazaar|market)$/u);
+  const HAVE_TO = fx(/^(padeg[ai]|padenge|padt[aei]|chahiye|पडेग[^ ]*|पडत[^ ]*|चाहिए)$/u), THEN = fx(/^(bech\w*|bhej\w*|sell\w*|supply|rakh\w*|pahun\w*|बेच[^ ]*|भेज[^ ]*|रख[^ ]*|বেচ[^ ]*|বিক্রি|পাঠা[^ ]*|রাখ[^ ]*)$/u);
+  function stopAfter(T, k, from) {
+    const w = word(T, k), shut = SHUT.test(w), leave = LEAVE.test(w); if (!shut && !leave) return 0;
+    const b = word(T, k - 1), a = word(T, k + 1), aa = word(T, k + 2);
+    if (POST.test(b) || POST.test(a) || NA.test(a) || (DONE.test(a) && POST.test(aa)) || /নি$/u.test(a)) return -1;   // band nahi ki, nahi chhodi
+    if (shut) {
+      if (!DONE.test(a) || INTO.test(b)) return 0;
+      for (let x = from; x < k; x++) if (HOURS.test(word(T, x))) return 0;
+      if (THEN.test(aa) || (/^(ke|k|के)$/u.test(aa) && THEN.test(word(T, k + 3)))) return 0;   // jar band karke bechte hain
+    } else { let o = k - 1; while (o >= from && OF.test(word(T, o))) o--; if (JOB.test(word(T, o)) || MARKET.test(b)) return 0; }   // Bengali says the same word for putting goods on the market
+    for (let x = k + 1; x <= k + 3; x++) if (HAVE_TO.test(word(T, x))) return -1;   // "band karni padegi?" asks, she still does it
+    return 1;
+  }
+  // "pehle catering karti thi", earlier and not now
+  const EARLIER = fx(/^(pehle|pahle|pehley|pahile|pehele|पहले|पहिले|আগে|earlier|previously)$/u), STILL = fx(/^(se|bhi|hi|saal|din|baar|mahine|से|भी|ही|साल|दिन|बार|থেকে|থেকেই|ও|বছর)$/u), DID = fx(/^(kar|chala|bech|bana|bhej|laga|paros|manga|pathaa?|ja+|de|la)t[aei]$|^(कर|चला|बेच|बना|भेज|लगा|परोस|मंगा|जा|दे|ला)त[^ ]?$/u), THEN_WAS = fx(/^(thi|tha|the|थी|था|थे)$/u);
+  function wasOnly(T, i, j) {
+    let done = 0;
+    for (let k = j + 1; k < T.length && k <= j + 6; k++) { if (T[k].p || MONEY.test(T[k].w)) break; if (/তাম$/u.test(T[k].w) || (THEN_WAS.test(T[k].w) && DID.test(T[k - 1].w))) { done = k; break; } }
+    if (!done) return false;
+    for (let k = done + 1; k <= done + 3; k++) if (/^(ab|abhi|aaj)$/.test(word(T, k)) && word(T, k + 1) === 'bhi') return false;
+    for (let k = i - 1; k >= 0 && k >= i - 5; k--) { if (T[k].p) return false; if (EARLIER.test(T[k].w)) return !STILL.test(word(T, k + 1)); }
+    return false;
+  }
+
   // is the match at tokens i to j denied in its own clause
   function denied(T, i, j, list) {
     for (let k = j + 1, n = 0; k < T.length && n < 6; k++, n++) {
       if (T[k].p || MONEY.test(T[k].w)) break;
-      if (JOIN.test(T[k].w) && (n > 0 || !list) && !(ON.test(T[k].w) && !COPULA.test(T[k - 1].w))) break;
+      if (JOIN.test(T[k].w) && (n > 0 || !list) && !(ON.test(T[k].w) && !COPULA.test(T[k - 1].w))) {
+        if (n === 0 && !/(t[aei]|त.?)$/u.test(T[j].w) && stopAfter(T, k + 2, k + 1) > 0) return true;   // banaana aur parosna band kar diya
+        break;
+      }
       if (T[k + 1] && MEAN.test(T[k + 1].w)) break;
       const next = T[k + 1] && !T[k + 1].p ? T[k + 1].w : '';
-      if (COPULA.test(T[k].w)) { return POST.test(next); }
-      if (POST.test(T[k].w)) return true;
+      if (COPULA.test(T[k].w)) { return POST.test(next) || /^(stopped|discontinued|closed|over)$/.test(next); }
+      if (POST.test(T[k].w)) return !(SHUT.test(next) || LEAVE.test(next));   // "nahi chhodi" goes on
       if (NA.test(T[k].w) && !COPULA.test(T[k - 1].w) && !/^(karo|do|lo|dijiye|kijiye)$/.test(T[k - 1].w)) return true;
+      const s = stopAfter(T, k, j + 1); if (s) return s > 0;
+      if (/^(stopped|discontinued)$/.test(T[k].w) && T.slice(j + 1, k).every(t => /^(has|have|was|work|business|service|orders|now|also)$/.test(t.w))) return true;
+      if (n < 2 && /^(bina|बिना|বিনা)$/u.test(T[k].w) && (n === 0 || /^(ke|के|er|এর)$/u.test(T[k - 1].w))) return true;   // catering ke bina
     }
+    let pre = true, stop = true;
     for (let k = i - 1, n = 0; k >= 0 && n < 5; k--, n++) {
-      if (T[k].p || (JOIN.test(T[k].w) && !list)) break;
-      if (PRE.test(T[k].w) && !(T[k + 1] && T[k + 1].w === 'only')) return true;
+      if (T[k].p) break;
+      if (JOIN.test(T[k].w)) { if (!list) pre = false; if (k !== i - 1) stop = false; if (!pre && !stop) break; }   // "stop exports and catering" stops both
+      if (pre && PRE.test(T[k].w) && !(T[k + 1] && T[k + 1].w === 'only')) return true;
+      if (stop) { const s = stopBefore(T, k, i); if (s) return s > 0; if (ANEW.test(T[k].w)) stop = false; }
     }
-    return false;
+    return wasOnly(T, i, j);
   }
 
   // every match of a pattern with its tokens, its words and whether it is denied
@@ -3010,6 +3065,7 @@ window.VV_READY = false;
     'Saal ka': ['साल का', 'For the year'], 'Mahine ka': ['महीने का', 'For the month'], 'Roz ka': ['रोज़ का', 'For a day'], 'Haan': ['हाँ', 'Yes'], 'Nahi': ['नहीं', 'No'], 'Haan, sab sahi hai': ['हाँ, सब सही है', 'Yes, all correct'],
     'Agar catering bhi shuru karein to?': ['अगर केटरिंग भी शुरू करें तो?', 'What if I also do catering?'], 'Agar saal ki bikri 2 crore ho jaye to?': ['अगर साल की बिक्री 2 करोड़ हो जाए तो?', 'What if sales reach 2 crore a year?'],
     'Agar apni website se bhi bechein to?': ['अगर अपनी वेबसाइट से भी बेचें तो?', 'What if I also sell on my own website?'], 'Agar export karein to?': ['अगर एक्सपोर्ट करें तो?', 'What if I export?'],
+    'Agar achaar banakar bechein to?': ['अगर अचार बनाकर बेचें तो?', 'What if I make and sell pickles?'], 'Agar restaurant chalayein to?': ['अगर रेस्टोरेंट चलाएँ तो?', 'What if I run a restaurant?'], 'Agar sirf dukaan mein bechein to?': ['अगर सिर्फ़ दुकान में बेचें तो?', 'What if I only sell in a shop?'],
     'Keep this change': ['यह बदलाव रखें', 'Keep this change'], 'Leave it': ['रहने दें', 'Leave it'], 'Start again': ['फिर से शुरू', 'Start again'],
   };
 
@@ -3073,6 +3129,9 @@ window.VV_READY = false;
       p ? 'If that happens, this would be the path. I have not changed anything.' : 'If that happens, only an officer can answer. I have not changed anything.'),
     ifList: () => L('Yeh upar ki suchi ko sahi maan kar hai.', 'यह ऊपर की सूची को सही मान कर है।', 'This takes the list above as correct.'),
     pathFirst: () => L('Pehle aapka aaj ka raasta tay kar lete hain, phir is badlaav ka asar dikhaungi.', 'पहले आपका आज का रास्ता तय कर लेते हैं, फिर इस बदलाव का असर दिखाऊँगी।', 'Let us settle your path as it is today first. Then I will show what this changes.'),
+    whatifMore: () => L('Agar aisa hua to raasta kuch aur jawaabon par tikega. Maine kuch badla nahi hai.', 'अगर ऐसा हुआ तो रास्ता कुछ और जवाबों पर टिकेगा। मैंने कुछ बदला नहीं है।', 'If that happens, the path depends on a few more answers. I have not changed anything.'),
+    noCatering: () => L('Catering ke bina kaam ka prakaar badal jaata hai. Bataiye uski jagah kya hoga, khaana banana, parosna ya sirf bechna. Maine kuch badla nahi hai.', 'केटरिंग के बिना काम का प्रकार बदल जाता है। बताइए उसकी जगह क्या होगा, खाना बनाना, परोसना या सिर्फ़ बेचना। मैंने कुछ बदला नहीं है।', 'Without catering your kind of business changes. Tell me what you would do instead, make food, serve it or only sell it. I have not changed anything.'),
+    cateringOut: () => L('Theek hai, catering hata di hai.', 'ठीक है, केटरिंग हटा दी है।', 'Okay, I have taken catering out.'),
     whatifSame: () => L('Isse raasta nahi badalta. Maine kuch badla nahi hai.', 'इससे रास्ता नहीं बदलता। मैंने कुछ बदला नहीं है।', 'That does not change the path. I have not changed anything.'),
 
     // refusals and side questions
@@ -3122,9 +3181,9 @@ window.VV_READY = false;
       : L('Registration ₹100, State licence ₹5,000 aur Central licence ₹7,500 saal ka hai. Aapka kaun sa hai, yeh aapke jawaab se tay hoga.', 'रजिस्ट्रेशन ₹100, स्टेट लाइसेंस ₹5,000 और सेंट्रल लाइसेंस ₹7,500 साल का है। आपका कौन सा है, यह आपके जवाब से तय होगा।', 'Registration is ₹100, a State licence ₹5,000 and a Central licence ₹7,500 a year. Your answers decide which one fits.'),
     time: reg => reg ? L('Registration par faisla 7 din mein hota hai, jaanch ho to 30 din mein.', 'रजिस्ट्रेशन पर फ़ैसला 7 दिन में होता है, जाँच हो तो 30 दिन में।', 'A registration is decided within 7 days, or 30 days if there is an inspection.')
       : L('Licence par faisla 60 din ke andar hota hai. Adhikari sawaal poochhein to 30 din mein jawaab dena hai.', 'लाइसेंस पर फ़ैसला 60 दिन के अंदर होता है। अधिकारी सवाल पूछें तो 30 दिन में जवाब देना है।', 'A licence is decided within 60 days. If the officer asks a question, answer it within 30 days.'),
-    docs: (n, m) => n ? L(`Abhi tak ${n} kaagaz lagenge${m ? `, ${m} aur aapke jawaab par tike hain` : ''}. Poori suchi engine wale hisse mein hai, har line ke saath uska sarkari source.`, `अभी तक ${n} काग़ज़ लगेंगे${m ? `, ${m} और आपके जवाब पर टिके हैं` : ''}। पूरी सूची इंजन वाले हिस्से में है, हर लाइन के साथ उसका सरकारी सोर्स।`, `So far ${n} papers are needed${m ? `, and ${m} more depend on your answers` : ''}. The full list is in the engine view, each line with its official source.`)
+    docs: (n, m) => n ? L(`Abhi tak ${n} kaagaz lagenge${m ? `, ${m} aur aapke jawaab par tike hain` : ''}. Poori suchi Papers tab mein hai, har line ke saath uska sarkari source.`, `अभी तक ${n} काग़ज़ लगेंगे${m ? `, ${m} और आपके जवाब पर टिके हैं` : ''}। पूरी सूची पेपर्स टैब में है, हर लाइन के साथ उसका सरकारी सोर्स।`, `So far ${n} papers are needed${m ? `, and ${m} more depend on your answers` : ''}. The full list is in the Papers tab, each line with its official source.`)
       : L('Kaagaz raaste par tike hain. Pehle raasta tay kar lete hain.', 'काग़ज़ रास्ते पर टिके हैं। पहले रास्ता तय कर लेते हैं।', 'The papers depend on the path. Let us settle the path first.'),
-    source: () => L('Har jawaab ke neeche uska sarkari source likha hai. Engine wale hisse mein har line ka link khulta hai.', 'हर जवाब के नीचे उसका सरकारी सोर्स लिखा है। इंजन वाले हिस्से में हर लाइन का लिंक खुलता है।', 'Every answer shows its official source. In the engine view each line opens the document.'),
+    source: () => L('Har jawaab ke neeche uska sarkari source likha hai. Papers tab mein har line ka link khulta hai.', 'हर जवाब के नीचे उसका सरकारी सोर्स लिखा है। पेपर्स टैब में हर लाइन का लिंक खुलता है।', 'Every answer shows its official source. In the Papers tab each line opens the document.'),
     whyOpen: () => L('Abhi raasta tay nahi hua hai. Yeh sawaal isliye ki iske jawaab se sabse zyada niyam tay hote hain.', 'अभी रास्ता तय नहीं हुआ है। यह सवाल इसलिए कि इसके जवाब से सबसे ज़्यादा नियम तय होते हैं।', 'The path is not settled yet. I ask this next because its answer settles the most rules.'),
     thanks: () => L('Dhanyavaad. Yeh salaah hai, sarkari faisla nahi. Kaam badle to mujhe phir bataiye.', 'धन्यवाद। यह सलाह है, सरकारी फ़ैसला नहीं। काम बदले तो मुझे फिर बताइए।', 'Thank you. This is guidance, not an official decision. If your business changes, tell me again.'),
     lost: () => L('Yeh baat main samajh nahi paayi.', 'यह बात मैं समझ नहीं पाई।', 'I did not understand that.'),
@@ -3247,10 +3306,33 @@ window.VV_READY = false;
   const IF = /\b(agar|what if|what happens if|if i|if we|if my|if our|suppose|maan lo|maan lijiye|jodi)\b|अगर|मान ल|যদি/iu;
   const ruleCites = id => { const r = P.rules.find(x => x.id === id); return [r.cite, r.cite2].filter(Boolean); };
   const reqCite = id => { const q = P.requirements.find(x => x.id === id); return [q.cite, q.cite2].filter(Boolean); };
+  const ALSO = /\b(also|too|as well|bhi|saath mein|sath me)\b|भी|साथ में|সাথে/iu;
+  // short answers in Roman Hindi, only for the label in the log
+  const HINDI = /\b(haa?n|haa|ji|nahin?|naa?|theek|thik|sahi|bilkul|achha|accha|saal|mahin[ae]|roz|hai|hain|ka|ki|ke|mein|se|aur|sab|crore|lakh|hazaa?r|chalega|pata|kar|karo|wahi|alag|akele|andar|thela|dukaan|kamre|tak)\b/i;
+
+  // the sources that carry the reason of this decision. A sales limit never stands under a catering answer
+  function sourcesOf(ev, facts) {
+    const rule = P.rules.find(r => r.id === ev.reason[0]); if (!rule) return [];
+    if (!ev.pathway) return ev.status !== 'unresolved' ? [] : rule.reading_labels ? Object.values(rule.reading_labels).flatMap(r => [r.cite, r.cite2]).filter(Boolean) : [rule.cite, rule.cite2].filter(Boolean);
+    const val = k => (facts[k] ? facts[k].value : undefined), out = [], add = c => { if (c && !out.includes(c)) out.push(c); };
+    if (rule.id !== 'STATE.KOB' && rule.id !== 'CENTRAL.KOB') return [rule.cite, rule.cite2].filter(Boolean);
+    for (const why of ev.because) {
+      if (rule.id === 'STATE.KOB') add(/^Cater/.test(why) ? rule.cite2 : val('kind') === 'mill' && val('turnover_inr') > 50e7 ? rule.cite_mill : rule.cite);
+      else add(/^Sales/.test(why) ? rule.cite2 : /^Railway/.test(why) ? P.rules.find(r => r.id === 'CENTRAL.REG').cite : rule.cite);
+    }
+    return out.length ? out : [rule.cite];
+  }
+  // one change with what has to move with it. Who leaves catering as a business is not a caterer any more
+  function changeOf(facts, k, v) {
+    const c = { [k]: { value: v } }, kind = facts.kind && facts.kind.value;
+    if (k === 'kind' && v === 'caterer') c.caterer = { value: true };
+    if (k === 'kind' && v !== 'caterer' && kind === 'caterer') c.caterer = { value: false };
+    return c;
+  }
 
   function create() {
-    const S = { facts: {}, prov: {}, msgs: [], log: [], n: 0, asked: null, pending: null, assume: null, whatif: null, outside: null, announced: null, siteTold: false, done: false, tongue: 'hi', asks: [], misses: 0, skip: new Set(), place: null,
-      ev: null, before: null, diff: null, guard: { read: 0, stopped: 0 }, heardText: '', maybeHotel: false, unclear: null };
+    const S = { facts: {}, prov: {}, msgs: [], log: [], n: 0, asked: null, pending: null, assume: null, whatif: null, outside: null, announced: null, siteTold: false, done: false, tongue: 'hi', asks: [], misses: 0, skip: new Set(), place: null, parked: {}, hyp: false,
+      ev: null, before: null, base: null, diff: null, guard: { read: 0, stopped: 0 }, heardText: '', maybeHotel: false, unclear: null };
     S.ev = E.evaluate(P, S.facts);
     const log = (kind, text) => S.log.push({ n: S.n, kind, text });
 
@@ -3281,11 +3363,38 @@ window.VV_READY = false;
       if (was !== v) log('FACT', `${(P.facts[k] || { label: k }).label} is ${show(k, S.facts[k])}${was !== undefined ? `, was ${show(k, old)}` : ''}${how === 'readback' ? ', read back' : how === 'edited' ? ', changed by hand' : ''}`);
       return was !== undefined && was !== v;
     }
+    // an answer that only counts next to another one waits here, and comes back with it
+    const drop = k => { delete S.facts[k]; delete S.prov[k]; }, park = k => { if (S.facts[k]) S.parked[k] = { f: S.facts[k], p: S.prov[k] }; drop(k); };
+    function unpark(k) { const x = S.parked[k]; delete S.parked[k]; if (!x) return false; S.facts[k] = x.f; S.prov[k] = x.p; log('FACT', `${P.facts[k].label} is ${show(k, x.f)}, the earlier answer`); return true; }
+    // a caterer by kind caters by fact. Her own earlier answer comes back when the kind moves on
+    function setKind(v, words, how) {
+      const from = S.facts.kind && S.facts.kind.value;
+      if (v === 'caterer' && from !== 'caterer') { delete S.parked.caterer; park('caterer'); }
+      const changed = set('kind', v, words, how);
+      if (v === 'caterer') { if (!S.facts.caterer) set('caterer', true, words, how); }
+      else if (from === 'caterer') { drop('caterer'); if (!unpark('caterer')) log('FACT', `${P.facts.caterer.label} is open again`); }
+      if (v !== 'hotel') { if (S.facts.hotel_stars) park('hotel_stars'); } else if (!S.facts.hotel_stars) unpark('hotel_stars');
+      return changed;
+    }
+    // one fact with what moves with it
+    function take(k, v, words, how) {
+      if (k === 'kind') return setKind(v, words, how);
+      const changed = set(k, v, words, how); if (k === 'central_premises') { if (!v) park('central_site'); else if (!S.facts.central_site) unpark('central_site'); }
+      return changed;
+    }
+    // she stops catering and that was the whole business, so the kind is asked again
+    function noKind() {
+      if (!S.facts.kind || S.facts.kind.value !== 'caterer' || !S.facts.caterer || S.facts.caterer.value !== false) return false;
+      drop('kind'); delete S.parked.caterer; S.unclear = null; S.maybeHotel = false; log('FACT', `${P.facts.kind.label} is open again`); return true;
+    }
     function settle() {   // run the engine and keep what changed since the last answer
       const prev = S.ev; S.ev = E.evaluate(P, S.facts); const d = E.diff(prev, S.ev);
-      if (d.pathwayChanged || d.added.length || d.dropped.length) { S.before = prev; S.diff = d; }
+      const from = S.ev.pathway && !prev.pathway && S.base ? S.base : prev;   // an open question in between does not hide where she came from
+      if (d.pathwayChanged || d.added.length || d.dropped.length) { S.before = from; S.diff = from === prev ? d : E.diff(from, S.ev); }
+      if (S.ev.pathway) S.base = S.ev;
       if (d.pathwayChanged) log('PATH', `${cap(d.from)} to ${cap(d.to)}`);
-      if (d.added.length || d.dropped.length) log('PAPERS', `${d.added.length} added, ${d.dropped.length} dropped`);
+      // while the path is open the papers only wait, so they are counted when it settles
+      const p = !S.ev.pathway ? null : from === prev ? d : E.diff(from, S.ev); if (p && (p.added.length || p.dropped.length)) log('PAPERS', `${p.added.length} added, ${p.dropped.length} dropped`);
       return d;
     }
     const cap = s => { s = String(s || ''); return s.charAt(0).toUpperCase() + s.slice(1); };
@@ -3296,10 +3405,9 @@ window.VV_READY = false;
       if (!sig || sig === S.announced) return false;
       const first = !S.announced || S.announced[0] === 'u'; S.announced = sig;
       if (pw) {
-        const rule = P.rules.find(r => r.id === ev.reason[0]);
         // the railway and canteen rows cover a caterer only on those premises, so a kitchen outside gets its own line
         const outside = pw.id === 'central_reg' && S.facts.caterer && S.facts.caterer.value === true;
-        bot(join(first ? null : LINES.moved(), outside ? join(LINES.path(pw.id, pw.fee, ev.because), LINES.elsewhere()) : LINES.path(pw.id, pw.fee, ev.because)), { card: 'path', tier: pw.id, moved: !first && S.diff ? { from: S.diff.from, feeFrom: S.diff.feeFrom, added: S.diff.added, dropped: S.diff.dropped } : null, because: ev.because, cites: [rule.cite, rule.cite2, outside && P.rules.find(r => r.id === 'STATE.KOB').cite2, outside && P.rules.find(r => r.id === 'PREMISES.ONE').cite].filter(Boolean) });
+        bot(join(first ? null : LINES.moved(), outside ? join(LINES.path(pw.id, pw.fee, ev.because), LINES.elsewhere()) : LINES.path(pw.id, pw.fee, ev.because)), { card: 'path', tier: pw.id, moved: !first && S.diff ? { from: S.diff.from, feeFrom: S.diff.feeFrom, added: S.diff.added, dropped: S.diff.dropped } : null, because: ev.because, cites: [...sourcesOf(ev, S.facts), outside && P.rules.find(r => r.id === 'STATE.KOB').cite2, outside && P.rules.find(r => r.id === 'PREMISES.ONE').cite].filter(Boolean) });
       } else if (ev.reason[0] === 'TWO.ROWS') bot(LINES.twoRows(S.facts.kind.value), { card: 'open', cites: ruleCites('TWO.ROWS'), rule: 'TWO.ROWS', to: 'Designated Officer' });
       else if (S.facts.own_website && S.facts.own_website.value === 'yes') { S.siteTold = true; bot(LINES.website(), { card: 'open', cites: reqCite('ecom_own'), rule: 'CENTRAL.KOB', to: 'Central Licensing Authority' }); }
       const eq = ev.requirements.find(q => q.id === 'ecom_own');
@@ -3356,6 +3464,7 @@ window.VV_READY = false;
       if (lead) bot(lead);
       if (S.ev.status === 'unresolved' && !S.done) { S.done = true; log('ESCALATE', 'Question written for the authority'); }
     }
+    const OTHER = ['Agar achaar banakar bechein to?', 'Agar restaurant chalayein to?', 'Agar sirf dukaan mein bechein to?'];
     // three changes worth trying, only those that are not already true
     function ideas() {
       const f = S.facts, v = k => f[k] && f[k].value, out = [];
@@ -3367,17 +3476,19 @@ window.VV_READY = false;
     }
 
     // ---------- hypothetical changes, never stored ----------
-    function tryChange(change, words) {
+    function tryChange(change, also) {
       // while the assumption list waits for a yes, the what if stands on that list and says so
       const listed = !S.ev.pathway && S.asked === 'assume' && S.assume, base = listed ? { ...S.facts, ...Object.fromEntries(Object.entries(S.assume).filter(([k]) => !S.facts[k]).map(([k, v]) => [k, { value: v }])) } : S.facts, now = listed ? E.evaluate(P, base) : S.ev;
       if (!now.pathway && now.status === 'conditional') { log('WHAT IF', 'Waits until the path is settled'); return next(LINES.pathFirst()); }
-      const ev = E.whatIf(P, base, change), d = E.diff(now, ev), same = !d.pathwayChanged && !d.added.length && !d.dropped.length;
+      const ev = E.whatIf(P, base, change); let d = E.diff(now, ev);
+      // one more kind of work at the same place, on the same path. The papers of the first kind stay, so no paper is counted as dropped
+      const beside = also && change.kind && now.pathway && ev.pathway && now.pathway.id === ev.pathway.id; if (beside) d = E.diff(now, now);
+      const same = !d.pathwayChanged && !d.added.length && !d.dropped.length;
       S.whatif = { change, ev, diff: d };
-      const what = Object.entries(change).map(([k, f]) => pill(k, f.value)); log('WHAT IF', `${what.join(', ')} gives ${ev.pathway ? ev.pathway.label : cap(ev.status)}`);
-      const rule = P.rules.find(r => r.id === ev.reason[0]);
-      const said = same ? LINES.whatifSame() : ev.pathway ? join(LINES.whatif(true), LINES.path(ev.pathway.id, ev.pathway.fee, ev.because)) : ev.status === 'unresolved' ? LINES.whatif(false) : { ...LINES.whyOpen() }, line = listed ? join(said, LINES.ifList()) : said;
-      bot(line, { card: 'whatif', what, tier: ev.pathway ? ev.pathway.id : null, status: ev.status, diff: d, cites: rule ? [rule.cite, rule.cite2].filter(Boolean) : [], heard: '₹200000 ₹20000000', chips: listed ? [{ text: 'Haan, sab sahi hai' }] : [{ text: 'Keep this change', keep: true }, { text: 'Leave it', leave: true }] });
-      if (listed) S.whatif = null;
+      const what = Object.entries(change).map(([k, f]) => pill(k, f.value)); log('WHAT IF', `${what.join(', ')} gives ${ev.pathway ? ev.pathway.label : ev.status === 'unresolved' ? 'a question for an officer' : 'more answers to ask for'}`);
+      const said = same ? LINES.whatifSame() : ev.pathway ? join(LINES.whatif(true), LINES.path(ev.pathway.id, ev.pathway.fee, ev.because)) : ev.status === 'unresolved' ? LINES.whatif(false) : LINES.whatifMore(), line = listed ? join(said, LINES.ifList()) : said;
+      bot(line, { card: 'whatif', what, tier: ev.pathway ? ev.pathway.id : null, status: ev.status, diff: d, cites: sourcesOf(ev, { ...base, ...change }), heard: '₹200000 ₹20000000', chips: listed ? [{ text: 'Haan, sab sahi hai' }] : also && change.kind ? ideas() : [{ text: 'Keep this change', keep: true }, { text: 'Leave it', leave: true }] });
+      if (listed || (also && change.kind)) S.whatif = null;
     }
 
     // ---------- side questions ----------
@@ -3405,7 +3516,7 @@ window.VV_READY = false;
         case 'time': { const reg = !pw || /reg/.test(pw.id); const t = reg ? tl.registration : tl.licence; bot(pw ? LINES.time(reg) : join(LINES.time(true), LINES.time(false)), { tone: 'info', cites: pw ? [t.cite] : [tl.registration.cite, tl.licence.cite] }); break; }
         case 'docs': bot(LINES.docs(S.ev.pathway ? S.ev.counts.Applicable : 0, S.ev.counts.Conditional), { tone: 'info' }); break;
         case 'source': bot(LINES.source(), { tone: 'info' }); break;
-        case 'why': if (pw) { const rule = P.rules.find(x => x.id === S.ev.reason[0]); bot(LINES.path(pw.id, pw.fee, S.ev.because), { tone: 'info', cites: [rule.cite, rule.cite2].filter(Boolean) }); } else bot(LINES.whyOpen(), { tone: 'info' }); break;
+        case 'why': if (pw) bot(LINES.path(pw.id, pw.fee, S.ev.because), { tone: 'info', cites: sourcesOf(S.ev, S.facts) }); else bot(LINES.whyOpen(), { tone: 'info' }); break;
         case 'thanks': bot(LINES.thanks(), { tone: 'info' }); return 'stop';
         case 'greet': return 'greet';
         default: return null;
@@ -3427,12 +3538,19 @@ window.VV_READY = false;
       S.heardText = masked.masked ? '' : text; S.place = r.place || S.place;
       const me = { who: 'user', n: S.n, text: masked.text, masked: masked.masked, lang: r.lang, pills: [] }; S.msgs.push(me);
       if (r.intent && r.intent.id === 'reset') { const f = create(); Object.assign(S, f.state, { msgs: S.msgs, tongue: S.tongue }); S.ev = E.evaluate(P, S.facts); start(true); return; }
-      log('MESSAGE', `${r.lang}${masked.masked ? ', a number was hidden' : ''}`);
+      log('MESSAGE', `${r.lang === 'English' && S.tongue !== 'en' && HINDI.test(text) ? 'Hinglish' : r.lang}${masked.masked ? ', a number was hidden' : ''}`);
 
       // a hypothetical change is shown and not stored
-      if (!opt.sets && IF.test(text) && (r.heard.length || r.sales) && S.facts.kind && !(r.intent && ['submit', 'promise', 'evade'].includes(r.intent.id))) {
-        const change = Object.fromEntries(r.heard.filter(h => h.fact !== 'kind').map(h => [h.fact, { value: h.value }])); if (r.sales) change.turnover_inr = { value: r.sales.hi };
-        if (Object.keys(change).length) { me.pills = Object.entries(change).map(([k, f]) => 'If ' + pill(k, f.value).replace(/^[A-Z](?=[a-z])/, c => c.toLowerCase())); return tryChange(change, text); }
+      const hyp = S.hyp && r.facts.kind; S.hyp = false;
+      if (!opt.sets && (IF.test(text) || hyp) && (r.heard.length || r.sales) && (S.facts.kind || S.ev.status !== 'conditional') && !(r.intent && ['submit', 'promise', 'evade'].includes(r.intent.id))) {
+        const change = Object.fromEntries(r.heard.filter(h => h.fact !== 'kind').map(h => [h.fact, { value: h.value }])), kind = (S.facts.kind || {}).value, to = (r.facts.kind || {}).value, also = ALSO.test(text); if (r.sales) change.turnover_inr = { value: r.sales.hi };
+        // another kind of business stays a question as well. A caterer who tries another kind is asked about it without catering, unless she says also
+        if (to && to !== 'caterer' && (to !== kind || !Object.keys(change).length)) Object.assign(change, { ...(also ? { kind: { value: to } } : changeOf(S.facts, 'kind', to)), ...change });
+        if (Object.keys(change).length) {
+          me.pills = Object.entries(change).map(([k, f]) => 'If ' + pill(k, f.value).replace(/^[A-Z](?=[a-z])/, c => c.toLowerCase()));
+          if (kind === 'caterer' && !change.kind && change.caterer && change.caterer.value === false) { S.hyp = true; log('WHAT IF', 'Without catering, the new kind of business is asked for'); return bot(LINES.noCatering(), { chips: OTHER.map(text => ({ text })) }); }
+          return tryChange(change, also);
+        }
       }
 
       // facts first, so that nothing she said is lost when she also asks something
@@ -3440,10 +3558,11 @@ window.VV_READY = false;
       const heard = r.heard.filter(h => !(h.fact === 'kind' && S.facts.kind && S.facts.kind.value !== h.value && h.value === 'caterer'));   // a maker who also caters stays a maker
       for (const h of heard) {
         const old = S.facts[h.fact]; got++;
-        const changed = set(h.fact, h.value, h.words, opt.how || 'said');
+        const changed = take(h.fact, h.value, h.words, opt.how || 'said');
         if (changed) moved = h.fact === 'kind' || h.fact === 'turnover_inr' ? LINES.change(show(h.fact, old), show(h.fact, S.facts[h.fact])) : LINES.changed();
         if (h.value !== undefined) me.pills.push(pill(h.fact, h.value));
       }
+      if (noKind()) moved = LINES.cateringOut();
       if (S.facts.kind) S.maybeHotel = false; else if (r.maybe.hotel) S.maybeHotel = true;
       // she cooks and serves but not where, or she works with a food but not how. One short question settles it
       if (S.facts.kind) S.unclear = null; else if (r.maybe.serves) S.unclear = 'events_or_place'; else if (r.maybe.work || r.maybe.shop) S.unclear = 'make_or_sell';
@@ -3517,17 +3636,23 @@ window.VV_READY = false;
     function keep() {
       if (!S.whatif) return; const c = S.whatif.change; S.whatif = null; S.n++;
       S.msgs.push({ who: 'user', n: S.n, text: loc({ text: 'Keep this change' }).text, pills: Object.entries(c).map(([k, f]) => pill(k, f.value)), lang: 'English' }); S.heardText = '';
-      for (const [k, f] of Object.entries(c)) set(k, f.value, 'Kept from what if', 'said'); settle(); S.done = false; announce(); next();
+      // the kind goes first, it moves the catering answer with it
+      for (const [k, f] of Object.entries(c).sort((a, b) => (b[0] === 'kind') - (a[0] === 'kind'))) take(k, f.value, 'Kept from what if', 'said');
+      const lead = noKind() ? LINES.cateringOut() : null; settle(); S.done = false; const told = announce(); next(told ? null : lead);
     }
-    // a fact changed by hand in the engine view
-    function edit(k, v) {
+    // a fact changed by hand in the fact list, or a tried change that is kept with everything it showed
+    function edit(k, v, shown) {
       const old = S.facts[k]; if (old && old.value === v) return; S.n++; S.heardText = '';
-      set(k, v, 'Changed in the fact list', 'edited'); if (k === 'turnover_inr') S.pending = null; if (S.assume) delete S.assume[k];
-      if (k === 'central_premises' && !v) delete S.facts.central_site; if (k === 'kind' && v !== 'hotel') delete S.facts.hotel_stars; if (k === 'kind' && v === 'caterer') S.facts.caterer = { value: true };
+      const with_ = shown ? changeOf(S.facts, k, v) : {};
+      take(k, v, 'Changed in the fact list', 'edited');
+      for (const [o, f] of Object.entries(with_)) if (o !== k && !(S.facts[o] && S.facts[o].value === f.value)) set(o, f.value, 'Changed in the fact list', 'edited');
+      if (k === 'turnover_inr') S.pending = null; if (S.assume) delete S.assume[k];
+      if (k === 'kind' && S.asked === 'assume') { S.assume = null; S.asked = null; }   // another kind has another list to check
       S.msgs.push({ who: 'note', n: S.n, text: `Changed by hand, ${(P.facts[k] || { label: k }).label.toLowerCase()} is now ${show(k, S.facts[k])}` });
+      const lead = noKind() ? LINES.cateringOut() : null;
       settle(); S.outside = null; const told = announce(); if (told) S.done = false;
       if (S.asked === 'assume' && S.assume && Object.keys(S.assume).length && !S.ev.pathway) return;
-      if (S.asked === k || told || !S.asked) next();
+      if (S.asked === k || told || lead || !S.asked) next(told ? null : lead);
     }
     const flip = f => { if (!S.assume || !(f in S.assume)) return; const v = S.assume[f]; S.assume[f] = f === 'own_website' ? { no: 'planned', planned: 'yes', yes: 'no' }[v] : f === 'constitution' ? { proprietor: 'partnership', partnership: 'company', company: 'proprietor' }[v] : !v; };
     const okAssume = () => say(loc({ text: 'Haan, sab sahi hai' }).text, { assumeOk: true });
@@ -3535,7 +3660,7 @@ window.VV_READY = false;
     return { state: S, start, say, pick, keep, edit, flip, okAssume, tryChange, ideas };
   }
 
-  const api = { create, show, pill, KIND, VALUE, DEFAULT };
+  const api = { create, show, pill, sourcesOf, changeOf, KIND, VALUE, DEFAULT };
   if (typeof module !== 'undefined') module.exports = api; else root.VVTalk = api;
 })(typeof window !== 'undefined' ? window : globalThis);
 </script>
@@ -6047,7 +6172,8 @@ else module.exports = { full, referee, outFee, seed: x => { s = x; } };
   // ---------- citations and small pieces ----------
   const mine = s => String(s).replace(/\bher own\b/g, 'your own').replace(/\bin her name\b/g, 'in your name').replace(/\bher measures\b/g, 'your measures').replace(/\bshe files\b/g, 'you file');
   const words = s => money(ui.mode === 'try' ? mine(s) : s);
-  const cite = c => { const s = c && P.sources[c.src]; return s ? `<a class="x-src" href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(words(c.ref === s.short ? s.title : H.srcText(c)))}</a>` : ''; };
+  const whole = s => s.replace(/\bpages? \d+(?: and \d+)?/gi, m => m.replace(/ /g, '\u00a0'));   // a page number stays with its word
+  const cite = c => { const s = c && P.sources[c.src]; return s ? `<a class="x-src" href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(whole(words(c.ref === s.short ? s.title : H.srcText(c))))}</a>` : ''; };
   const cites = (...cs) => { const h = cs.flat().filter(Boolean).map(cite).join(''); return h ? `<span class="x-cs">${h}</span>` : ''; };
   const tag = (st, text) => `<span class="x-tagst state-${st}">${ic(SICON[st])}${esc(text || st)}</span>`;
   const label = (q, facts) => q.id === 'constitution' && facts.constitution && facts.constitution.value !== 'proprietor' ? 'Partnership deed or company papers' : words(q.label);
@@ -6078,7 +6204,7 @@ else module.exports = { full, referee, outFee, seed: x => { s = x; } };
     if (x.kind === 'READBACK' && (m = x.text.match(/^(\w+) confirmed$/))) return `${nameOf(m[1])} confirmed`;
     if (x.kind === 'VOICE' && (m = x.text.match(/^([\d.]+)s, ([\w+]+), conf ([\d.]+)(.*)$/))) return `${m[1]} seconds, ${m[2].split('+').map(l => LANGS[l] || l).join(' and ')}, speech confidence ${m[3]}${m[4]}`;
     if (x.kind === 'PATH') return cap(x.text.replace(/^conditional to/, 'Not settled to'));
-    if (x.kind === 'DOCS' && (m = x.text.match(/^plus (\d+), minus (\d+)$/))) return `${m[1]} papers added, ${m[2]} dropped`;
+    if (x.kind === 'DOCS' && (m = x.text.match(/^plus (\d+), minus (\d+)$/))) return `${plural(+m[1], 'paper', 'papers')} added, ${m[2]} dropped`;
     if (x.kind === 'WHATIF' && (m = x.text.match(/^(\w+) gives (\w+)(.*)$/))) return `${nameOf(m[1])} gives ${m[2]}, two official readings do not agree yet`;
     return x.text.replace('STATE.KOB true for a caterer', 'a caterer needs a State licence');
   }
@@ -6114,11 +6240,11 @@ else module.exports = { full, referee, outFee, seed: x => { s = x; } };
 
   // ---------- decision column ----------
   // the facts behind the deciding rule. Shown only when the panel has room, see .x-by
-  const TRIG = ['imports', 'exports', 'eou', 'health_products', 'multi_state_hq', 'central_site', 'own_website'];
+  const TRIG = ['imports', 'exports', 'eou', 'health_products', 'multi_state_hq', 'central_site', 'hotel_stars', 'own_website'];
   function decidedBy(ev, facts) {
-    const val = k => facts[k] && !facts[k].candidates ? facts[k].value : undefined, id = ev.reason[0];
-    const keys = id === 'CENTRAL.REG' ? ['central_site', 'turnover_inr'] : id === 'TWO.ROWS' ? ['kind', 'turnover_inr'] : id === 'STATE.KOB' ? (val('caterer') ? ['caterer'] : ['turnover_inr'])
-      : id === 'CENTRAL.KOB' ? (val('turnover_inr') > 5e8 ? ['turnover_inr'] : TRIG.filter(k => val(k) && val(k) !== 'no')) : ['turnover_inr', 'caterer'];
+    const val = k => facts[k] && !facts[k].candidates ? facts[k].value : undefined, id = ev.reason[0], sales = (ev.because || []).some(b => /^Sales above|^Railway/.test(b)) ? ['turnover_inr'] : [];
+    const keys = id === 'CENTRAL.REG' ? ['central_site', 'turnover_inr'] : id === 'TWO.ROWS' ? ['kind', 'turnover_inr'] : id === 'STATE.KOB' ? [...sales, ...((ev.because || []).some(b => /^Cater/.test(b)) ? [val('caterer') ? 'caterer' : 'kind'] : [])]
+      : id === 'CENTRAL.KOB' ? [...sales, ...TRIG.filter(k => k === 'own_website' ? val(k) === 'yes' : k === 'hotel_stars' ? val(k) === 'five_plus' : val(k))] : ['turnover_inr', 'caterer'];
     const ps = keys.filter(k => val(k) !== undefined).map(k => `<span>${esc(K.pill(k, val(k)))}</span>`).join('');
     return ps ? `<div class="x-by"><div><small>Decided by ${keys.length > 1 ? 'these facts' : 'this fact'}</small>${ps}</div></div>` : '';
   }
@@ -6132,8 +6258,8 @@ else module.exports = { full, referee, outFee, seed: x => { s = x; } };
       const why = (ev.because || []).map(b => words(b)).join(' and ');
       main = `<div class="x-pcl">${esc(pw.label)}</div><div class="x-pcf"><b>${pw.fee ? inr(pw.fee) : 'No fee'}</b><span>${pw.fee ? 'a year' + (pw.id === 'central' ? ' plus GST' : '') : 'for a hawker'}</span><i>${esc(pw.form)}</i><i>Within ${pw.days} days</i></div>
         <div class="x-pca">Goes to the ${esc(pw.authority)}</div>
-        ${v.moved ? `<div class="x-chg">${ic('arrows-split:bold')}<span>Changed from <s>${esc(v.moved.from)} ${v.moved.feeFrom != null ? inr(v.moved.feeFrom) : ''}</s>, ${v.moved.added.length} papers added, ${v.moved.dropped.length} dropped${v.moved.at ? ' at ' + v.moved.at : ''}</span></div>` : ''}
-        <div class="x-pcw">${esc(why || rule.label)}${cites(rule.cite2 && /cater/i.test(why) ? rule.cite2 : rule.cite)}</div>`;
+        ${v.moved ? `<div class="x-chg">${ic('arrows-split:bold')}<span>Changed from <s>${esc(v.moved.from)} ${v.moved.feeFrom != null ? inr(v.moved.feeFrom) : ''}</s>, ${plural(v.moved.added.length, 'paper', 'papers')} added, ${v.moved.dropped.length} dropped${v.moved.at ? ' at ' + v.moved.at : ''}</span></div>` : ''}
+        <div class="x-pcw">${esc(why || rule.label)}${cites(K.sourcesOf(ev, v.facts).slice(0, (ev.because || []).length > 1 ? 2 : 1))}</div>`;
     } else if (ev.status === 'unresolved') {
       const two = ev.reason[0] === 'TWO.ROWS';
       main = `<div class="x-pcl">Officer decides</div><div class="x-pcm"><span>${two ? 'Two rows of the official list fit' : 'Final rule still pending'}</span></div>
@@ -6182,18 +6308,21 @@ else module.exports = { full, referee, outFee, seed: x => { s = x; } };
     why(v) {
       const RES = { T: ['Yes', 'Applicable'], F: ['No', 'Inapplicable'], U: ['Waiting', 'Conditional'], A: ['Two readings', 'Unresolved'] };
       const order = ['CENTRAL.KOB', 'CENTRAL.REG', 'STATE.KOB', 'TWO.ROWS', 'REG.DEFAULT', 'PREMISES.ONE'], NAME = { 'CENTRAL.KOB': 'Is there a Central licence trigger', 'CENTRAL.REG': 'Is it a small railway or Central canteen site', 'STATE.KOB': 'Is there a State licence trigger', 'TWO.ROWS': 'Do two rows of the official list fit', 'REG.DEFAULT': 'Is registration left', 'PREMISES.ONE': 'One premises, one certificate' };
-      const rows = order.map(id => { const t = v.ev.trace.find(r => r.id === id), r = P.rules.find(x => x.id === id), [txt, st] = RES[t.result];
-        const hits = (t.hits || []).filter(h => id !== 'REG.DEFAULT').map(words).join(' and ');
-        const skipped = id === 'REG.DEFAULT' && v.ev.pathway && v.ev.pathway.id !== 'registration';
-        const sub = id === 'PREMISES.ONE' ? r.note : skipped ? 'A higher path already applies, so this one is not used' : hits || (t.result === 'U' ? 'Waits for ' + (t.open || []).filter(f => P.facts[f]).map(f => low(topic(f))).join(', ') : t.result === 'A' ? 'Two official readings disagree for these facts' : id === 'REG.DEFAULT' ? 'Sales up to ₹1.5 crore and no licence trigger' : 'None of its conditions is true');
-        const reads = r.reading_labels && t.result === 'A' ? `<div class="x-read">${Object.entries(r.reading_labels).map(([k, x]) => `<div><b>${esc(x.name)}</b> says ${t.readings[k] === 'T' ? 'yes' : t.readings[k] === 'F' ? 'no' : 'not sure'}. ${esc(words(x.text))}</div>`).join('')}</div>` : '';
-        return `<li><div class="x-l1"><span>${esc(NAME[id])}</span><span class="x-res state-${skipped ? 'Inapplicable' : st}" style="margin-left:auto">${skipped ? 'Not used' : id === 'PREMISES.ONE' ? 'Our reading' : txt}</span></div><div class="x-l2">${esc(words(sub))}</div>${reads}${cites(r.cite, r.cite2)}</li>`; }).join('');
-      return `<p class="x-lead">The engine checks these in order. The first yes is the path. No language model takes part.</p><ul class="x-list">${rows}</ul>`;
+      // the row that settles the path. What stands below it is not used, and registration is a yes only when nothing above it is open
+      const RULED = v.ev.pathway ? order.indexOf(v.ev.reason[0]) : -1, res = id => v.ev.trace.find(r => r.id === id).result, above = order.slice(0, 4).map(res);
+      const rows = order.map((id, at) => { const t = v.ev.trace.find(r => r.id === id), r = P.rules.find(x => x.id === id), reg = id === 'REG.DEFAULT', one = id === 'PREMISES.ONE';
+        const now = reg && !v.ev.pathway ? (above.includes('A') && !above.includes('U') ? 'A' : 'U') : t.result, skipped = !one && RULED >= 0 && at > RULED && t.result !== 'F', open = t.result === 'A' && r.reading_labels;
+        const [txt, st] = skipped ? ['Not used', 'Inapplicable'] : one ? ['Our reading', 'Applicable'] : reg && now === 'A' ? ['Waiting', 'Unresolved'] : RES[now], hits = reg ? '' : (t.hits || []).map(words).join(' and ');
+        const sub = one ? r.note : skipped ? 'A higher path already applies, so this one is not used' : reg && now === 'A' ? 'Waits for the answer of the officer' : reg && now === 'U' ? 'Waits for the rows above' : hits || (now === 'U' ? 'Waits for ' + (t.open || []).filter(f => P.facts[f]).map(f => low(topic(f))).join(', ') : now === 'A' ? (id === 'TWO.ROWS' ? 'Both rows fit this business, and they lead to different paths' : 'Two official readings disagree for these facts') : reg ? 'Sales up to ₹1.5 crore and no licence trigger' : 'None of its conditions is true');
+        const says = k => id === 'TWO.ROWS' ? 'fits' : t.readings[k] === 'T' ? 'says yes' : t.readings[k] === 'F' ? 'does not say so yet' : 'waits for an answer';
+        const reads = open && !skipped ? `<div class="x-read">${Object.entries(r.reading_labels).map(([k, x]) => `<div><b>${esc(x.name)}</b> ${says(k)}. ${esc(words(x.text))}</div>`).join('')}</div>` : '';
+        return `<li><div class="x-l1"><span>${esc(NAME[id])}</span><span class="x-res state-${st}" style="margin-left:auto">${txt}</span></div><div class="x-l2">${esc(words(sub))}</div>${reads}${open && !skipped ? cites(Object.values(r.reading_labels).flatMap(x => [x.cite, x.cite2])) : cites(r.cite, r.cite2)}</li>`; }).join('');
+      return `<p class="x-lead">The engine checks these in order, and the first yes is the path. If a row above it waits or has two readings, there is no path yet. No language model takes part.</p><ul class="x-list">${rows}</ul>`;
     },
     facts(v) {
       const ks = known(v); if (!ks.length) return '<p class="x-lead">No facts yet. Each answer lands here with the words it came from.</p>';
       const edit = (k, f) => { const d = P.facts[k], id = 'x-f-' + k, name = esc(d.label);
-        if (!v.try) return esc(K.show(k, f));
+        if (!v.try || (k === 'caterer' && v.facts.kind && v.facts.kind.value === 'caterer')) return esc(K.show(k, f));
         if (d.type === 'money') return `<input class="x-in" id="${id}" inputmode="numeric" aria-label="${name}" data-act-change="edit" data-k="${k}" value="${esc(inr(f.value).slice(1))}">`;
         const opts = d.type === 'bool' ? [[true, 'Yes'], [false, 'No']] : Object.entries(K.VALUE[k] || {});
         return `<select class="x-in" id="${id}" aria-label="${name}" data-act-change="edit" data-k="${k}">${opts.map(([val, t]) => `<option value="${val}"${String(val) === String(f.value) ? ' selected' : ''}>${esc(t)}</option>`).join('')}</select>`; };
@@ -6205,16 +6334,19 @@ else module.exports = { full, referee, outFee, seed: x => { s = x; } };
     },
     whatif(v) {
       const IDEAS = [['caterer', true, 'Cooks at weddings'], ['turnover_inr', 2e7, 'Sales of ₹2 crore'], ['turnover_inr', 6e8, 'Sales of ₹60 crore'], ['own_website', 'yes', 'Sells on own website'], ['exports', true, 'Exports food'], ['imports', true, 'Imports food'], ['health_products', true, 'Makes a herbal product'], ['multi_state_hq', true, 'Units in two states'], ['kind', 'mill', 'Runs a flour mill'], ['caterer', false, 'Stops catering']]
-        .filter(([k, val]) => !(v.facts[k] && v.facts[k].value === val) && !(k === 'caterer' && val === false && !(v.facts.caterer && v.facts.caterer.value)));
+        .filter(([k, val]) => !(v.facts[k] && v.facts[k].value === val) && !(k === 'caterer' && val === false && !(v.facts.caterer && v.facts.caterer.value && !(v.facts.kind && v.facts.kind.value === 'caterer'))));
+      // while the list in the chat waits for a yes, the change stands on that list and says so
+      const base = v.assume ? { ...Object.fromEntries(Object.entries(v.assume).map(([k, val]) => [k, { value: val }])), ...v.facts } : v.facts, was = v.assume ? E.evaluate(P, base) : v.ev;
+      if (!was.pathway && was.status === 'conditional') return '<p class="x-lead">Settle the path in the chat first. Then each change here shows what it moves.</p>';
       let out = '';
-      if (ui.change) { const [k, val, name] = ui.change, ev = E.whatIf(P, v.facts, { [k]: { value: val } }), d = E.diff(v.ev, ev), rule = P.rules.find(r => r.id === ev.reason[0]);
+      if (ui.change) { const [k, val, name] = ui.change, change = K.changeOf(base, k, val), ev = E.whatIf(P, base, change), d = E.diff(was, ev);
         const nm = e => e.pathway ? `${e.pathway.label}, ${e.pathway.fee ? inr(e.pathway.fee) : 'no fee'}` : e.status === 'unresolved' ? 'Officer decides' : 'Not settled yet';
         const li = xs => xs.map(x => `<li>${esc(words(x))}</li>`).join('');
-        out = `<div class="x-cmp" aria-live="polite"><div class="x-l1">${esc(name)}</div><div class="x-ft"><span class="o">${esc(nm(v.ev))}</span>${H.arrow(26)}<span class="${ev.status === 'unresolved' ? 'u' : 'n'}">${esc(nm(ev))}</span></div>
-          <div class="x-l2">${d.pathwayChanged || d.added.length || d.dropped.length ? esc((ev.because || []).map(words).join(' and ') || (ev.status === 'unresolved' ? 'The official text is not final here, so the engine does not pick' : 'More answers are needed')) : 'Nothing changes for this business'}</div>${ev.pathway || ev.status === 'unresolved' ? cites(rule.cite2 && /cater|FAQ/i.test((ev.because || []).join()) ? rule.cite2 : rule.cite) : ''}
-          ${d.added.length || d.dropped.length ? `<div class="x-ad"><div class="plus"><h4>${d.added.length ? plural(d.added.length, 'paper added', 'papers added') : 'No paper added'}</h4><ul>${li(d.added)}</ul></div><div class="minus"><h4>${d.dropped.length ? plural(d.dropped.length, 'paper dropped', 'papers dropped') : 'No paper dropped'}</h4><ul>${li(d.dropped)}</ul></div></div>` : ''}
+        out = `<div class="x-cmp" aria-live="polite"><div class="x-l1">${esc(name)}</div><div class="x-ft"><span class="o">${esc(nm(was))}</span>${H.arrow(26)}<span class="${ev.status === 'unresolved' ? 'u' : 'n'}">${esc(nm(ev))}</span></div>
+          <div class="x-l2">${d.pathwayChanged || d.added.length || d.dropped.length ? esc(ev.pathway ? (ev.because || []).map(words).join(' and ') : (ev.status === 'unresolved' ? `${ev.reason[0] === 'TWO.ROWS' ? 'Two rows of the official list fit' : 'The official text is not final here'}, so the engine does not pick` : 'More answers are needed') + (d.dropped.length ? '. The papers wait too' : '')) : 'Nothing changes for this business'}</div>${cites(K.sourcesOf(ev, { ...base, ...change }))}
+          ${d.added.length || (ev.pathway && d.dropped.length) ? `<div class="x-ad"><div class="plus"><h4>${d.added.length ? plural(d.added.length, 'paper added', 'papers added') : 'No paper added'}</h4><ul>${li(d.added)}</ul></div>${ev.pathway ? `<div class="minus"><h4>${d.dropped.length ? plural(d.dropped.length, 'paper dropped', 'papers dropped') : 'No paper dropped'}</h4><ul>${li(d.dropped)}</ul></div>` : ''}</div>` : ''}
           ${v.try ? `<div class="x-acts"><button type="button" class="x-btn y" data-act="keepif">Keep this change</button><button type="button" class="x-btn g" data-act="dropif">Leave it</button></div>` : ''}</div>`; }
-      return `<p class="x-lead">Try a change before it happens. Nothing is stored until you keep it.</p>${out}<div class="x-if">${IDEAS.map(([k, val, name]) => `<button type="button" class="x-chip" aria-pressed="${!!ui.change && ui.change[2] === name}" data-act="tryif" data-k="${k}" data-v="${val}" data-n="${esc(name)}">${ic('git-fork:bold')}${esc(name)}</button>`).join('')}</div>`;
+      return `<p class="x-lead">Try a change before it happens. Nothing is stored until you keep it.${v.assume ? ' It takes the list in the chat as correct.' : ''}</p>${out}<div class="x-if">${IDEAS.map(([k, val, name]) => `<button type="button" class="x-chip" aria-pressed="${!!ui.change && ui.change[2] === name}" data-act="tryif" data-k="${k}" data-v="${val}" data-n="${esc(name)}">${ic('git-fork:bold')}${esc(name)}</button>`).join('')}</div>`;
     },
     officer(v) {
       const qs = openQs(v); if (!qs.length) return `<p class="x-lead">No open question ${v.ev.pathway ? 'for this business' : 'yet'}. When the official text is not clear, the engine does not guess. It writes the question for the right officer, and it lands here.</p>`;
@@ -6236,7 +6368,7 @@ else module.exports = { full, referee, outFee, seed: x => { s = x; } };
         <div class="g">Guidance, not an official decision. Not for submission. ${esc(P.before.text)}.</div></div>`;
     },
     log(v) {
-      return `<p class="x-lead">Every step is kept with its time, so a person can check the case later.</p><ul class="x-log">${v.log.map(x => `<li class="${esc(x.k)}"><span class="t">${esc(x.t)}</span><span class="k">${esc(x.k)}</span><span>${esc(words(x.text))}</span></li>`).join('')}</ul>`;
+      return `<p class="x-lead">${v.try ? 'Every step is listed here by message. Nothing is stored.' : 'Every step is kept with its time, so a person can check the case later.'}</p><ul class="x-log">${v.log.map(x => `<li class="${esc(x.k)}"><span class="t">${esc(x.t)}</span><span class="k">${esc(x.k)}</span><span>${esc(words(x.text))}</span></li>`).join('')}</ul>`;
     },
   };
 
@@ -6317,6 +6449,7 @@ else module.exports = { full, referee, outFee, seed: x => { s = x; } };
   const herMsg = (m, i) => `<div class="msg user" data-i="${i}"><div class="ub">${m.voice ? `<div class="vrow"><span class="play">${ic('play:fill')}</span>${H.wave(m.text, 26, 128, 26)}<span class="langs"><span class="lg">SPOKEN</span></span></div>` : ''}<div class="txt">${esc(m.text)}</div>${m.pills && m.pills.length ? `<div class="brow"><div class="pills">${m.pills.map(p => `<span class="pill">${ic('check:bold')}${esc(p)}</span>`).join('')}</div></div>` : ''}</div></div>`;
   const head = (icon, title, sub) => `<div class="chd"><span class="ci">${ic(icon)}</span><div class="ch-t"><div class="ct">${esc(title)}</div>${sub ? `<div class="cs">${esc(sub)}</div>` : ''}</div></div>`;
   const srcs = cs => cs && cs.length ? `<div class="srcs">${cs.map(c => `<div class="src"><span>${cite(c)}</span></div>`).join('')}</div>` : '';
+  const pathName = x => x === 'unresolved' ? 'Officer decides' : x === 'conditional' ? 'Not settled yet' : cap(x);
   function botMsg(m, i, live, s) {
     const hin = [m.say, 'hi-Latn'], eng = [m.gloss, 'en'], main = m.tongue === 'en' ? eng : m.tongue === 'dv' ? [m.dv, 'hi'] : hin, two = m.tongue === 'en' ? hin : eng;
     const chips = live && m.chips && m.chips.length ? `<div class="qr">${m.chips.map((c, k) => `<button type="button" class="q${c.keep || (m.card === 'assume') ? ' pri' : ''}${c.sub ? ' two' : ''}" data-act="chip" data-v="${k}"><span>${esc(c.text)}</span>${c.sub ? `<small lang="en">${esc(c.sub)}</small>` : ''}</button>`).join('')}</div>` : '';
@@ -6325,9 +6458,9 @@ else module.exports = { full, referee, outFee, seed: x => { s = x; } };
     if (m.card === 'readback') card = head('ear:bold', 'Read back', 'An amount counts only after a yes') + `<div class="cbd"><div class="big"><span class="n">${inr(m.value)}</span><span class="u">a year</span></div>${m.words ? `<div class="lbl">Heard as <i>${esc(m.words)}</i></div>` : ''}${chips}</div>`;
     else if (m.card === 'assume') card = head('list-checks:bold', 'Assumed, please check', plural(m.list.length, 'fact', 'facts') + ', tap one to change it') + `<div class="cbd"><div class="flist">${m.list.map(f => { const open = live && s.assume && f in s.assume, val = open ? s.assume[f] : s.facts[f] ? s.facts[f].value : K.DEFAULT(f), txt = K.show(f, { value: val }), chg = val !== K.DEFAULT(f);
         return open ? `<button type="button" class="fl x-as${chg ? ' chg' : ''}" data-act="flip" data-v="${f}"><span>${esc(L.ASSUME[f])}</span><span class="fv">${esc(txt)}</span></button>` : `<div class="fl x-as${chg ? ' chg' : ''}"><span>${esc(L.ASSUME[f])}</span><span class="fv">${esc(txt)}</span></div>`; }).join('')}</div>${chips}</div>`;
-    else if (m.card === 'path') { cls = 'ok'; card = head('signpost:fill', tier.label, m.moved ? `Changed from ${m.moved.from}` : 'Your path today') + `<div class="cbd"><div class="kf"><div><div class="k">Form</div><div class="v">${esc(tier.form)}</div></div><div><div class="k">Yearly fee</div><div class="v">${/no fee/.test(m.gloss) ? 'None' : inr((s.ev.pathway && s.ev.pathway.id === tier.id ? s.ev.pathway : tier).fee)}</div></div><div><div class="k">Within</div><div class="v">${tier.days} days</div></div></div></div>` + srcs(m.cites); }
+    else if (m.card === 'path') { cls = 'ok'; card = head('signpost:fill', tier.label, m.moved ? `Changed from ${pathName(m.moved.from)}` : 'Your path today') + `<div class="cbd"><div class="kf"><div><div class="k">Form</div><div class="v">${esc(tier.form)}</div></div><div><div class="k">Yearly fee</div><div class="v">${/no fee/.test(m.gloss) ? 'None' : inr((s.ev.pathway && s.ev.pathway.id === tier.id ? s.ev.pathway : tier).fee)}</div></div><div><div class="k">Within</div><div class="v">${tier.days} days</div></div></div></div>` + srcs(m.cites); }
     else if (m.card === 'open') { cls = 'un'; card = head('scales:bold', m.rule === 'TWO.ROWS' ? 'Two rows fit' : m.rule === 'TWO.STATES' ? 'Not in our rule pack' : m.rule === 'KITCHEN' ? 'An officer decides this' : 'Rule not final yet', (m.rule === 'KITCHEN' ? 'A question for the ' : 'Question written for the ') + m.to) + srcs(m.cites) + (chips ? `<div class="cbd">${chips}</div>` : ''); }
-    else if (m.card === 'whatif') { const d = m.diff; card = head('git-fork:bold', 'What if, nothing stored', m.what.join(', ')) + `<div class="cbd">${d.pathwayChanged ? `<div class="fromto"><span class="pchip noic old">${esc(cap(d.from))}</span>${H.arrow(24)}<span class="pchip noic ${m.status === 'unresolved' ? 'un' : 'ok'}">${esc(d.to === 'unresolved' ? 'Officer decides' : cap(d.to))}</span></div>` : ''}${d.added.length || d.dropped.length ? `<div class="sm muted">${plural(d.added.length, 'paper', 'papers')} added, ${d.dropped.length} dropped</div>` : ''}${chips}</div>` + srcs(m.cites); }
+    else if (m.card === 'whatif') { const d = m.diff; card = head('git-fork:bold', 'What if, nothing stored', m.what.join(', ')) + `<div class="cbd">${d.pathwayChanged ? `<div class="fromto"><span class="pchip noic old">${esc(pathName(d.from))}</span>${H.arrow(24)}<span class="pchip noic ${m.status === 'unresolved' ? 'un' : m.status === 'conditional' ? 'cond' : 'ok'}">${esc(pathName(d.to))}</span></div>` : ''}${d.added.length || d.dropped.length ? `<div class="sm muted">${m.tier ? `${plural(d.added.length, 'paper', 'papers')} added, ${d.dropped.length} dropped` : [d.added.length ? plural(d.added.length, 'paper', 'papers') + ' added' : '', d.dropped.length ? 'The papers wait too' : ''].filter(Boolean).join('. ')}</div>` : ''}${chips}</div>` + srcs(m.cites); }
     else if (m.card === 'person') { cls = 'un'; card = head('headset:bold', 'A person takes over', 'This demo contacts no one') + srcs(m.cites) + (chips ? `<div class="cbd">${chips}</div>` : ''); }
     else if (m.card === 'ready') { card = head('files:bold', 'Decision pack ready', 'The Pack tab has your page in Hindi and the full pack') + (chips ? `<div class="cbd"><div class="lbl">Try a change</div>${chips}</div>` : ''); }
     else card = srcs(m.cites) + (chips ? `<div class="cbd">${chips}</div>` : '');
@@ -6391,14 +6524,14 @@ else module.exports = { full, referee, outFee, seed: x => { s = x; } };
     const diffs = Object.entries(c.facts).filter(([k, v]) => JSON.stringify(v) !== JSON.stringify(base[k])).slice(0, 7).map(([k, v]) => `<span>${esc(!P.facts[k] ? k : v.candidates ? P.facts[k].label + ' unclear' : K.pill(k, v.value))}</span>`).join('') || '<span>The base case, home pickles at ₹8,50,000</span>';
     const ev = E.evaluate(P, c.facts), got = ev.pathway ? `${ev.pathway.label}, ${ev.pathway.fee ? inr(ev.pathway.fee) : 'no fee'}` : ev.status === 'unresolved' ? 'Officer decides' : 'Waits for an answer', x = c.expect;
     const want = x.pathway ? x.pathway + (x.fee !== undefined ? ', ' + (x.fee ? inr(x.fee) : 'no fee') : '') : x.status ? cap(x.status) : x.diff ? 'A change of path' : 'States of single papers';
-    const reason = P.rules.find(r => r.id === ev.reason[0]), also = Object.entries({ ...x.req, ...x.duty }).slice(0, 6).map(([id, st]) => { const q = [...ev.requirements, ...ev.duties].find(z => z.id === id); return q ? `<li>${tag(st)}<span>${esc(label(q, c.facts))}</span></li>` : ''; }).join('');
+    const also = Object.entries({ ...x.req, ...x.duty }).slice(0, 6).map(([id, st]) => { const q = [...ev.requirements, ...ev.duties].find(z => z.id === id); return q ? `<li>${tag(st)}<span>${esc(label(q, c.facts))}</span></li>` : ''; }).join('');
     const m = T.mut, muts = files().load('tests/mutate.js').mutants, b = T.big, gr = G.check(T.guard, { heard: '' });
     return `<p class="x-intro">Do not take our word for the numbers. <b>These are the same test files we ran</b>, and they run here in your browser against the same rule pack. We wrote the cases from the official text, so they check our reading of it, not an outside opinion.</p>
       <div class="x-tgrid">
       <section class="x-tc"><header><div><h2>80 written cases</h2><p>Each names a rule and the answer the official text gives</p></div><button type="button" class="x-btn y" data-act="rungolden">${ic('play:fill')}${g ? 'Run again' : 'Run'}</button></header>
         <div class="x-score" aria-live="polite">${g ? `${ok} of ${cs.length}` : `0 of ${cs.length}`}<small>${g ? (done < cs.length ? 'running' : ok === cs.length ? 'right' : 'right, see the red ones') : 'not run yet'}</small></div>
         <div class="x-dots">${cs.map((k, i) => `<button type="button" class="x-dot ${g && g[i] ? (g[i].ok ? 'ok' : 'bad') : ''}" data-act="case" data-v="${i}" aria-pressed="${i === T.pick}" aria-label="Case ${k.id}, ${esc(k.name)}">${g && g[i] ? ic(g[i].ok ? 'check:bold' : 'x:bold') : i + 1}</button>`).join('')}</div>
-        <div class="x-case"><b>${esc(c.id)}, ${esc(words(c.name))}</b><br>Expected ${esc(want)}. Engine says ${esc(got)}.${ev.pathway || ev.status === 'unresolved' ? cites(reason.cite2 && /cater/i.test((ev.because || []).join()) ? reason.cite2 : reason.cite) : ''}<div class="f">${diffs}</div>${also ? `<ul class="x-also">${also}</ul>` : ''}</div></section>
+        <div class="x-case"><b>${esc(c.id)}, ${esc(words(c.name))}</b><br>Expected ${esc(want)}. Engine says ${esc(got)}.${cites(K.sourcesOf(ev, c.facts))}<div class="f">${diffs}</div>${also ? `<ul class="x-also">${also}</ul>` : ''}</div></section>
       <section class="x-tc"><header><div><h2>17 planted errors</h2><p>We break a copy of the rule pack on purpose. Do the cases notice</p></div><button type="button" class="x-btn y" data-act="runmut">${ic('play:fill')}${m ? 'Run again' : 'Run'}</button></header>
         <div class="x-score" aria-live="polite">${m ? m.filter(z => z && z.n > 0).length : 0} of ${muts.length}<small>${m ? (m.length < muts.length ? 'running' : 'caught') : 'not run yet'}</small></div>
         <ul class="x-mut" style="margin-top:10px">${muts.map((z, i) => `<li class="${m && m[i] ? (m[i].n ? 'ok' : 'bad') : ''}">${esc(words(z.name))}<span>${m && m[i] ? (m[i].n ? plural(m[i].n, 'case fails', 'cases fail') : 'Missed') : 'Waiting'}</span></li>`).join('')}</ul></section>
@@ -6475,7 +6608,7 @@ else module.exports = { full, referee, outFee, seed: x => { s = x; } };
     flip(v) { talk.flip(v); draw(); }, example(v) { talk.say('start over'); talk.state.msgs.splice(0, talk.state.msgs.length - 1); ui.seen = -1; send(EXAMPLES[+v][1]); }, break: v => send(BREAKS[+v][1]),
     restart() { talk.say('start over'); talk.state.msgs.splice(0, talk.state.msgs.length - 1); ui.seen = -1; ui.change = null; draw(); }, mic: () => mic.toggle(),
     tryif(v, d) { const k = d.k, val = P.facts[k].type === 'bool' ? v === 'true' : P.facts[k].type === 'money' ? +v : v; ui.change = [k, val, d.n]; draw(); $('#x-body').scrollTop = 0; },
-    keepif() { const [k, val] = ui.change, n = talk.state.msgs.length; ui.change = null; talk.edit(k, val); after(n); }, dropif() { ui.change = null; draw(); },
+    keepif() { const [k, val] = ui.change, n = talk.state.msgs.length; ui.change = null; talk.edit(k, val, true); after(n); }, dropif() { ui.change = null; draw(); },
     copyq: (v, d, b) => copy(openQs(view())[+v].ask, b), copypack: (v, d, b) => copy(packText(view()), b), copyslip: (v, d, b) => copy(SL.text(slipOf(view())), b), sayslip: () => voice.say(...SL.spoken(slipOf(view()))),
     paper: v => { ui.paper = v; draw(); if (window.innerWidth < 1024) $('.x-pd').scrollIntoView({ block: 'start' }); const b = $(`[data-act="paper"][data-v="${v}"]`); if (b) b.focus({ preventScroll: true }); },
     rungolden: runGolden, runmut: runMut, runbig: v => runBig(+v), case: v => { T.pick = +v; redrawTests(); }, guardex: v => { T.guard = GUARDS[+v][0]; redrawTests(); },
@@ -6491,10 +6624,10 @@ else module.exports = { full, referee, outFee, seed: x => { s = x; } };
   // on a hosted page a new version reloads the tab, so the chat and the place in the call are put back
   const hot = window.claude && window.claude.hot;
   function boot(d) {
-    try { if (d && d.s && Array.isArray(d.s.msgs)) { Object.assign(talk.state, d.s, { skip: new Set(d.s.skip), ev: E.evaluate(P, d.s.facts), before: null, diff: null, whatif: null }); ui.turn = Math.min(LAST, Math.max(0, +d.t || 0)); setMode(d.m); return; } } catch (e) { /* start fresh */ }
+    try { if (d && d.s && Array.isArray(d.s.msgs)) { Object.assign(talk.state, d.s, { skip: new Set(d.s.skip), ev: E.evaluate(P, d.s.facts), before: null, base: null, diff: null, whatif: null }); ui.turn = Math.min(LAST, Math.max(0, +d.t || 0)); setMode(d.m); return; } } catch (e) { /* start fresh */ }
     setMode(location.hash.slice(1) || 'call', true);
   }
-  if (hot && hot.snapshot) try { hot.snapshot(() => { const { ev, before, diff, whatif, skip, heardText, ...s } = talk.state; return { m: ui.mode, t: ui.turn, s: JSON.parse(JSON.stringify({ ...s, skip: [...skip] })) }; }); } catch (e) { /* not on this host */ }
+  if (hot && hot.snapshot) try { hot.snapshot(() => { const { ev, before, base, diff, whatif, skip, heardText, ...s } = talk.state; return { m: ui.mode, t: ui.turn, s: JSON.parse(JSON.stringify({ ...s, skip: [...skip] })) }; }); } catch (e) { /* not on this host */ }
   if (hot && hot.ready) hot.ready(boot); else boot(hot && hot.data);
   window.VVTry = { ui, talk, view, setMode, goTurn };
 })();
