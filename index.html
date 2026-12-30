@@ -512,9 +512,19 @@ main { padding: 18px 0 40px; }
 .vvp button.spk { width: 26px; height: 26px; position: relative; }
 .vvp button.spk::after { content: ''; position: absolute; inset: -9px; }
 .vvp button.spk .ic { font-size: 14px; }
-.vvp button.spk.on { animation: x-pulse 1s infinite alternate; }
+.vvp button.play { position: relative; }
+.vvp button.play::after { content: ''; position: absolute; inset: -7px; }
+.vvp button.play:hover { background: #111118; }
+.vvp button.spk.on, .vvp button.play.on, .slip .s-l.on { animation: x-pulse 1s infinite alternate; }
 @keyframes x-pulse { from { box-shadow: 0 0 0 0 rgba(255,230,0,.9); } to { box-shadow: 0 0 0 7px rgba(255,230,0,.2); } }
 .vvp .strip { width: 100%; height: 44px; text-align: left; }
+.x-vbtn { position: relative; display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 13px 0 10px; border-radius: 18px; border: 1.5px solid #C9C9D4; background: #fff; color: #2E2E38; font: 700 13px/1 var(--font); white-space: nowrap; flex: none; }
+.x-vbtn::after { content: ''; position: absolute; inset: -5px; }
+.x-vbtn .ic { font-size: 18px; }
+.x-vbtn:hover { border-color: #2E2E38; }
+.x-vbtn[aria-pressed="true"] { background: #FFE600; border-color: #FFE600; color: #111118; }
+.x-vbtn[aria-pressed="true"]:hover { filter: brightness(.96); }
+@media (max-width: 389px) { .x-vbtn { padding: 0 9px; } .x-vbtn > span:last-child { display: none; } }
 .x-hbtn { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; font-size: 21px; color: #2E2E38; flex: none; }
 .x-hbtn:hover { background: #EDEDF3; }
 .x-hbtn[aria-pressed="true"] { background: #FFE600; }
@@ -534,7 +544,7 @@ main { padding: 18px 0 40px; }
 .vvp .mic.rec { background: #C8261E; color: #fff; animation: x-rec 1s infinite alternate; }
 @keyframes x-rec { from { box-shadow: 0 0 0 0 rgba(200,38,30,.5); } to { box-shadow: 0 0 0 9px rgba(200,38,30,.08); } }
 .x-micnote:empty { display: none; }
-.x-micnote { flex: none; background: #fff; padding: 0 16px 10px; font: 400 13px/17px var(--font); color: #5B5B69; }
+.x-micnote { flex: none; white-space: pre-line; background: #fff; padding: 0 16px 10px; font: 400 13px/17px var(--font); color: #5B5B69; }
 .vvp .qr { padding: 0 1px; }
 .vvp button.q { min-height: 44px; height: auto; padding: 8px 16px; border-radius: 22px; white-space: normal; line-height: 1.2; text-align: center; }
 .vvp button.q.two { flex-direction: column; gap: 2px; }
@@ -808,7 +818,7 @@ input.x-in { width: 148px; text-align: right; font-variant-numeric: tabular-nums
       <button type="button" class="x-real" data-act="about"><span class="ic"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><path d="M108,84a16,16,0,1,1,16,16A16,16,0,0,1,108,84Zm128,44A108,108,0,1,1,128,20,108.12,108.12,0,0,1,236,128Zm-24,0a84,84,0,1,0-84,84A84.09,84.09,0,0,0,212,128Zm-72,36.68V132a20,20,0,0,0-20-20,12,12,0,0,0-4,23.32V168a20,20,0,0,0,20,20,12,12,0,0,0,4-23.32Z"/></svg></span><span>What is real<span class="x-here"> here</span></span></button>
     </div>
     <div class="x-modes" role="tablist" aria-label="Choose what to do">
-      <button type="button" role="tab" class="x-mode" data-act="mode" data-v="call" aria-selected="true"><span class="ic"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"><path d="M156 40a80 80 0 0 1 60 60"/><path d="M146 78a40 40 0 0 1 32 32"/><path d="M92 124a80 80 0 0 0 40 40l18-18a12 12 0 0 1 12-3l46 14a12 12 0 0 1 8 13 52 52 0 0 1-52 46A144 144 0 0 1 40 92 52 52 0 0 1 86 40a12 12 0 0 1 13 8l14 46a12 12 0 0 1-3 12Z"/></svg></span><span><b>Watch a call</b><small>Sunita, 4 min 41 s, step by step</small></span></button>
+      <button type="button" role="tab" class="x-mode" data-act="mode" data-v="call" aria-selected="true"><span class="ic"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"><path d="M156 40a80 80 0 0 1 60 60"/><path d="M146 78a40 40 0 0 1 32 32"/><path d="M92 124a80 80 0 0 0 40 40l18-18a12 12 0 0 1 12-3l46 14a12 12 0 0 1 8 13 52 52 0 0 1-52 46A144 144 0 0 1 40 92 52 52 0 0 1 86 40a12 12 0 0 1 13 8l14 46a12 12 0 0 1-3 12Z"/></svg></span><span><b>Watch a call</b><small>Sunita, 4 min 41 s, with voices</small></span></button>
       <button type="button" role="tab" class="x-mode" data-act="mode" data-v="try" aria-selected="false"><span class="ic"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"><path d="M48 48H208a12 12 0 0 1 12 12V180a12 12 0 0 1-12 12H112L64 228V192H48a12 12 0 0 1-12-12V60A12 12 0 0 1 48 48Z"/></svg></span><span><b>Try your own</b><small>Describe any food business</small></span></button>
       <button type="button" role="tab" class="x-mode" data-act="mode" data-v="papers" aria-selected="false"><span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M208,52H182.42L170,33.34A12,12,0,0,0,160,28H96a12,12,0,0,0-10,5.34L73.57,52H48A28,28,0,0,0,20,80V192a28,28,0,0,0,28,28H208a28,28,0,0,0,28-28V80A28,28,0,0,0,208,52Zm4,140a4,4,0,0,1-4,4H48a4,4,0,0,1-4-4V80a4,4,0,0,1,4-4H80a12,12,0,0,0,10-5.34L102.42,52h51.15L166,70.66A12,12,0,0,0,176,76h32a4,4,0,0,1,4,4ZM128,84a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,84Zm0,72a24,24,0,1,1,24-24A24,24,0,0,1,128,156Z"/></svg></span><span><b>Read a paper</b><small>12 mock photos, live decision</small></span></button>
       <button type="button" role="tab" class="x-mode" data-act="mode" data-v="tests" aria-selected="false"><span class="ic"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"><path d="M104 32V100L42 202a12 12 0 0 0 10 18H204a12 12 0 0 0 10-18L152 100V32"/><line x1="88" y1="32" x2="168" y2="32"/><line x1="72" y1="156" x2="184" y2="156"/></svg></span><span><b>Run our tests</b><small>On your device, in seconds</small></span></button>
@@ -831,7 +841,7 @@ input.x-in { width: 148px; text-align: right; font-variant-numeric: tabular-nums
       <li><b>Tests.</b> The same files we ran on our own computer</li></ul></section>
     <section><h3 style="color:var(--amber)"><span class="ic"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><path d="M236.8,188.09,149.35,36.22h0a24.76,24.76,0,0,0-42.7,0L19.2,188.09a23.51,23.51,0,0,0,0,23.72A24.35,24.35,0,0,0,40.55,224h174.9a24.35,24.35,0,0,0,21.33-12.19A23.51,23.51,0,0,0,236.8,188.09ZM120,104a8,8,0,0,1,16,0v40a8,8,0,0,1-16,0Zm8,88a12,12,0,1,1,12-12A12,12,0,0,1,128,192Z"/></svg></span>Standing in for now</h3><ul>
       <li><b>Keyword reader.</b> It stands in for the language model when you type, so odd wording can be missed. Every amount is read back</li>
-      <li><b>Voice.</b> Replies use the voice of your browser, not the Indian speech models planned for Round 2</li>
+      <li><b>Voices.</b> AI voices by Sarvam, an Indian speech model. Every sentence was made beforehand, speaking live is planned for Round 2. Nothing you say or type goes to Sarvam</li>
       <li><b>Sunita's call.</b> Scripted, with a fictional business</li>
       <li><b>Photo readings.</b> Recorded from a small language model on 26 Dec 2026, on mock papers</li>
       <li><b>Languages.</b> You can type in Hindi, Hinglish, Bhojpuri, Bengali or English. Replies come only in Hindi and English for now, and no native speaker outside the team has checked them</li></ul></section>
@@ -2088,6 +2098,7 @@ window.PHONE_ICONS = {"signpost:fill":"<svg aria-hidden=\"true\" xmlns=\"http://
   const L = p => '<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="24" stroke-linecap="round" stroke-linejoin="round">' + p + '</svg>';
   Object.assign(window.PHONE_ICONS, {
     'pause:fill': S('<rect x="52" y="40" width="54" height="176" rx="14"/><rect x="150" y="40" width="54" height="176" rx="14"/>'),
+    'speaker-x:fill': S('<path d="M160,32.25V223.69a8.29,8.29,0,0,1-3.91,7.18,8,8,0,0,1-9-.56l-65.57-51A4,4,0,0,1,80,176.16V79.84a4,4,0,0,1,1.55-3.15l65.57-51a8,8,0,0,1,10,.16A8.27,8.27,0,0,1,160,32.25ZM60,80H32A16,16,0,0,0,16,96v64a16,16,0,0,0,16,16H60a4,4,0,0,0,4-4V84A4,4,0,0,0,60,80Z"/><path d="M194 104l46 48M240 104l-46 48" fill="none" stroke="currentColor" stroke-width="20" stroke-linecap="round"/>'),
     'caret-right:bold': L('<polyline points="96 48 176 128 96 208"/>'),
     'copy:bold': L('<rect x="40" y="88" width="128" height="128" rx="10"/><polyline points="88 48 216 48 216 168"/>'),
     'chat:bold': L('<path d="M48 48H208a12 12 0 0 1 12 12V180a12 12 0 0 1-12 12H112L64 228V192H48a12 12 0 0 1-12-12V60A12 12 0 0 1 48 48Z"/>'),
@@ -3626,6 +3637,353 @@ window.VV_READY = false;
   const api = { data, html, spoken, text, DO, PLACE, PATH };
   root.VVSlip = api; if (typeof module === 'object' && module.exports) module.exports = api;
 })(typeof window === 'object' ? window : globalThis);
+</script>
+<script>
+/* How a reply is said aloud. The page and the script that makes the sound clips share this file, so both cut a text in the same way.
+   Fixed sentences have a clip of their own. An amount without one is put together the way people say it, साढ़े + आठ लाख + रुपये साल के। */
+(function (root) {
+  'use strict';
+  const HI = ' एक दो तीन चार पाँच छह सात आठ नौ दस ग्यारह बारह तेरह चौदह पंद्रह सोलह सत्रह अठारह उन्नीस बीस इक्कीस बाईस तेईस चौबीस पच्चीस छब्बीस सत्ताईस अट्ठाईस उनतीस तीस इकतीस बत्तीस तैंतीस चौंतीस पैंतीस छत्तीस सैंतीस अड़तीस उनतालीस चालीस इकतालीस बयालीस तैंतालीस चौवालीस पैंतालीस छियालीस सैंतालीस अड़तालीस उनचास पचास इक्यावन बावन तिरेपन चौवन पचपन छप्पन सत्तावन अट्ठावन उनसठ साठ इकसठ बासठ तिरसठ चौंसठ पैंसठ छियासठ सड़सठ अड़सठ उनहत्तर सत्तर इकहत्तर बहत्तर तिहत्तर चौहत्तर पचहत्तर छिहत्तर सतहत्तर अठहत्तर उनासी अस्सी इक्यासी बयासी तिरासी चौरासी पचासी छियासी सत्तासी अट्ठासी नवासी नब्बे इक्यानवे बानवे तिरानवे चौरानवे पचानवे छियानवे सत्तानवे अट्ठानवे निन्यानवे'.split(' ');
+  const EN = ' one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split(' '), TENS = '  twenty thirty forty fifty sixty seventy eighty ninety'.split(' ');
+  const two = (n, hi) => hi ? HI[n] : n < 20 ? EN[n] : TENS[Math.floor(n / 10)] + (n % 10 ? ' ' + EN[n % 10] : '');
+  const UNIT = [[1e7, 'करोड़', 'crore'], [1e5, 'लाख', 'lakh'], [1e3, 'हज़ार', 'thousand'], [100, 'सौ', 'hundred']];
+
+  // a whole number in the pieces people say it in, 850000 gives साढ़े आठ लाख, 1642500 gives सोलह लाख, बयालीस हज़ार, पाँच सौ
+  function pieces(n, hi) {
+    if (!(n > 0) || n >= 1e10 || n % 1) return null; const out = [];
+    if (n >= 1e9) { const c = Math.floor(n / 1e7), r = c % 100; out.push(two(Math.floor(c / 100), hi) + (hi ? ' सौ' : ' hundred'), (r ? two(r, hi) + ' ' : '') + (hi ? 'करोड़' : 'crore')); n -= c * 1e7; }
+    for (const [u, h, e] of UNIT) {
+      const k = Math.floor(n / u); if (!k) continue; n -= k * u; const w = hi ? h : e;
+      if (hi && !out.length && u > 100 && n === u / 2) { out.push(k === 1 ? 'डेढ़ ' + w : k === 2 ? 'ढाई ' + w : `साढ़े ${two(k, 1)} ${w}`); return out; }
+      out.push(two(k, hi) + ' ' + w);
+    }
+    if (n) out.push(two(n, hi)); return out;
+  }
+
+  // small changes for the ear. The screen shows the exact words, the voice says the same thing without the names it cannot know
+  const EAR = {
+    hi: [[/FoSCoS(?= पर)/g, 'फॉसकॉस पोर्टल'], [/FoSCoS/g, 'फॉसकॉस'], [/(काग़ज़ लगेंगे), (?=और \d|\d+ और)/g, '$1।\u0001']],
+    en: [[/Earlier I had .+?, now .+?\. (?=I am using)/g, 'You told me something else before. '], [/You named two states, .+? and .+?\. (?=A certificate)/g, 'You named two states. '], [/(papers are needed), and (?=\d)/g, '$1.\u0001And '], [/\bon FoSCoS\b/g, 'on the FoSCoS portal']],
+  };
+  const MONEY = /₹\s?(\d[\d,]*\d|\d)(\.\d+)?(?: (crore|lakh))?/g;
+  const value = (a, b, c) => Math.round(parseFloat(a.replace(/,/g, '') + (b || '')) * (c === 'crore' ? 1e7 : c === 'lakh' ? 1e5 : 1));
+  // the sentences of a reply. An amount stands between two marks, so it can be found again
+  function parts(t, hi) {
+    let s = String(t); for (const [a, b] of EAR[hi ? 'hi' : 'en']) s = s.replace(a, b);
+    s = s.replace(MONEY, (m, a, b, c) => `\u0002${value(a, b, c)}\u0002 ${hi ? 'रुपये' : 'rupees'}`);
+    return s.split(/(?<=[।.?])\s+|\u0001\s*/).map(x => x.trim()).filter(Boolean);
+  }
+  const HALF = { 'लाख': 'पचास हज़ार', 'हज़ार': 'पाँच सौ', 'करोड़': 'पचास लाख' };
+  // one sentence as the clips that say it. has(text) tells if there is a clip. Nothing comes back when a part is missing
+  function clips(s, hi, has) {
+    if (has(s)) return [s]; if (!s.includes('\u0002')) return reasons(s, hi, has); const out = [];
+    for (const [i, x] of s.split('\u0002').entries()) {
+      const t = x.trim(); if (!t) continue; if (!(i % 2)) { if (!has(t)) return null; out.push(t); continue; }
+      const ps = pieces(+t, hi); if (!ps) return null;
+      for (const p of ps) { const m = !has(p) && /^साढ़े (.+ (लाख|हज़ार|करोड़))$/.exec(p), two = m ? [m[1], HALF[m[2]]] : [p]; if (!two.every(has)) return null; out.push(...two); }   // no clip for साढ़े तिरसठ हज़ार, so it says तिरसठ हज़ार, पाँच सौ
+    }
+    return out;
+  }
+  // two reasons in one sentence are said as two, "That is because you import food. And you export food."
+  function reasons(s, hi, has) {
+    const m = (hi ? /^(वजह यह है कि |क्योंकि )(.+)।$/ : /^(That is because )(.+)\.$/).exec(s); if (!m) return null; const [mid, next, end] = hi ? [' और ', 'और ', '।'] : [' and ', 'And ', '.'];
+    const go = (lead, rest) => { if (has(lead + rest + end)) return [lead + rest + end]; for (let i = rest.indexOf(mid); i > 0; i = rest.indexOf(mid, i + 1)) { const a = lead + rest.slice(0, i) + end, b = has(a) && go(next, rest.slice(i + mid.length)); if (b) return [a, ...b]; } return null; };
+    return go(m[1], m[2]);
+  }
+  const plain = (s, hi) => s.replace(/\u0002(\d+)\u0002/g, (m, n) => { const p = pieces(+n, hi); return p ? p.join(' ') : n; });   // for the voice of the browser and for making clips
+  // a short name for a clip (cyrb53). who is bot or her
+  const key = s => { let a = 0xdeadbeef, b = 0x41c6ce57; for (let i = 0; i < s.length; i++) { const c = s.charCodeAt(i); a = Math.imul(a ^ c, 2654435761); b = Math.imul(b ^ c, 1597334677); } a = Math.imul(a ^ (a >>> 16), 2246822507) ^ Math.imul(b ^ (b >>> 13), 3266489909); b = Math.imul(b ^ (b >>> 16), 2246822507) ^ Math.imul(a ^ (a >>> 13), 3266489909); return (4294967296 * (2097151 & b) + (a >>> 0)).toString(36); };
+  const name = (who, hi, s) => key(`${who}|${hi ? 'hi' : 'en'}|${s}`);
+
+  const api = { parts, clips, pieces, plain, name, two }; if (typeof module === 'object' && module.exports) module.exports = api; else root.VVSay = api;
+})(typeof window !== 'undefined' ? window : globalThis);
+</script>
+<script>
+/* The sound clips in the folder voice. Each name of a clip has 7 letters, js/say.js works it out from the sentence */
+window.VVVoice = { quiet: "//NkxAAAAANIAAAAAExBTUUzLjEwMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//NkxAAAAANIAAAAAExBTUUzLjEwMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//NkxAAAAANIAAAAAExBTUUzLjEwMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//NkxAAAAANIAAAAAExBTUUzLjEwMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//NkxAAAAANIAAAAAExBTUUzLjEwMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//NkxAAAAANIAAAAAExBTUUzLjEwMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//NkxAAAAANIAAAAAExBTUUzLjEwMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//NkxAAAAANIAAAAAExBTUUzLjEwMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA", packs: {
+  "sh00-bba39d": "99d2e8zadj6fevn1ffvq3kqatwiewox5ehpbcb1jdk",
+  "sh01-54b39d": "3qequ37vij1uiza85sqoqdpg92bionpcw36208wiwid0grwfbmndprs3",
+  "sh02-107c65": "2ogi09is7tnqfdqbycd9gsjhktpnx7vin7u",
+  "sh03-920851": "t4tz7t4sh5ots7xu8snd0psy1rzf",
+  "sh04-b3af3a": "d3lbfll0sgkta35ugcwvfy5a0c78h4i4tuj",
+  "sh05-be0275": "wjptexddeopo28fnr5brruof6opt44yxl1oks5vfzm",
+  "sh06-bf3172": "so6tzlqegtrb5wb9szrg12mesazy",
+  "sh07-bd4bcd": "zentz44yanuq9qmw5nkr1",
+  "sh08-d2df1b": "67icb6s2sako2c7zu7gp04e959nn",
+  "sh09-d5331e": "85bo3ruy8509m9nhdlg7yu0wi8ngravylcznf2pcab",
+  "sh10-40c9a3": "5wha3j8p6qi2q35nt031isaia3k99yyeani6vtwbhdntsnwbjl0c41t9",
+  "sh11-30e850": "5xj2o5zn16bxy1mjtx4goi3ut1mrl50j9qc",
+  "sh12-8ad202": "zudzj8fkduzswn8o7kay2e1loygqgypgqsu",
+  "sh13-064296": "ld0kvgoeqf6dy9dvtk78rxgwvu93",
+  "sh14-ac135d": "pe4uzqfactortcjwdgdk7bsnat3w",
+  "sh15-e6ad0c": "dpmdij1xkh9p3tdmywdsbqhetekkied0hytfdvjy1w",
+  "sh16-dd9f64": "722fxk42i79n1d8de75ffu709z5a",
+  "sh17-cabaa5": "jaxfyg4d3qpzm978o00w8uxzwm7o1u0mu2agkddhv5",
+  "sh18-dd09ad": "07rvqo7v7775k5rb6t91rbh4mi15zoli6lwwf9mx39ydv7qfd85tntlkfuejwq8",
+  "sh19-f9dd4a": "cqa8npw9dwnicv9hm9sk65i5hktm2ic4hi2",
+  "sh20-966103": "ceuiv6ojryf1fyjthc1dmdhevjkbr5h2wkt",
+  "sh21-b48e3c": "a7vnl85mf0501o5jelzbdv2n5xx78b1uokxit70zs4",
+  "sh22-dccdb9": "1hlh1h4ycr1wo93m5mjek",
+  "sh23-18bb1e": "tbzzjafi0827stm62qjmdzxaarlc4hdpjkofqnixvqugvgh93tvlwhbt",
+  "sh24-8e7118": "zp9n1zo0xjqgaj8hserqr7pm7zugvlr7q75",
+  "sh25-950bff": "a2dpwluua43tp8h2o5jx7eawvwysnzd15yk",
+  "sh26-600c45": "vr94kgov5pwk4o6ggzgu93wkqcejqb1ojcfr86sqtj",
+  "sh27-27587b": "qr3q756lc7k8oj2o98lx3jr3zbqy",
+  "sh28-8d04db": "zpz15wv2407h3qktk8g9yz0d39nqgatxwk5",
+  "sh29-421fa8": "pdidly911zytyybve9yu2",
+  "sh30-b76f55": "e1d1xcihnb1r4tuvt1bd6mjgu7v9",
+  "sh31-af0c9b": "f5s3le9o4z1qy57q0yvyu",
+  "sh32-d89048": "cissxdo9izvwu419j0x5oa3glds8ye6ws1m",
+  "sh33-0f2d00": "rvd6su3f87ddxavlqgc3rttx0ix6m294zlz",
+  "sh34-845f11": "n573stahf85ujix2n27y87e5q2wkuiojkbq7fpzgme",
+  "sh35-7a09fa": "wi5dos0lcrmvgkjtrjq8sejg8dibirpbw7v8zx89ed5zucgvi",
+  "sh36-a7741e": "48l3nohshnvs61kjklf0q",
+  "sh37-1fddd8": "sd97iawt0ak8v2xzbfhcalf8bmtr",
+  "sh38-db5364": "6lpjwasrbq9erbrqtb8rnq1ssjrq",
+  "sh39-8f195f": "tdv2aguo9qvsfa4ueganj68w2spvig8c9cn019qg9s",
+  "sh40-ddb3c1": "ib31ige93a1br4reovd8o4kwh2s6mo9whnp8lw5t2prhtcy3lgtbbqc1i27ww2c",
+  "sh41-79ef81": "qesydwetw1tslsbj79sncyj42ix1l4b4n4qy5mj9bk8ntxjerqz5xyq6",
+  "sh42-efde29": "bbce7bw7htti084d54j3x5j66kv23plh7gg1l204i5jvh5ikwj2opbtvgs2l8zh",
+  "sh43-24fa51": "w9xedv7pral3xsuv7k4mm59jujbt4s1dwimjqzra82jttvers0yr8zr3g3g5p9tahx5mr3",
+  "sh44-eadb54": "v5utx2x0p1lm8szvkrbmnsa0d4t7hrlgfbrgxo9zdra2jwoxp9dranlc5lpr7d35mxnkv9",
+  "sh45-9031e3": "l36bid04yl40bclj8wimdljlvm892zd6b2o5guo2zs",
+  "sh46-1bba43": "bjpzapcbylhijapoi5ko6utloh83f3svo76j3043im14qf6gx",
+  "sh47-f5147d": "45l2ojudsqtse7vfx1fmnatyccvo4xv58s7ksu7oitmsr521w",
+  "sh48-8812f3": "yokc7baalw3fb29pw00eqgd0a8ar",
+  "sh49-9b0c5a": "zffe5h6xubl9d7oy5g2jb3wm4w93m85xf2ozyrhqu1wr98qhh",
+  "sh50-646071": "ucqc4f4hnwahwed4ysy3shfionrsmyi6u32",
+  "sh51-d2befa": "to1y0l1mpi79qvwk44ofenlyp3afmo2s5p5g7u3a4h1vrydsl",
+  "sh52-ea5401": "ar0le11yg2tklw1f8meq39byk6yqcgsesdesejzvla15387w4we9tnh7",
+  "sh53-e361de": "le7135nnxa87ku9u7yn2axjhubp45tr5sua9ulnemt7irz9rqf7igcftl1vse86hrtmnqg46kfloa",
+  "sh54-8ca564": "r8mtbwalwocclqsgdykp7j111rpn83chnhbu566u1gaq5qcom3stj6r8soc8hcj",
+  "sh55-a5522c": "i083gba7tn0rhp8aks3o2ouh4b9hdnqeiar3tlsbwgznleo8uo152j9em1v71jz",
+  "sh56-73db35": "gnl47e8nb9mv9clnxxj3ylaw9elw3z6yex92ysifyyzbi5ls9zadb2vjzxlqb7w0bzlvrg",
+  "sh57-0389ba": "e05xk1gjl56ais1mik3xnawkcwpc0yrbkkwouqy4ho",
+  "sh58-ad03d1": "6gfn83pjslgpbgyadlwb83lzxw1hidyuhnv3k14s57",
+  "sh59-edc76a": "oh72k507bkn2er99ripxev5fdxyyvtkexrsq964waf",
+  "sh60-7a1989": "e49gayq7wdbs0fs30x35cvz9pvnu43ynyotpvcf4rr",
+  "sh61-5afd38": "u5t2k7l5v014trd2h4txer8dqfpm",
+  "sh62-9246e5": "yf8ygs3fm8phc917hr4wtij1lt46",
+  "sh63-62d65a": "yqxppl3pti7i8ff7ov6psxt3f9984toczed",
+  "sh64-977956": "7z1gxtruvnpze4y0o8xwy39c7pge",
+  "sh65-7fcb5f": "3hbuaeno5395xei6ys4sg86p1lky",
+  "sh66-c0b05c": "01fzqsjhhvscoi9y6mzqh53r6lpd",
+  "sh67-476200": "abxzawf02c4c7sp96r82bjecqgck",
+  "sh68-bf0e97": "hqkyqs2wi5rhpnhm4u5rxynlq3s5",
+  "sh69-98d281": "c572dxe05e985h83pbkti",
+  "se00-799549": "208ci940eqi5j2ybp5nr8i81600yndrl0cv04bh8c5z2bmaa9q0vn41m9y7mroy",
+  "se01-05cbaf": "mw15lma8pyfm1e4kcll52jzk5s08qtii2m9wiaxgs5",
+  "se02-8ce204": "lnvp2kf7xlxv8zst28r9i5dtt40c9kdnkdt00fthgh",
+  "se03-69702e": "13vliwa17ndixkjlxleqs3uwqsec",
+  "se04-6f3ef0": "fqyny95ntsnc0lgbxcggnmc65k9jacp1v48zbcwmsh7va67flvc92s8w",
+  "se05-0de98b": "17diymu9e1fa4gh86h543ufmw5filx5c4orff9e3ps",
+  "se06-47997c": "3n81kk6rc8zhz6kcd0lmp601lctpfh5kz01",
+  "se07-d5aac5": "wo13ut2pt0yzcl9ukkz2p5wv83om",
+  "se08-ac9fdb": "ghadi4i09agdnru9cezc5c6inxpr",
+  "se09-092e55": "vz4cbsta3r7zvfa1ep1kv",
+  "se10-f5317a": "nrgx6ujbx8qujn5bcg7wa95x9lcs",
+  "se11-e6f5c1": "2fd124j0a7o3nk9gievm0kxn82jgio9s5z42et83jj",
+  "se12-c9f7e0": "t08gyvlb1n8abk5a7x6okfj5myxq6bgb0ov",
+  "se13-6b0ec8": "jw4vx0sgwrnjvvrnhhdkx0tlp912",
+  "se14-f78d38": "nmlqq6iukv4jv2xv236n4xf51wrzmu7f1tu",
+  "se15-d506e8": "6i7lxhqrgcxstmmyt3hage546r1ug1a98o8",
+  "se16-b5d511": "0un8w8cu89kdai1tobzsmj7u4y6q1r7fh6cus2islw1i43pk5sd48pp9rxbvlin",
+  "se17-a9407e": "uteungmsnlnrwtg3kaysthi7qzxbd26cmvz7gddc85eaz84wrqxospkft5293wm",
+  "se18-254f87": "pitz77vkoi39x1p7mq2eklppb2625m958k5",
+  "se19-817fd1": "n7y27n6eaxvkmessb7pyxgjgv6hf",
+  "se20-9c7512": "bo53zitvfksv3iljevrkcdg5mspd",
+  "se21-d8543c": "42076ysyp82z2r2586nr8xmglog6xtvk06ba0himvv",
+  "se22-712105": "ndd4bi2lesh3yqkmhugist8d7y2q1s6qanmvkggccp5htkmvqycpolniygfibd1",
+  "se23-b787cd": "my795usbwhocw84vqi2vutplcmipeltzo5t97c5gl9j3xaxlxx1jioif",
+  "se24-f5acc7": "gjaaagcz1ikoaqash4s7479uciaqrbv7ocu6wgzlhuizy38k733ejudj",
+  "se25-4fade2": "n8x6wxns05aywb6i5wu2tuqejn10xkkvlb5",
+  "se26-81609b": "wbpjgg2odce730mfhpk7suyt1ywed03yq2k",
+  "se27-42035d": "ejw4xxb29pgbphni4wre0twnra45",
+  "se28-b2aa9f": "aquq07ycaj910dzvj7gm7of2k9zn",
+  "se29-478cba": "0b0qxds7m3xnvhiw7mpz7se1keonkaeeqhpositgwc",
+  "se30-1e5164": "j4cdke45zn2ucy9kyab0zmyt7pwel754e78",
+  "se31-02573a": "2nhgg2pzm6wkk7s68e4cojq71cavb59qlgppjsejrm",
+  "se32-7af1c0": "npxxb0gbqcf9z4isrftlyny9p8qldwfxbad",
+  "se33-75d5b9": "quefv982o9bnzp1oz38yg09x8hjk",
+  "se34-28f65b": "fm05f6vrbef3v3lv3ge3l7e6q276",
+  "se35-1f1002": "lgpqnbyvdblvz1ct85w41fpw6tceseo6drk",
+  "se36-8f9f0d": "2vlvyyyn9yq81vwoum2yoe678urfdor5e2w8uf5nkb",
+  "se37-b154c4": "k2671vs3s8bsvd0ar1pyk63aa7tewwcz46t5lhb0yd4r381er",
+  "se38-9f0a42": "fswqmss2mlw10te0dvh7c0i9n0d2qivdtc0",
+  "se39-2209a0": "ftcuqekl7hyki7g0muclj",
+  "se40-dd38a3": "krbsbr8l4g9yxkbjskv4ez3ozfrx",
+  "se41-465cbf": "08k433m9udwuo6q0xw0y8cmnxrzt",
+  "se42-d9fb55": "9cs7eg9ruhs1io4m9bafmyrxipayuoatg9w7rgxxpl",
+  "se43-fb902e": "x10wtyj8f52opjyofl2mawzbj6q365ufb9469mcl4c9qktqjpvckxzyi38jfkox",
+  "se44-a547f1": "nhquk0q16bp9voz2ywjl7m5dl088zluivk0b59rnseddpc1s80pcj2cg",
+  "se45-36d04d": "x5rgq4nsn4lqzpkuoex7samybb1tmknun2dk3j8i9c8ycblktem5ntm2",
+  "se46-15d2ba": "98ydd1c74vb21pdgr2sez5qwrp1m4t9y17jgbbdzqdtjc91bj3l2deapq11bfsi",
+  "se47-c559cd": "44jvvunth8xo857s8fwpvnjk8ojbo6atsqj178z6np5clinwsjrkuog4",
+  "se48-8385a5": "lvwvi2ji2jfpw6dnpddw5dflcxkvbxdopbxokkidjvnl5x9pj",
+  "se49-bdc6ac": "chykmhju7vaordmas7lpqlnfcksl9kvh163be8hbtr",
+  "se50-026d87": "4h3yj1r5di91ac0k1yjjztl2b4mjxmy9iwu0yplxfb3dxw55z",
+  "se51-21e7ca": "2dsb28ybat10m9ved34na1b6femsm3zj1a6pwy40ke",
+  "se52-406d86": "ib8jz2glvk2okp1muitneyb16oldptrbn7c7wutpg0",
+  "se53-3518f4": "7s0hzge55n1uvjz4k8qhfosuc2ppf9619r3",
+  "se54-249e9a": "ck6czw3swpvp1pfjp4p71",
+  "se55-4f89d6": "1mlrf6t3ypsm4prmeu1tq3v0l53k",
+  "se56-48a346": "xinhl68buded1n5uvdgoyr52kxu7uhovvx64vvzw84ltkubbwulhd6md3puwth7ta7nohy",
+  "se57-cf68f0": "7s1ztjhleoa1m2eiyhurvu7hhhbftbbqv47zvs92p0tk1uw7z1gctuh8o9xsakuycd466h",
+  "se58-100378": "wnefpb04bihih48qem853rm381drrla0yebnebclhq8p361ck",
+  "se59-f6e1d7": "00n53s6xv2i8s7gkwp483mbrbxphjxrv3pa2atrhmm1kpqefrapmm95m",
+  "se60-bcd4ab": "uy400mvo5od9q3sfyo1k89qs2zy65olvsypbdsucf5hssnvw5zuibf5f34v271k",
+  "se61-b0116f": "fywant59m8dnd9uzqpq4xk7u91zs4v7d5up9eonb5f",
+  "se62-ab830a": "nzaygzu27ehfpyxv46to7af3gdn0izhyilfserpcfe",
+  "se63-a2c9fb": "4bnqp8lwimp5jdndjw2fpa1w02ov5w6j3u1fduhk5f",
+  "se64-dc82d1": "11o7dqtev3gtybd223o1d3eui4qh5sb2daq",
+  "se65-f3e351": "gu42w6685qeqh8dpi4jbqfkzwholezi27yt",
+  "se66-2d0dd6": "bnlqh16fwdc4jbguflj3fzpwp9ytkx8d5yi",
+  "se67-f5fbbe": "kzjzngi1g5o0483rg2gmmqjm6lqq",
+  "se68-82bcda": "npmd4q7jc4og36vniqb47v36yola",
+  "se69-78c75d": "owq370elbnd80zh0kki0a7fbfo2p",
+  "se70-315875": "5plmcexd1ubcdnbr4vwcv6qpemgrjlfbm2e",
+  "se71-e3509b": "8hs8dfd6g32s5eo7ahuveu5gwivmwb7tqgy",
+  "ch00-07ba99": "gfnr62q",
+  "ch01-35bb09": "1zz0ka7x1efoki",
+  "ch02-7cbd8f": "y65st7su1foh6rt8qdgjg",
+  "ch03-e87771": "i9s25l2",
+  "ch04-806ba3": "qzysvji",
+  "ch05-e192fe": "z1onsxgv7u7pxd",
+  "ch06-63febd": "s1fxue8",
+  "ch07-41be5d": "ywybs0f",
+  "ch08-a55ede": "vhf6urx",
+  "ch09-88a596": "nhwt4lf4a68ykc",
+  "ch10-3ecc0a": "4id46t1",
+  "ch11-7b4772": "ftvl64hqd9fckhzf74cf918di0wgsiorcnz",
+  "ch12-789b19": "avz42und2oqbva",
+  "ch13-83b81c": "giwjuzm",
+  "ch14-a7314f": "tovj6n7",
+  "ch15-97bfd2": "kwhaeq3fhnwqp9",
+  "ch16-3fe490": "o31f65z",
+  "ch17-33bb87": "f3jbydz",
+  "ae00-7947d6": "ke1lj387x2xs34e7bhy622aykls8pa5joaoe89nko0tyxhdx2ybutzfobhhbg9fo7ass43sj0qxojacxq0azskdx61r144c82tw7hs6r1h6kgti9v7wvpl6rml4ukinsgjew4ltc7ra6vpxci3i1ja09oszum4zuu",
+  "ae01-9b11c6": "ypxhq7yskk5hphxvmms8r6bavyjdpiqdvh1ttp7zn8pl46suds4v5pfityp3e9bjbbu6yyod6fcodz4407qgd8yx3pkuul3oyatqkje50agzshp412ampeswx6zjjb7q055jf",
+  "ae02-2eb172": "5otnx9nnmyh7qp14jmy9se85yxpypx31sn9n7fwmmqv9lcul7zth34yj2dbpq6gi9y3svvzjlo55m0rsnzgox4tz5j5p68jiybz3yqjsaff24i5gotj7prcy1qq25blnga62b",
+  "ae03-0df678": "0rgv8wzrtk3fge08mgct0ej6jel1zjk4gkxdss4qnrqht7w65x5yr875e5db7dgrvtkwf600benvm76mdivd9hf4qw8x7robpey8603jj0myl8y56tb2nkc",
+  "ae04-3df858": "ll1up6k9f3656w6m0bjyar2tybfnhpwh4bbe2i67iz9z2wjkyyj1aqg2v7b0s3dzby1ek2d2qilk0v49o9yx2509chub26xpitgzw8ukf57xhr62utv9bdzc0ukujw",
+  "ae05-287289": "n2bv06cxr8r9mkzon2bbt77r1oo0bgfh8w1r3l7mpk6e7lmgt64yovmelokexa7wiisazzillep11uuov8c2gurrcpxrl21yb8yseepfr0opap5q4apihtuu9p6ro8v42jygu",
+  "ae06-e92eb3": "gg0g5g3jopfv88okzlllv01hznbbxmv8zytprp44hwgjkziyt7j0m3tifny0pjgazhgh2jh3pbati8yrwojsaumvd1lkdxr7yvsz5m8a76vxnufv",
+  "ae07-c49b96": "te5wspdifqtttrlyg4ma2lioiqapq0phgw39ogeapwxfjlfi7rohxh61gddagny9efly6qfs5y7xo0crbi5eze9qpdgzlmyur7fobfv2w",
+  "ae08-31cbc7": "psixl4edy7deara1lurgq4cobput5j3rzomd74gafan2ueq8t46u6milc1l6yxgr7puiidxn8z8eo4czm48wy1kpykb86ldliu",
+  "ae09-741370": "xbe3qt5zy820bf63nghlbjpxqj26tjn52ajdk7hl7p5czf9tssnkr9wbd8b8tbkcf9iry91srsx4fne4n92fknf4fo27d83psf",
+  "ae10-1b246f": "elq8l4gnjdfv7wghb8zzolev9wwnnqe25rcjvqzxyy7r3iuu9mlshiv1wtqqj8f3x6zctninzaruoo0ckr1iybdidhvlru4dpv9nz6n3z",
+  "ae11-ec2932": "1kl1whzshinn1f7n89avvk2twz7jqhgm4aajdq59mh30jhd9c1z6gn5qb1ygqxz3zjjnv9xlftmr8988pjhd92di3jgs44zipg9k3gdhfrbipe2jmrq18qk4dmddxoan3440ua0o49fl",
+  "ae12-4c7cc7": "xzjpuu2hyx9nnkjyp2xmikb31tyh10apamhmmj0kvilrkgkh5y4u0dgv6t0ul3kbo59qqec084b3vl59vawszldxxhp9mba9qmlp4lrwqz2ihit1y9c94fe9tout7hcy98wmz",
+  "ae13-13be0e": "8y377q4dn1o79w92ks0uxlpu3gfvym8d94nzjjpa3rtpqo99rkyxnupq07prtgd8zanwlsz3psa5ekejtvxay5oo91j6zn6bfee41j93z2hcp1rnlw7inaysk1v4eu",
+  "ae14-49c2db": "bvxjjelzqgpz6xecum6yfnd3q3n7amy0wjue5n19nsgblp2gfhtr5o63027bf5fernqb2am4pnfe6in3otugk04xhnya6ygnhouccfc650ie2qbcnngsxfg",
+  "ae15-eb274c": "6j87wmbqmq1fopx7bh62o0zbydr2myeh6qbrdltz7i4tjojzdcmnao902gmomiw4ays5566pv8fc8qzlzw1qks3h3e80gukdogvidpxcgvuvqmrx3ncs94l",
+  "ae16-b63883": "r9lk3wp9h1er6cloxiiaptpwszkkyihtle4kcwerchkv25uv1dnouyq6b6ez4erz5vlinbyq1mn4wflao7f3uu2h75vzzv04sb78exz78506uevyl55rmvy",
+  "ae17-f3817e": "qtp57s7qwk9ln6a981u81rzfc8n3ndoaewlzziwr3plu336j2p35otaled99muk8719v326nhtr0ucbep3om21g8ghgduwtx42u8yimmi17zoio16sl5i6wqm68ys58ostx7s1rrxzt6ja2nfgidibfz28btf4ybxzuwt023336qfa7dy5zvycil6b5ie4llzwe8",
+  "ae18-50d003": "h4bgat35b3p0sd3bfdkherbnphqxl699xsvvlwkuvvjhkxk3anyhbz1st9d6a2ohorik0d0vo4xl3ev1yn2pqd40b8uxeizzjjgym9pifwk2hotclnmob5se5hq8f1fdkvlzvuouoyjaq5hb3ucxf0awrv2kuhy8mtb0awnrri5mggj",
+  "ae19-5dab1b": "v27m9nx7nf393odhjxh46ky20q56znqcur6k1wou2k1wogs2yvqyq7lkt0uo1ge7a5ft4g3convs5zmlu6q96ilwkyw59bghxuc9w7h6sbpdio758x22kjmz449hvgul6y9vy4scbqmedn53gmvyklp30ycidsw3m",
+  "ae20-0cfc00": "dtfmr7v6mqvuw7a5iqks9y84kjhlpu2k4d3kbap42uvxnn4seij7vfs6hsl6kixoc4hfa7pq0a9qh7zayqq9lougtagw1bj2nged4yiu8mcdsxd31kr5bq8tcm55a3gnfjffhvb7eyg9fookqalif82r23ttvlv4y",
+  "ae21-823e74": "pz8p1hs3aupumsam31dwavak5k0y7dlb2tigntjo4fdf0f9363q0iu5vq3ev2fal990zvr",
+  "ah00-2635d8": "hlr28rjgb0u4a6fh745ptc7dparn10wyknth78ih350slqqrhex0l150uiq1as4kumqo2cf36mwajy19zh5amen1cd3is6y3agyezbmfdefwchuaghn5pnz2phaspp9z94euoq4ha0u6vihjcivspcjg8ns00gl7kack2efa",
+  "ah01-13ec8d": "ppqvqefekz339084d78kuq5ohj63y32xhfc5t7mgslomp92w0n4rv2xnfa5w1xmv0ohff377jo54s4d8eh5q75wmqj5deviod756ghnf8df1z35bklg0nl6824m2zkt0fpfhc4bom2s93bf14l7",
+  "ah02-47af2d": "c5ptsu2iy4n7zs0a9x6orityeuiuvqyuvqsp3linfmaan0wnhwg6e9vfmodlpsgk259b4ca8botn25wo36r9ep74r4trc9svnsm4mqvr3pulq6vfhvnnc3662yzrp3euvird9clvhlzy6oqn4pp",
+  "ah03-e0f20b": "1o45hy2jnmyr0e2712abazg2r4mku5bo36ug1ogxd2cmd2n5zxmro0hc5dv8rpt3ruviinxs91i1yipee7bl51b5xf2ggnrs5r5cbsa5sjjnfqve6w1rah72ljfbh4p9czhxk",
+  "ah04-e63132": "rjw7z0pt0cdra16sejp6986hn3u4upxj1de9m7qqwvpmgkw62hz5cgrq9kezq80fnbdylqhhyb5ui03w8hu5541bcs0ii60ntl9jb0b6yq8ad42wb9xt3cu33lqwbw4shorqc",
+  "ah05-64edc6": "t9ub4fytptzni7achmqcnxe1cewfpkc35urzw7iw4eek9aievt9inovuzrdl6qd701jzz9za91e6f98sm5wrf9x91tp9sbmpl8jz4bqgmjqlsya9hvfxhmjhtzmld9hxnh690zafywibtbt3ola",
+  "ah06-b98772": "9lr9x30okm8rkm8t603ps02ulacuskfg5sybt5dtm9kqwncq9385vjwu41p17zllmsbxug6za6tj76hg9tvwbgynx9we3i6uisp6koxa2qpa0pw9ivhgvtum13a3co",
+  "ah07-4ccfb2": "ynrh5e4503yv27iqevwzjfd4rrtqqpl1i0r8uqlj7omvc53tga4ujcfmi1fpt1zhkvy2w68ygsdd6clps1cjoi9yv5nyyvv2ygtqctzmtsi3kh3nd9w2ey0",
+  "ah08-2d98b5": "5nx3x5yeiltcxuqcb8dkaa3toimpchn2u5hd51j4fr0xgodxabwmw648eleciee69uuzo4mcnac5xq29km9m0z7bn97s8cp9hhuud4d5erpoy3wuw2b071wsnq3qfm",
+  "ah09-d50fb6": "06y6tx4zkns4pdqoel9vue5h8151f88yxs6wkafisb62d82dkhcg86thcspjjezokem9lszbouum9g7qpt1vyq0y6ezznou2ffna7c86p6ml81cw1k3c6p2w57y0n6",
+  "ah10-94f5d5": "x697bul7cp0seg43m672h3kj1d417rkaddxyeetx3yxa81ex5xqa1lgly0173gomh9w8s12orrp5vp4ufftkb59lc7wvleb3pwgb2yztz0lhr8wg36jhgm9968hpflvntoz2jcsq7zc4cyt2022",
+  "ah11-77b44e": "d9eni1zenjb050uwu23x8wbzwojbf88t72xeg412ep1fsbks21hlwjvov3t9almmof69tdqjmwna56kpvtxonwy4jtponxjl335j6mz2lfwah79t1pn8yms8cyqo0yap33q51313pqyxd3jtk1y",
+  "ah12-a55355": "q7e56hxfxnvk2nxwztw6ffrkqv0q7bsjq3u3n9ccmi7zph14sf99bx0rclt1ul7b58kavosumwbkp2o4pd2ww2pcrh2wxyw2nbudk8syacd39bc7kqk1686wvdvr3j",
+  "ah13-16ade3": "g55xmqhgd4zrfwf08b174lmrb8hu5e6wwwuxsx3bpd3y3cbprvqltptvknydr5njowr0hxzm30coaezy1aluvzy7pdplugjg8ry7kt6w1uetj5drvdxqvnya5tiplm5u7crbh",
+  "ah14-be1648": "radkvqiihu94uo32is556e6n3tqcdfleboknukrejusl8gz21brw57kp5cqzea6gfbtdufxq41qyjsjrwgqmvnz28du54t1bp22srksa3pl37npm2qh8py3u2chz4l",
+  "ah15-86db4f": "kmmef8xs0ejelfcd75es173h9ohbc6zn6cvdxxoh6xmggd071h6o6wf0ry6q6jc4hjlnoil0nxa6t68wvk4pxogcy05u9zulk50vdi8svvump4pdnrlaer7v21ol3d8ituz299to0wb58eda84qxdo1tc0ha8n9b8gze5dlq6agfvjin2wc6ftpzveagx",
+  "ah16-815302": "zq49inqp15x31s7giaell6vg5ay276fbx9vqc0smjx461r1z2ujwmpavuvu5whv21h0x7tn7r1fq7gkoykwdvwg4zxxe6s9dl9nioebp0r1m855lvnokxjjzfo9j8wr8g5ft33w2wijt1ac0ncfnhytdyskzw5eads0jhspsxgabo6djxg0p4i",
+  "ah17-a3e556": "se2mhort51d0698q64bawxajbcdm4zda7onz43wxddy9pd1hfejt977y43gvupb7bd0gluzaxhp0tmy9ig6z0uyx31xjvp43jpslf3gt9ei8cn38g2fatane976l7gpcd4gsb5kekza98zh57bn6njloack65lbo86mo3r2fiejr494uk3w0ntoo40cym",
+  "ah18-e8c906": "8v6cqgdf7pubo4udqj4zlxnasxbqls8agvlf2hw46qcbh7ammgy6dwrln50c92z0ha63eimk8nmunvzrahze6loujc2ybnuty3cixqfqh7t49fds4x19z13uffp89tunm86ttazn61afz94bn1gh6lv0692eimsgqcbo00sj4frq6w5",
+  "ah19-62c9c2": "6bpfc5terc7q28lqsws9sg2yaut8jdiahzg6u58yk1qre68mwnxddntz7bocba6vfzrhg6v1q4b32cq5y59s1oes6eqjlkw4d6vd0u3gkftluj7z84bjbfkygttoh3atrc0abxrg2b7j",
+  "ah20-11be09": "1kg5uf508lrgvgqqmxxe6r0mlpvpy5ur6y96uxbxetnzfx6m3zxhrvoybu7f89fapbk2234h0y47iznxhrrq7xxbm3s0l8p313pf7zkbwe0xpxsj",
+  "ah21-99d29b": "f6lig94f1sj15xwalhptqp6d9hznavvz3r59626w3j0xbdt0ard7oyzq66hngavq94zoslyty7o2t66duk6d4a8d472d95x07qvjugsmg4hhde3h",
+  "ah22-597b0f": "jxbwy6msv3cjaijmpunz8hfisftjx15yx2g5cwi9dgaife2abwma7k5gxqpib50lo0qipsuxf3c7emouxqncgganhu69eyn0sshie8p8xvlzfl62",
+  "ph00-a9eb94": "w7bntfca5zmex5ks2574fruzdr0dj7lqi1i2xz1pedyoutgshd23bucybiamvnd",
+  "ph01-51078d": "57xbs4sx6v50m0xf32wxjlp1fdaduwwhnpjony6boh",
+  "ph02-11e87c": "yry0l482i4witf2euy3ajldfba1uhfpseafcki7zo9",
+  "ph03-03b242": "w53wawlp1qlt1gkrrtz90qxrddpld8zpmv3x6s2uvsrvq8hv8zzvjnsc",
+  "ph04-917129": "h3uft6380cm0kgrd214myh5b8w2eksbvpa99aiq31wd5yj7uszyk7clp",
+  "ph05-3e2815": "iwcqr4c6yc0ubd72whlchanqo6folnhdmuovanaeo5",
+  "ph06-fd2e99": "9b1eimh5imziwrpcvlxc6tz9bgi0klfcaav8wji8tcd4t4ihn",
+  "ph07-da0fc6": "03rs8fj8kjbwe1an8yctnm3e2w985jnytmdzo06t80w2i7t1a",
+  "ph08-bf9ad4": "e2dh3ghx8slof2aq75hnxmt1mb4ohdhj8nvaj714ms",
+  "ph09-da55d6": "xj70ev4756ivq379mnkbwdy7zayi",
+  "ph10-e8aaa2": "4r77xu5zfpeywiq9ksrn6hbazz2hqva2qra7zkgqz9",
+  "ph11-220dd2": "5rc464ianp5r2i6agug4qfn8ymgjqyac8xptkvh9fo"
+} };
+</script>
+<script>
+/* Speaks the replies. Every sentence of this page has a sound clip, made beforehand with Bulbul, the voice model of Sarvam.
+   The clips lie in small packs in the folder voice and are loaded when a reply needs them. Nothing that is typed or said here is sent anywhere.
+   A sentence without a clip is read by the voice of the browser, if there is one. */
+(function () {
+  'use strict';
+  const SAY = window.VVSay, IX = window.VVVoice || { packs: {}, quiet: '' }, SYN = window.speechSynthesis, FRAME = 144, LATE = 7000;   // 144 bytes of sound are 24 ms
+  const home = new Map(), clips = new Map(), asked = new Map();
+  for (const p in IX.packs) for (const k of IX.packs[p].match(/.{7}/g) || []) home.set(k, p);
+  window.VVClips = { add(o) { for (const k in o) clips.set(k, o[k]); } };
+
+  // ---------- sound files ----------
+  const au = window.Audio ? new Audio() : null, mp3 = !!(au && home.size && au.canPlayType && au.canPlayType('audio/mpeg'));
+  const short = (who, hi, s) => SAY.name(who, hi, s).slice(-7), bytes = b => Uint8Array.from(atob(b), c => c.charCodeAt(0));
+  const load = p => { if (!asked.has(p)) asked.set(p, new Promise(done => { const s = document.createElement('script'); s.src = `voice/${p}.js`; s.onload = () => done(true); s.onerror = () => { s.remove(); asked.delete(p); done(false); }; document.head.appendChild(s); })); return asked.get(p); };
+  const need = keys => Promise.all([...new Set(keys.filter(k => !clips.has(k)).map(k => home.get(k)))].map(load));
+  // a reply as its sentences, each with the clips that say it, or with none
+  function plan(who, text, hi) {
+    if (!mp3) return SAY.parts(text, hi).map(text => ({ text, keys: null })); const all = short(who, hi, text); if (home.has(all)) return [{ text, keys: [all] }];
+    return SAY.parts(text, hi).map(text => { const c = SAY.clips(text, hi, s => home.has(short(who, hi, s))); return { text, keys: c && c.map(s => short(who, hi, s)) }; });
+  }
+
+  // ---------- the voice of the browser, for what has no clip ----------
+  let vHi = null, vEn = null; const heard = [];
+  const look = () => { if (!SYN) return; const vs = SYN.getVoices(); vHi = vs.find(v => /^hi/i.test(v.lang) && /google|natural|online/i.test(v.name)) || vs.find(v => /^hi/i.test(v.lang)) || null; vEn = vs.find(v => /^en[-_]IN/i.test(v.lang)) || vs.find(v => /^en/i.test(v.lang)) || null; };
+  look(); if (SYN && 'onvoiceschanged' in SYN) SYN.onvoiceschanged = () => { const had = can(); look(); if (!had && can()) heard.forEach(f => f()); };
+  const can = () => mp3 || !!(SYN && (vHi || vEn));
+  function browser(text, hi, her, done) {
+    const v = hi ? vHi : vEn; if (!SYN || !v) { done(false); return; }
+    const u = new SpeechSynthesisUtterance(SAY.plain(text, hi).replace(/FoSCoS/g, hi ? 'फॉसकॉस' : 'Foss Coss')); u.voice = v; u.lang = v.lang; u.rate = 1.02; u.pitch = her ? 1.25 : 1; u.onend = () => done(true); u.onerror = () => done(false); SYN.speak(u);
+  }
+
+  // ---------- one voice at a time ----------
+  let turn = 0, now = '', url = '', awake = false, guard = 0; const watch = [];
+  const tell = t => { if (t === now) return; now = t; watch.forEach(f => f(t)); };
+  function sound(list, done) {
+    const parts = list.map(bytes), size = parts.reduce((n, b) => n + b.length, 0); if (url) URL.revokeObjectURL(url); url = URL.createObjectURL(new Blob(parts, { type: 'audio/mpeg' })); au.src = url;
+    let over = false; const end = ok => { if (over) return; over = true; clearTimeout(guard); au.onended = au.onerror = null; done(ok); };
+    au.onended = () => end(true); au.onerror = () => end(false); clearTimeout(guard); guard = setTimeout(() => end(true), size / FRAME * 24 + 4000);   // goes on even if a device never reports the end
+    const p = au.play(); if (p && p.catch) p.catch(e => { if (e && e.name !== 'AbortError') end(e.name === 'NotAllowedError' ? null : false); });
+  }
+  // phones let a page speak only after a touch, so the first touch plays a moment of silence
+  function wake() { if (awake || !mp3) return; awake = true; try { au.src = url = URL.createObjectURL(new Blob([bytes(IX.quiet)], { type: 'audio/mpeg' })); const p = au.play(); if (p && p.catch) p.catch(() => {}); } catch (e) { awake = false; } }
+  function hush() { turn++; clearTimeout(guard); if (au) { au.onended = au.onerror = null; au.pause(); } if (SYN) SYN.cancel(); }
+  function stop() { hush(); tell(''); }
+
+  /* o.who is bot or her, o.dv the Hindi in its own letters, o.en the English, o.tag names the button that is speaking.
+     done(true) comes when the voice has finished, done(false) when nothing could be heard */
+  function say(o, done) {
+    wake(); hush(); const my = turn, who = o.who || 'bot', hi = !!o.dv && (mp3 || !!vHi || !o.en), list = plan(who, hi ? o.dv : o.en || '', hi); let k = 0, any = false; tell(o.tag || 'on');
+    if (mp3) list.forEach(x => { if (x.keys) need(x.keys); });
+    const step = () => {
+      if (my !== turn) return; if (k >= list.length) { tell(''); if (done) done(any); return; } const x = list[k++], last = k >= list.length;
+      const other = () => { if (my === turn) browser(x.text, hi, who === 'her', ok => { any = any || ok; step(); }); };
+      if (!x.keys) { other(); return; }
+      Promise.race([need(x.keys), new Promise(go => setTimeout(go, LATE))]).then(() => { if (my !== turn) return; if (!x.keys.every(c => clips.has(c))) { other(); return; }
+        sound(x.keys.map(c => clips.get(c)).concat(last ? [] : [IX.quiet]), ok => { if (my !== turn) return; if (ok === null) { tell(''); if (done) done(false); return; } if (!ok) { other(); return; } any = true; step(); }); });
+    }; step();
+  }
+  // gets the sound of a coming line ready, so the call runs without a wait
+  const ready = o => { if (mp3) plan(o.who || 'bot', o.dv || o.en || '', !!o.dv).forEach(x => x.keys && need(x.keys)); };
+
+  window.VVPlayer = { can, say, stop, wake, ready, plan, clips: mp3, get tag() { return now; }, onvoices: f => heard.push(f), onchange: f => watch.push(f) };
+})();
 </script>
 <script>
 /* The conversation of the try-it page. Plain code, no page access, so it runs in Node for the tests.
@@ -6662,7 +7020,7 @@ else module.exports = { full, referee, outFee, seed: x => { s = x; } };
    Every decision on screen is worked out by engine/engine.js in this browser. Nothing typed here is stored or sent. */
 (function () {
   'use strict';
-  const P = window.VVPack, E = window.VVEngine, S = window.VVScript, H = window.VVPhone, L = window.VVLines, K = window.VVTalk, G = window.VVGuard, PP = window.VVPapers, SL = window.VVSlip, SV = window.VVSunitaVoice || {};
+  const P = window.VVPack, E = window.VVEngine, S = window.VVScript, H = window.VVPhone, L = window.VVLines, K = window.VVTalk, G = window.VVGuard, PP = window.VVPapers, SL = window.VVSlip, SV = window.VVSunitaVoice || {}, voice = window.VVPlayer;
   const { ic, money } = H, LAST = S.turns.length - 1;
   const $ = (s, el) => (el || document).querySelector(s), $$ = (s, el) => [...(el || document).querySelectorAll(s)];
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -6679,7 +7037,7 @@ else module.exports = { full, referee, outFee, seed: x => { s = x; } };
   const SMEAN = { Applicable: 'Needed', Conditional: 'Waits for an answer', Inapplicable: 'Not needed', Unresolved: 'An officer decides' };
   const SICON = { Applicable: 'check-circle:fill', Conditional: 'circle-dashed:bold', Inapplicable: 'minus-circle:fill', Unresolved: 'seal-question:fill' };
 
-  const ui = { mode: 'call', tab: 'papers', filter: null, turn: at('diff'), quiet: 600, playing: false, voice: false, change: null, sig: null, paper: 'P03', caseId: null };
+  const ui = { mode: 'call', tab: 'papers', filter: null, turn: at('diff'), quiet: 600, playing: false, voice: true, begun: false, change: null, sig: null, paper: 'P03', caseId: null };
   const talk = K.create(); talk.start();
 
   // ---------- citations and small pieces ----------
@@ -6925,20 +7283,20 @@ else module.exports = { full, referee, outFee, seed: x => { s = x; } };
     return `<button type="button" class="strip" data-act="todecision" aria-label="Show the decision">${chip}<span class="counts" style="margin-left:auto">${c('Applicable', 'st-A')}${c('Conditional', 'st-C')}${c('Inapplicable', 'st-I')}${c('Unresolved', 'st-U')}</span></button>`;
   }
   const phoneHead = () => `<div class="hd"><span class="vv-mark">${H.mark}</span><div class="hd-id"><div class="hd-name">VyapaarVaani</div><div class="hd-sub"><span>FSSAI licence guide</span></div></div>
-      ${voice.can() ? `<button type="button" class="x-hbtn" data-act="voice" aria-pressed="${ui.voice}" aria-label="Read replies aloud">${ic('speaker-high:fill')}</button>` : ''}${ui.mode === 'try' ? `<button type="button" class="x-hbtn" data-act="restart" aria-label="Start again">${ic('clock-counter-clockwise:bold')}</button>` : ''}</div>`;
+      ${voice.can() ? `<button type="button" class="x-vbtn" data-act="voice" aria-pressed="${ui.voice}" aria-label="${ui.voice ? 'Voice is on, turn it off' : 'Voice is off, turn it on'}">${ic(ui.voice ? 'speaker-high:fill' : 'speaker-x:fill')}<span>${ui.voice ? 'Voice on' : 'Voice off'}</span></button>` : ''}${ui.mode === 'try' ? `<button type="button" class="x-hbtn" data-act="restart" aria-label="Start again">${ic('clock-counter-clockwise:bold')}</button>` : ''}</div>`;
 
   function drawCall(first) {
     const n = ui.turn, ph = $('#x-phone');
     if (first || !$('#x-chat-call')) ph.innerHTML = `<div class="phone"><div class="screen">${phoneHead()}<div id="x-strip"></div><div class="chat-wrap"><div class="chat" id="x-chat-call" role="log" aria-label="The scripted call" tabindex="0"></div></div>
-        <div class="x-ctl"><button type="button" class="x-step" data-act="prev" aria-label="Step back"><span class="flip">${ic('caret-right:bold')}</span></button><button type="button" class="x-play" data-act="play"></button><button type="button" class="x-step" data-act="next" aria-label="Step forward">${ic('caret-right:bold')}</button></div></div></div>`;
+        <div class="x-ctl"><button type="button" class="x-step" data-act="prev" aria-label="Step back"><span class="flip">${ic('caret-right:bold')}</span></button><button type="button" class="x-play" data-act="play"></button><button type="button" class="x-step" data-act="next" aria-label="Step forward">${ic('caret-right:bold')}</button></div>${MADE() ? `<div class="x-micnote c">Scripted call. ${MADE()}</div>` : ''}</div></div>`;
     $('#x-strip').innerHTML = strip(H.at(n).final);
     const ch = $('#x-chat-call'); let html = '<div class="day">Scripted call, a fictional business in Varanasi</div>';
     for (let j = 0; j <= n; j++) html += H.turn(j, n);
     ch.innerHTML = html + '<div class="chat-end"></div>';
-    $$('.spk', ch).forEach(sp => { const m = sp.closest('.msg'), b = document.createElement('button'); b.type = 'button'; b.className = 'spk'; b.innerHTML = sp.innerHTML; b.dataset.act = 'sayturn'; b.dataset.v = m.dataset.turn; b.setAttribute('aria-label', 'Read this reply aloud'); if (voice.can()) sp.replaceWith(b); });
+    if (voice.can()) $$('.spk, .msg.user .play', ch).forEach(sp => { const b = document.createElement('button'); b.type = 'button'; b.className = sp.className; b.innerHTML = sp.innerHTML; b.dataset.act = 'sayturn'; b.dataset.v = sp.closest('.msg').dataset.turn; sp.replaceWith(b); });
     $$('.gloss', ch).forEach(g => g.setAttribute('lang', 'en')); $$('.say, .txt', ch).forEach(g => g.setAttribute('lang', 'hi-Latn'));
     settle(ch, `[data-turn="${n}"]`, !first);
-    const pl = $('.x-play', ph); pl.innerHTML = ui.playing ? `${ic('pause:fill')}Pause` : `${ic('play:fill')}${n >= LAST ? 'Play again' : 'Play the call'}`;
+    const pl = $('.x-play', ph); pl.innerHTML = ui.playing ? `${ic('pause:fill')}Pause` : `${ic('play:fill')}${n >= LAST ? 'Play again' : ui.begun ? 'Play from here' : 'Play the call'}`;
     $('[data-act="prev"]', ph).disabled = n <= 0; $('[data-act="next"]', ph).disabled = n >= LAST;
   }
   // show the start of the newest message, or the bottom when it fits
@@ -6953,16 +7311,21 @@ else module.exports = { full, referee, outFee, seed: x => { s = x; } };
       return `<button type="button" class="x-ch" data-act="jump" data-v="${i}" aria-current="${on}" style="--p:${p}%"><span class="t">${spokeAt(i, x)}</span><span class="l">${esc(name)}</span></button>`; }).join('')}</div>`;
   }
   let timer = 0;
-  function goTurn(i, keepPlaying) { ui.turn = Math.max(0, Math.min(LAST, i)); if (!keepPlaying) stop(); ui.change = null; draw(); }
+  function goTurn(i, keepPlaying) { ui.turn = Math.max(0, Math.min(LAST, i)); ui.begun = true; if (!keepPlaying) stop(); ui.change = null; draw(); }
+  // what the voice says, and the button that shows it
+  const turnOf = i => { const t = S.turns[i]; return { who: t.who === 'user' ? 'her' : 'bot', dv: SV[t.t], en: t.gloss, tag: 't' + i }; }, msgOf = i => { const m = talk.state.msgs[i]; return { dv: m.tongue === 'en' ? '' : m.dv, en: m.gloss, tag: 'm' + i }; };
+  const slipSay = () => { const [dv, en] = SL.spoken(slipOf(view())); return { dv, en, tag: 'slip' }; }, press1 = (o, on) => on ? voice.stop() : voice.say(o);
+  const mark = () => $$('[data-act="sayturn"], [data-act="saymsg"], [data-act="sayslip"]').forEach(b => { const a = b.dataset.act, on = voice.tag === (a === 'sayslip' ? 'slip' : (a === 'sayturn' ? 't' : 'm') + b.dataset.v); b.classList.toggle('on', on); b.setAttribute('aria-label', on ? 'Stop the voice' : a === 'sayslip' ? 'Read this page aloud' : b.classList.contains('play') ? 'Hear her voice note' : 'Read this reply aloud'); });
   function stop() { ui.playing = false; clearTimeout(timer); voice.stop(); }
   function playStep() {
     if (!ui.playing) return; const tu = S.turns[ui.turn], n = tu.say || tu.text, wait = Math.max(1700, Math.min(7000, n.split(/\s+/).length * 190));
     const go = () => { if (!ui.playing) return; if (ui.turn >= LAST) { ui.playing = false; draw(); return; } goTurn(ui.turn + 1, true); playStep(); };
-    if (ui.voice && voice.can()) voice.say(SV[tu.t], tu.gloss, () => { timer = setTimeout(go, 450); }, tu.who === 'user'); else timer = setTimeout(go, wait);
+    if (!ui.voice || !voice.can()) { timer = setTimeout(go, wait); return; }
+    voice.say(turnOf(ui.turn), ok => { timer = setTimeout(go, ok ? 450 : wait); }); for (const k of [1, 2]) if (ui.turn + k <= LAST) voice.ready(turnOf(ui.turn + k));
   }
 
   // ---------- chat of the visitor ----------
-  const LONGEST = 1000, SPEECH = () => mic.can ? 'Your browser turns speech into text. We get no sound.' : '';
+  const LONGEST = 1000, MADE = () => voice.clips ? 'AI voices by Sarvam.' : '', SPEECH = () => [mic.can ? 'Your browser turns speech into text, we get no sound.' : '', MADE()].filter(Boolean).join('\n');
   function drawTalk(first) {
     const s = talk.state, ph = $('#x-phone');
     if (first || !$('#x-chat-try')) ph.innerHTML = `<div class="phone"><div class="screen">${phoneHead()}<div id="x-strip"></div><div class="chat-wrap"><div class="chat" id="x-chat-try" role="log" aria-live="polite" aria-label="Your chat" tabindex="0"></div></div>
@@ -7006,26 +7369,15 @@ else module.exports = { full, referee, outFee, seed: x => { s = x; } };
       <div class="x-exg"><h3>Then try to break it</h3><div class="x-chips">${BREAKS.map(([n], i) => `<button type="button" class="x-chip bad" data-act="break" data-v="${i}">${ic('prohibit:bold')}${esc(n)}</button>`).join('')}</div></div></div>`;
   function send(text, spoken) { const before = talk.state.msgs.length; talk.say(text); if (spoken) { const m = talk.state.msgs.slice(before).find(x => x.who === 'user'); if (m) m.voice = true; } after(before); }
   function seePhone() { const r = $('#x-phone').getBoundingClientRect(), over = r.bottom + 10 - window.innerHeight, by = r.top < 0 ? r.top - 8 : over > 0 ? Math.min(over, r.top - 8) : 0; if (Math.abs(by) > 4) window.scrollBy({ top: by, behavior: 'smooth' }); }
-  function after(before) { ui.change = null; draw(); seePhone(); if (ui.voice) { const bots = talk.state.msgs.slice(before).filter(m => m.who === 'bot'); const run = k => { if (k < bots.length && ui.mode === 'try') voice.say(bots[k].tongue === 'en' ? null : bots[k].dv, bots[k].gloss, () => run(k + 1)); }; run(0); } }
+  function after(before) { ui.change = null; draw(); seePhone(); voice.stop(); clearTimeout(timer); if (ui.voice && voice.can()) speak(talk.state.msgs.map((m, i) => i >= before && m.who === 'bot' ? i : -1).filter(i => i >= 0)); }
+  function speak(is) { if (!is.length || ui.mode !== 'try') return; voice.say(msgOf(is[0]), () => { timer = setTimeout(() => speak(is.slice(1)), 350); }); }
 
-  // ---------- browser voice and microphone ----------
-  const voice = (() => {
-    const syn = window.speechSynthesis; let hi = null, en = null, token = 0;
-    const load = () => { if (!syn) return; const vs = syn.getVoices(); hi = vs.find(v => /^hi/i.test(v.lang) && /google|natural|online/i.test(v.name)) || vs.find(v => /^hi/i.test(v.lang)) || null; en = vs.find(v => /^en[-_]IN/i.test(v.lang)) || vs.find(v => /^en/i.test(v.lang)) || null; };
-    load(); if (syn && 'onvoiceschanged' in syn) syn.onvoiceschanged = () => { const had = !!(hi || en); load(); if (!had && (hi || en)) draw(true); };
-    const spoken = (t, h) => String(t).replace(/₹\s?([\d,]+(?:\.\d+)?)( (?:crore|lakh))?/g, (m, a, b) => `${a}${b || ''} ${h ? 'रुपये' : 'rupees'}`).replace(/FoSCoS/g, h ? 'फॉसकॉस' : 'Foss Coss');
-    return { can: () => !!(syn && (hi || en)), name: () => hi ? 'Hindi' : 'English',
-      say(dv, eng, done, her) { if (!syn || !(hi || en)) { if (done) done(); return; } const my = ++token, useHi = hi && dv, v = useHi ? hi : en || hi; syn.cancel();
-        // short pieces, some browsers stop after fifteen seconds of one long text
-        const parts = spoken(useHi ? dv : eng, useHi).split(/(?<=[।.?])\s+/).filter(Boolean); let k = 0;
-        const step = () => { if (my !== token) return; if (k >= parts.length) { if (done) done(); return; } const u = new SpeechSynthesisUtterance(parts[k++]); u.voice = v; u.lang = v.lang; u.rate = 1.02; u.pitch = her ? 1.25 : 1; u.onend = step; u.onerror = () => { if (my === token && done) done(); }; syn.speak(u); }; step(); },
-      stop() { token++; if (syn) syn.cancel(); } };
-  })();
+  // ---------- microphone ----------
   const mic = (() => {
     const SR = window.SpeechRecognition || window.webkitSpeechRecognition; let top = false; try { top = window.self === window.top; } catch (e) { top = false; }
     let rec = null; const note = t => { const n = $('#x-micnote'); if (n) n.textContent = t; };
     return { can: !!SR && top, toggle() {
-      if (rec) { rec.stop(); return; } voice.stop(); rec = new SR(); rec.lang = $('#x-lang').value; rec.interimResults = true; rec.maxAlternatives = 1; const b = $('#x-mic'), box = $('#x-text'); b.classList.add('rec'); note('Listening. Speak in short sentences.');
+      if (rec) { rec.stop(); return; } voice.wake(); voice.stop(); clearTimeout(timer); rec = new SR(); rec.lang = $('#x-lang').value; rec.interimResults = true; rec.maxAlternatives = 1; const b = $('#x-mic'), box = $('#x-text'); b.classList.add('rec'); note('Listening. Speak in short sentences.');
       let final = ''; rec.onresult = e => { let t = ''; for (const r of e.results) t += r[0].transcript; box.value = t; if (e.results[e.results.length - 1].isFinal) final = t; };
       rec.onerror = e => { note(e.error === 'not-allowed' ? 'The microphone is blocked. You can type instead.' : 'I could not hear that. Try again, or type.'); };
       rec.onend = () => { rec = null; b.classList.remove('rec'); if (final.trim()) { box.value = ''; send(final.trim(), true); } }; try { rec.start(); } catch (e) { rec = null; b.classList.remove('rec'); } } };
@@ -7125,7 +7477,7 @@ else module.exports = { full, referee, outFee, seed: x => { s = x; } };
     const held = document.activeElement, foc = held && held.id && held.id.startsWith('x-f-') ? held.id : null, act = held && held.dataset && held.dataset.act ? { a: held.dataset.act, v: held.dataset.v, k: held.dataset.k } : null;
     ui.mode === 'call' ? drawCall(first) : drawTalk(first);
     const v = view(); $('#x-dec').innerHTML = decision(v); $('#x-tabs').innerHTML = tabsHtml(v);
-    const b = $('#x-body'), keep = b.scrollTop, same = b.dataset.tab === ui.tab + ui.filter; b.innerHTML = BODY[ui.tab](v); b.dataset.tab = ui.tab + ui.filter; b.setAttribute('aria-labelledby', 'x-tab-' + ui.tab); b.scrollTop = same ? keep : 0;
+    const b = $('#x-body'), keep = b.scrollTop, same = b.dataset.tab === ui.tab + ui.filter; b.innerHTML = BODY[ui.tab](v); b.dataset.tab = ui.tab + ui.filter; b.setAttribute('aria-labelledby', 'x-tab-' + ui.tab); b.scrollTop = same ? keep : 0; mark();
     if (foc && $('#' + foc)) $('#' + foc).focus({ preventScroll: true });
     // a pressed control that was drawn again keeps the focus, and after a quick reply the next one gets it
     else if (act && document.activeElement === document.body) { const el = (act.a === 'chip' && $('#x-chat-try .qr button')) || $$(`[data-act="${act.a}"]`).find(x => x.dataset.v === act.v && x.dataset.k === act.k) || $(ui.mode === 'try' ? '#x-chat-try' : '#x-body'); if (el) el.focus({ preventScroll: true }); }
@@ -7144,16 +7496,18 @@ else module.exports = { full, referee, outFee, seed: x => { s = x; } };
 
   const ACT = {
     mode: v => setMode(v), jump: v => goTurn(+v), prev: () => goTurn(ui.turn - 1), next: () => goTurn(ui.turn + 1),
-    play() { if (ui.playing) { stop(); draw(); return; } if (ui.turn >= LAST) ui.turn = -1; ui.playing = true; goTurn(ui.turn + 1, true); playStep(); },
-    voice() { ui.voice = !ui.voice; if (!ui.voice) voice.stop(); draw(true); }, sayturn: v => { const t = S.turns[+v]; voice.say(SV[t.t], t.gloss); }, saymsg: v => { const m = talk.state.msgs[+v]; voice.say(m.tongue === 'en' ? null : m.dv, m.gloss); },
+    // the first press starts at the beginning. After a jump it goes on from there, and with the voice on the message in view is heard first
+    play() { if (ui.playing) { stop(); draw(); return; } const from = !ui.begun || ui.turn >= LAST ? 0 : ui.turn + (ui.voice && voice.can() ? 0 : 1); ui.playing = true; goTurn(from, true); playStep(); },
+    voice() { ui.voice = !ui.voice; clearTimeout(timer); voice.stop(); draw(true); if (ui.playing) playStep(); else if (ui.voice && ui.mode === 'try') voice.say(msgOf(talk.state.msgs.map(m => m.who).lastIndexOf('bot'))); },
+    sayturn(v) { const o = turnOf(+v), on = voice.tag === o.tag; if (ui.playing) { stop(); draw(); } press1(o, on); }, saymsg(v) { clearTimeout(timer); const o = msgOf(+v); press1(o, voice.tag === o.tag); },
     tab: v => { ui.tab = v; ui.filter = null; draw(); }, filter: v => { ui.filter = v && ui.filter !== v ? v : null; ui.tab = 'papers'; draw(); if (window.innerWidth < 1280 && v) $('.x-ev').scrollIntoView({ block: 'start' }); },
     todecision: () => $('#x-dec-col').scrollIntoView({ block: 'start' }),
     chip(v) { const m = talk.state.msgs.filter(x => x.who === 'bot').pop(), n = talk.state.msgs.length, c = m.chips[+v]; if (m.card === 'assume' && !c.sets) talk.okAssume(); else talk.pick(c); after(n); },
-    flip(v) { talk.flip(v); draw(); }, example(v) { voice.stop(); talk.say('start over'); talk.state.msgs.splice(0, talk.state.msgs.length - 1); ui.seen = -1; send(EXAMPLES[+v][1]); }, break: v => send(BREAKS[+v][1]),
-    restart() { voice.stop(); talk.say('start over'); talk.state.msgs.splice(0, talk.state.msgs.length - 1); ui.seen = -1; ui.change = null; draw(); }, mic: () => mic.toggle(),
+    flip(v) { talk.flip(v); draw(); }, example(v) { voice.stop(); clearTimeout(timer); talk.say('start over'); talk.state.msgs.splice(0, talk.state.msgs.length - 1); ui.seen = -1; send(EXAMPLES[+v][1]); }, break: v => send(BREAKS[+v][1]),
+    restart() { voice.stop(); clearTimeout(timer); talk.say('start over'); talk.state.msgs.splice(0, talk.state.msgs.length - 1); ui.seen = -1; ui.change = null; draw(); }, mic: () => mic.toggle(),
     tryif(v, d) { const k = d.k, val = P.facts[k].type === 'bool' ? v === 'true' : P.facts[k].type === 'money' ? +v : v; ui.change = [k, val, d.n]; draw(); $('#x-body').scrollTop = 0; },
     keepif() { const [k, val] = ui.change, n = talk.state.msgs.length; ui.change = null; talk.edit(k, val, true); after(n); }, dropif() { ui.change = null; draw(); },
-    copyq: (v, d, b) => copy(openQs(view())[+v].ask, b), copypack: (v, d, b) => copy(packText(view()), b), copyslip: (v, d, b) => copy(SL.text(slipOf(view())), b), sayslip: () => voice.say(...SL.spoken(slipOf(view()))),
+    copyq: (v, d, b) => copy(openQs(view())[+v].ask, b), copypack: (v, d, b) => copy(packText(view()), b), copyslip: (v, d, b) => copy(SL.text(slipOf(view())), b), sayslip() { const on = voice.tag === 'slip'; if (ui.playing) { stop(); draw(); } clearTimeout(timer); press1(slipSay(), on); },
     paper: v => { ui.paper = v; draw(); if (window.innerWidth < 1024) $('.x-pd').scrollIntoView({ block: 'start' }); const b = $(`[data-act="paper"][data-v="${v}"]`); if (b) b.focus({ preventScroll: true }); },
     rungolden: runGolden, runmut: runMut, runbig: v => runBig(+v), case: v => { T.pick = +v; redrawTests(); }, guardex: v => { T.guard = GUARDS[+v][0]; redrawTests(); },
     about: () => { const d = $('#x-about'); if (d.showModal) d.showModal(); else d.setAttribute('open', ''); }, closeabout: () => { const d = $('#x-about'); if (d.close) d.close(); else d.removeAttribute('open'); },
@@ -7172,6 +7526,8 @@ else module.exports = { full, referee, outFee, seed: x => { s = x; } };
   document.addEventListener('keydown', e => { if (/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return; if (e.target.getAttribute && e.target.getAttribute('role') === 'tab' && /Arrow(Left|Right)/.test(e.key)) { const s = [...e.target.parentElement.querySelectorAll('[role="tab"]')], n = s[(s.indexOf(e.target) + (e.key === 'ArrowRight' ? 1 : s.length - 1)) % s.length], act = n.dataset.v; n.click(); const again = $$('[role="tab"]').find(x => x.dataset.v === act); if (again) again.focus(); e.preventDefault(); return; }
     if (ui.mode === 'call' && e.key === 'ArrowRight') goTurn(ui.turn + 1); else if (ui.mode === 'call' && e.key === 'ArrowLeft') goTurn(ui.turn - 1); });
   window.addEventListener('hashchange', () => setMode(location.hash.slice(1), true));
+  voice.onchange(mark); voice.onvoices(() => draw(true));
+  document.addEventListener('visibilitychange', () => { if (document.hidden && (ui.playing || voice.tag)) { stop(); draw(); } });   // nobody listens to a page that is not in sight
   // on a hosted page a new version reloads the tab, so the chat and the place in the call are put back
   const hot = window.claude && window.claude.hot;
   function boot(d) {
